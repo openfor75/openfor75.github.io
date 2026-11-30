@@ -71,8 +71,11 @@ main{padding:20px max(4vw,14px) 60px;max-width:1240px;margin:0 auto}
 .ttabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
 .ttabs button{background:var(--card);color:var(--ink);border:2px solid var(--line)}
 .ttabs button.on{border-color:var(--ink);background:var(--ink);color:#fff}
-.room{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.podium{grid-column:1/-1;text-align:center;font-weight:900;background:var(--ink);color:#fff;border-radius:8px;padding:4px;font-size:14px}
+.room{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) 34px;gap:6px}
+.seatbox>.cell{height:100%}
+.collbl{text-align:center;font-size:12px;color:var(--sub)}
+.window{writing-mode:vertical-rl;letter-spacing:.5em;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;border:2px solid var(--ink);border-radius:8px;background:repeating-linear-gradient(0deg,#e8eef3 0 10px,#fff 10px 20px);color:#161616}
+.podium{text-align:center;font-weight:900;background:var(--ink);color:#fff;border-radius:8px;padding:4px;font-size:14px}
 .cell{aspect-ratio:1.25;border:2px solid var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;line-height:1.2;text-align:center;background:var(--card);padding:2px}
 .cell b{font-size:clamp(15px,2.6vw,26px);font-weight:900}
 .cell.blk{background:repeating-linear-gradient(45deg,var(--line) 0 6px,transparent 6px 12px);color:var(--sub)}
@@ -318,18 +321,22 @@ const Teacher={
     $('#rl').onclick=()=>this.reload().catch(e=>alertBox('錯誤',e.message));
     this['t_'+this.tab]($('#tb'));
   },
-  room(fn){let h='<div class="podium">講　台</div>';for(let c=0;c<36;c++)h+=fn(c);return `<div class="room">${h}</div>`},
+  room(fn){let h='<div class="podium" style="grid-column:1/7;grid-row:1">講　台</div>';
+    for(let k=0;k<6;k++)h+=`<div class="collbl" style="grid-column:${k+1};grid-row:2">第${6-k}排</div>`;
+    h+='<div class="window" style="grid-column:7;grid-row:3/9">窗戶</div>';
+    for(let c=0;c<36;c++)h+=`<div class="seatbox" style="grid-column:${c%6+1};grid-row:${Math.floor(c/6)+3}">${fn(c)}</div>`;
+    return `<div class="room">${h}</div>`},
 
   // ---------- 座位與規則 ----------
   t_set(el){
     const T=this.T;const d=this.draft=this.draft||JSON.parse(JSON.stringify({blocked:T.cfg.blocked,rules:T.cfg.rules,tasks:T.cfg.tasks,probs:T.cfg.probs,goldMax:T.cfg.goldMax,cardCap:T.cfg.cardCap,missRate:T.cfg.missRate,maxGuess:T.cfg.maxGuess,guessOpen:T.cfg.guessOpen,uploadOpen:T.cfg.uploadOpen,formUrl:T.cfg.formUrl}));
     const need=36-T.students.length;
     const opt=T.students.map(s=>`<option value="${s.seat}">${s.seat} 號 ${esc(s.name)}</option>`).join('');
-    const ruleTxt=r=>r.type==='row'?`${this.lbl(r.seat)} 必須坐第 ${r.rows.join('、')} 排`:`${this.lbl(r.a)} 與 ${this.lbl(r.b)} 不可相鄰`;
+    const ruleTxt=r=>r.type==='row'?`${this.lbl(r.seat)} 必須坐第 ${r.rows.join('、')} 列`:`${this.lbl(r.a)} 與 ${this.lbl(r.b)} 不可相鄰`;
     el.innerHTML=`<div class="grid2"><div class="card stack"><h3>點格子設定封鎖（${d.blocked.length} 格）</h3><p class="sub">全班 ${T.students.length} 人，至多封鎖 ${need} 格；封鎖 ${need} 格就剛好坐滿。</p>
-      ${this.room(c=>`<div class="cell click ${d.blocked.includes(c)?'blk':''}" data-c="${c}">${d.blocked.includes(c)?'封鎖':`<span class="rowlbl">第${rc(c)[0]}排</span>`}</div>`)}</div>
+      ${this.room(c=>`<div class="cell click ${d.blocked.includes(c)?'blk':''}" data-c="${c}">${d.blocked.includes(c)?'封鎖':`<span class="rowlbl">第${rc(c)[0]}列</span>`}</div>`)}</div>
     <div class="card stack"><h3>隱藏規則（學生看不到）</h3>${d.rules.map((r,i)=>`<div class="row between" style="border-bottom:1px solid var(--line);padding:4px 0"><span>${ruleTxt(r)}</span><button class="sm alt" data-del="${i}">刪除</button></div>`).join('')||'<p class="sub">尚無規則</p>'}
-      <div><b>新增：指定排數</b><div class="row"><select id="rS" style="flex:2">${opt}</select><select id="rR" style="flex:2"><option value="6">第 6 排（最後）</option><option value="5,6">第 5～6 排</option><option value="1,2">第 1～2 排</option><option value="1">第 1 排</option></select><button class="sm" id="rAdd">新增</button></div></div>
+      <div><b>新增：指定坐第幾列（橫的）</b><div class="row"><select id="rS" style="flex:2">${opt}</select><select id="rR" style="flex:2"><option value="6">第 6 列（最後一列）</option><option value="5,6">第 5～6 列（後兩列）</option><option value="1,2">第 1～2 列（前兩列）</option><option value="1">第 1 列（最前面）</option></select><button class="sm" id="rAdd">新增</button></div></div>
       <div><b>新增：兩人不可相鄰</b><div class="row"><select id="aA" style="flex:2">${opt}</select><select id="aB" style="flex:2">${opt}</select><button class="sm" id="aAdd">新增</button></div></div></div>
     <div class="card stack"><h3>抽卡設定</h3><div class="grid2" style="gap:10px">
       <label>全班特權卡上限<input type="number" id="cCap" value="${d.cardCap}" min="0"></label>
@@ -430,7 +437,7 @@ const Teacher={
     const blocked=this.T.cfg.blocked;
     const room=this.room(c=>{if(blocked.includes(c))return `<div class="cell blk">（空）</div>`;const s=cellOf[c];
       if(s!==undefined)return `<div class="cell ${F.fixed[s]!==undefined?'lock':''} ${this.flash===s?'new':''}"><b>${s}</b>${esc(this.st(s)?.name)}</div>`;
-      return `<div class="cell ${F.phase==='A'&&this.sel?'click':''}" data-fc="${c}"><span class="rowlbl">第${rc(c)[0]}排</span></div>`});
+      return `<div class="cell ${F.phase==='A'&&this.sel?'click':''}" data-fc="${c}"><span class="rowlbl">第${rc(c)[0]}列</span></div>`});
     let side='';
     if(F.phase==='A'){const g=this.holders('gold');
       side=`<h2>步驟 A｜王位券先選</h2><p class="sub">持有人點自己的名字，再點想坐的格子。</p>${g.length?g.map(x=>`<button class="${this.sel===x.s?'gold':'alt'}" style="margin:4px 4px 0 0" data-gs="${x.s}" ${F.fixed[x.s]!==undefined?'disabled':''}>${this.lbl(x.s)}${F.fixed[x.s]!==undefined?' ✓':''}</button>`).join(''):'<p class="sub">沒有人持有王位券。</p>'}
@@ -461,7 +468,7 @@ const Teacher={
     const fin=$('#fin');if(fin)fin.onclick=()=>modal('<h3>確定最終座位？</h3><p class="sub">會寫入試算表，之後就不能再發動特權。</p><div class="row"><button class="red" id="y">確定</button><button class="alt" id="n">取消</button></div>',m=>{
       m.querySelector('#n').onclick=closeModal;m.querySelector('#y').onclick=async()=>{closeModal();try{const j=await this.call('friFinal');this.setF(j.fri);this.outUrl=j.url;re()}catch(e){fail(e)}}});
     const png=$('#png');if(png)png.onclick=()=>this.makePNG();
-    const csv=$('#csv');if(csv)csv.onclick=()=>{const t='座號,姓名,排,列\n'+this.T.students.map(s=>{const[r,c]=rc(F.asg[s.seat]);return `${s.seat},${s.name},${r},${c}`}).join('\n');
+    const csv=$('#csv');if(csv)csv.onclick=()=>{const t='座號,姓名,第幾列(橫),第幾排(直)\n'+this.T.students.map(s=>{const[r,c]=rc(F.asg[s.seat]);return `${s.seat},${s.name},${r},${7-c}`}).join('\n');
       navigator.clipboard.writeText(t).then(()=>$('#out').innerHTML='<p class="note">CSV 已複製</p>',()=>$('#out').innerHTML=`<textarea readonly>${esc(t)}</textarea>`)};
     $('#frs').onclick=()=>modal('<h3>重設週五流程？</h3><p class="sub">王位券選位、開獎、特權發動都會清除，可以從步驟 A 重來。特權卡本身不受影響。</p><div class="row"><button class="red" id="y">重設</button><button class="alt" id="n">取消</button></div>',m=>{
       m.querySelector('#n').onclick=closeModal;m.querySelector('#y').onclick=async()=>{closeModal();try{const j=await this.call('friReset');this.setF(null);this.shown=new Set();this.outUrl=null;re()}catch(e){fail(e)}}});
@@ -475,7 +482,7 @@ const Teacher={
         try{const j=await this.call('friShieldAlt',{seat:s,revealed:[...this.shown]});
           if(j.other!==null&&j.other!==undefined){
             const cur=this.F.asg[s],[r1,c1]=rc(cur),[r2,c2]=rc(j.cell);
-            const pickAlt=await new Promise(res=>modal(`<h3>${this.lbl(s)} 發動雙倍幸運護盾！</h3><p class="sub">抽到兩個位置，選一個：</p><div class="row"><button class="gold" id="p1" style="flex:1">第 ${r1} 排第 ${c1} 列</button><button class="gold" id="p2" style="flex:1">第 ${r2} 排第 ${c2} 列</button></div>`,m=>{m.querySelector('#p1').onclick=()=>{closeModal();res(false)};m.querySelector('#p2').onclick=()=>{closeModal();res(true)}}));
+            const pickAlt=await new Promise(res=>modal(`<h3>${this.lbl(s)} 發動雙倍幸運護盾！</h3><p class="sub">抽到兩個位置，選一個：</p><div class="row"><button class="gold" id="p1" style="flex:1">第 ${r1} 列第 ${7-c1} 排</button><button class="gold" id="p2" style="flex:1">第 ${r2} 列第 ${7-c2} 排</button></div>`,m=>{m.querySelector('#p1').onclick=()=>{closeModal();res(false)};m.querySelector('#p2').onclick=()=>{closeModal();res(true)}}));
             if(pickAlt){const k=await this.call('friShieldPick',{seat:s,other:j.other});this.setF(k.fri)}
           }}catch(e){alertBox('護盾發動失敗',e.message)}
       }
@@ -488,7 +495,7 @@ const Teacher={
   },
   useCard(el,id,s,t){
     if(t==='vip'&&rc(this.F.asg[s])[0]!==1){
-      modal(`<h3>${this.lbl(s)} 沒有坐在第 1 排</h3><p class="sub">講台轉嫁券只有開到第 1 排才能使用。要讓這張卡作廢嗎？</p><div class="row"><button class="red" id="y">作廢</button><button class="alt" id="n">先保留</button></div>`,m=>{
+      modal(`<h3>${this.lbl(s)} 沒有坐在第 1 列</h3><p class="sub">講台轉嫁券只有開到第 1 列（最靠講台）才能使用。要讓這張卡作廢嗎？</p><div class="row"><button class="red" id="y">作廢</button><button class="alt" id="n">先保留</button></div>`,m=>{
         m.querySelector('#n').onclick=closeModal;m.querySelector('#y').onclick=async()=>{closeModal();try{const j=await this.call('friUse',{holder:s,cardId:id,target:this.T.students.find(x=>x.seat!==s).seat});this.setF(j.fri);this.t_fri(el)}catch(e){alertBox('失敗',e.message)}}});return}
     modal(`<h3>${this.lbl(s)}：${CARDS[t]}</h3><label class="note" for="tg">選擇對象</label><select id="tg">${this.T.students.filter(x=>x.seat!==s).map(x=>`<option value="${x.seat}">${x.seat} 號 ${esc(x.name)}</option>`).join('')}</select><div class="row" style="margin-top:12px"><button class="red" id="ok" style="flex:1">發動</button><button class="alt" id="cx">取消</button></div>`,m=>{
       m.querySelector('#cx').onclick=closeModal;
@@ -500,8 +507,10 @@ const Teacher={
   makePNG(){
     const F=this.F,cv=document.createElement('canvas'),W=1200,H=900;cv.width=W;cv.height=H;const x=cv.getContext('2d');
     x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#161616';x.textAlign='center';x.font='900 40px "Noto Sans TC"';x.fillText('座位表',W/2,60);
-    x.fillRect(300,85,600,40);x.fillStyle='#fff';x.font='700 24px "Noto Sans TC"';x.fillText('講　台',W/2,114);
-    const cw=180,ch=120,ox=(W-cw*6)/2,oy=150,cellOf={};for(const s in F.asg)cellOf[F.asg[s]]=+s;
+    const cw=170,ch=115,ox=60,oy=170,cellOf={};
+    x.fillRect(ox+cw,85,cw*4,40);x.fillStyle='#fff';x.font='700 24px "Noto Sans TC"';x.fillText('講　台',ox+cw*3,114);
+    x.fillStyle='#666';x.font='400 20px "Noto Sans TC"';for(let k=0;k<6;k++)x.fillText(`第${6-k}排`,ox+k*cw+cw/2,155);
+    x.strokeStyle='#161616';x.lineWidth=2;x.strokeRect(ox+cw*6+12,oy+6,48,ch*6-12);x.fillStyle='#161616';x.font='900 26px "Noto Sans TC"';x.fillText('窗',ox+cw*6+36,oy+ch*3-10);x.fillText('戶',ox+cw*6+36,oy+ch*3+28);for(const s in F.asg)cellOf[F.asg[s]]=+s;
     for(let c=0;c<36;c++){const r=Math.floor(c/6),k=c%6,px=ox+k*cw,py=oy+r*ch;x.strokeStyle='#161616';x.lineWidth=2;x.strokeRect(px+6,py+6,cw-12,ch-12);
       if(this.T.cfg.blocked.includes(c)){x.fillStyle='#999';x.font='700 22px "Noto Sans TC"';x.fillText('（空）',px+cw/2,py+ch/2+8)}
       else if(cellOf[c]!==undefined){const s=cellOf[c];x.fillStyle='#161616';x.font='900 36px "Noto Sans TC"';x.fillText(s,px+cw/2,py+ch/2);x.font='400 24px "Noto Sans TC"';x.fillText(this.st(s).name,px+cw/2,py+ch/2+34)}}
