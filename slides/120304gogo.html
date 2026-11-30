@@ -209,8 +209,8 @@ const Student={
     ({task:()=>this.taskTab(),guess:()=>this.guessTab(),letter:()=>this.letterTab()})[this.tab]();
   },
   specialNote(){const sp=this.data.special||{};const t=[];
-    if(sp.selfPick)t.push('你可以自選座位：請在週五前告訴老師你想坐哪一格，換座位時老師會幫你選好。');
-    if(sp.noCard)t.push('這次活動你不參加抽卡，週五座位會由系統隨機安排。任務和寫信一樣可以參加！');
+    if(sp.selfPick)t.push('你可以自選座位：請在週一換座位前告訴老師你想坐哪一格，換座位時老師會幫你選好。');
+    if(sp.noCard)t.push('這次活動你不參加抽卡，週一換座位時會由系統隨機安排。任務和寫信一樣可以參加！');
     return t.length?`<div class="card" style="border:2px solid var(--gold)"><b>給你的提醒</b>${t.map(x=>`<p class="note" style="color:var(--ink)">${esc(x)}</p>`).join('')}</div>`:''},
   taskTab(){
     const {me,rules}=this.data,b=$('#tabBody');
@@ -222,7 +222,7 @@ const Student={
     ${canUp?`<label class="note" for="file">選擇照片或影片（可直接拍攝或從相簿挑選）</label><input type="file" id="file" accept="image/*,video/*"><div id="upMsg"></div><div class="bar hide" id="upBar"><b></b></div>
       ${rules.formUrl?`<p class="note">一直傳不上去？<a href="${esc(rules.formUrl)}" target="_blank" rel="noopener">改用備援表單上傳</a></p>`:''}`:me.status==='pending'?'<p class="note">已上傳，等老師審閱。可以先去猜別人的任務。</p>':me.status==='approved'?'<p class="note">任務完成，辛苦了！</p>':'<p class="note">上傳已關閉。</p>'}</div>
     ${me.draws&&!(this.data.special||{}).noCard?`<div class="card"><h3>你有 ${me.draws} 次抽卡機會！</h3><div class="slot" id="slot">？</div><button class="gold" id="drawBtn" style="width:100%">拉霸抽卡</button></div>`:''}
-    <div class="card"><h3>我的特權卡</h3><div class="cards" style="margin-top:8px">${me.cards.length?me.cards.map(c=>`<span class="pc ${c.t==='gold'?'gold':''}">${CARDS[c.t]}${c.stolen?'（搶來的）':''}</span>`).join(''):'<span class="sub">還沒有</span>'}</div><p class="note">特權卡在週五換座位時使用。</p></div>`;
+    <div class="card"><h3>我的特權卡</h3><div class="cards" style="margin-top:8px">${me.cards.length?me.cards.map(c=>`<span class="pc ${c.t==='gold'?'gold':''}">${CARDS[c.t]}${c.stolen?'（搶來的）':''}</span>`).join(''):'<span class="sub">還沒有</span>'}</div><p class="note">特權卡在週一下午第二節換座位時使用。</p></div>`;
     const f=$('#file');if(f)f.onchange=()=>this.upload(f.files[0]);
     const d=$('#drawBtn');if(d)d.onclick=()=>this.draw(d);
   },
@@ -284,13 +284,13 @@ const Student={
   },
   letterTab(){
     const L=this.data.me.letter||{},b=$('#tabBody');
-    b.innerHTML=`<div class="card stack"><h3>給全班的一封信</h3><p class="sub">會在 podcast 裡朗讀。截止前都可以修改。</p>
+    b.innerHTML=`<div class="card stack"><h3>給全班的一封信</h3><p class="sub">會在 podcast 裡朗讀。開放到週一中午，截止前都可以修改。</p>
     <div><label class="note" for="lTx">信件內容</label><textarea id="lTx" maxlength="3000" style="min-height:180px">${esc(L.text||'')}</textarea></div>
     <div class="grid2" style="gap:10px"><div><label class="note" for="lSong">點播歌名</label><input id="lSong" maxlength="100" value="${esc(L.song||'')}"></div><div><label class="note" for="lArt">歌手</label><input id="lArt" maxlength="100" value="${esc(L.artist||'')}"></div></div>
     <label class="row" style="gap:8px"><input type="checkbox" id="lAnon" ${L.anon?'checked':''}> 匿名播出</label>
     <p class="note">匿名是指 podcast 不唸出你的名字，老師仍看得到是誰寫的。</p>
-    <button id="lGo">${this.data.me.letter?'更新信件':'送出信件'}</button><div id="lMsg"></div></div>`;
-    $('#lGo').onclick=async()=>{const tx=$('#lTx').value.trim();if(!tx){$('#lTx').focus();return}
+    ${this.data.rules.letterOpen===false?'<p class="err">寫信點歌已經截止囉，謝謝你！</p>':`<button id="lGo">${this.data.me.letter?'更新信件':'送出信件'}</button>`}<div id="lMsg"></div></div>`;
+    if($('#lGo'))$('#lGo').onclick=async()=>{const tx=$('#lTx').value.trim();if(!tx){$('#lTx').focus();return}
       try{await api('letter',{...this.auth,text:tx,song:$('#lSong').value.trim(),artist:$('#lArt').value.trim(),anon:$('#lAnon').checked});
         this.data.me.letter={text:tx,song:$('#lSong').value.trim(),artist:$('#lArt').value.trim(),anon:$('#lAnon').checked};this.letterTab();$('#lMsg').innerHTML='<p class="note">已送出 ✓</p>'}
       catch(e){$('#lMsg').innerHTML=`<p class="err">${esc(e.message)}</p>`}};
@@ -328,7 +328,7 @@ const Teacher={
   lbl(s){const p=this.st(s);return p?`${s} 號 ${esc(p.name)}`:`${s} 號`},
   render(){
     const T=this.T,pend=T.students.filter(s=>s.status==='pending').length,gp=T.guesses.filter(g=>!g.result).length;
-    const tabs=[['set','座位與規則'],['init','名單與紙條'],['rev',`任務審閱（${pend}）`],['guess',`猜測判定（${gp}）`],['mail',`信件點歌（${T.letters.length}）`],['fri','週五換座位'],['link','連結設定']];
+    const tabs=[['set','座位與規則'],['init','名單與紙條'],['rev',`任務審閱（${pend}）`],['guess',`猜測判定（${gp}）`],['mail',`信件點歌（${T.letters.length}）`],['fri','換座位（週一）'],['link','連結設定']];
     $('#app').innerHTML=`<div class="row between" style="margin-bottom:12px"><nav class="ttabs" style="margin:0">${tabs.map(([k,t])=>`<button data-tt="${k}" class="${this.tab===k?'on':''}">${t}</button>`).join('')}</nav><button class="sm alt" id="rl">重新整理</button></div><div id="tb"></div>`;
     document.querySelectorAll('[data-tt]').forEach(b=>b.onclick=()=>{this.tab=b.dataset.tt;this.render()});
     $('#rl').onclick=()=>this.reload().catch(e=>alertBox('錯誤',e.message));
@@ -342,7 +342,7 @@ const Teacher={
 
   // ---------- 座位與規則 ----------
   t_set(el){
-    const T=this.T;const d=this.draft=this.draft||JSON.parse(JSON.stringify({blocked:T.cfg.blocked,rules:T.cfg.rules,tasks:T.cfg.tasks,probs:T.cfg.probs,goldMax:T.cfg.goldMax,cardCap:T.cfg.cardCap,missRate:T.cfg.missRate,maxGuess:T.cfg.maxGuess,guessOpen:T.cfg.guessOpen,uploadOpen:T.cfg.uploadOpen,formUrl:T.cfg.formUrl}));
+    const T=this.T;const d=this.draft=this.draft||JSON.parse(JSON.stringify({blocked:T.cfg.blocked,rules:T.cfg.rules,tasks:T.cfg.tasks,probs:T.cfg.probs,goldMax:T.cfg.goldMax,cardCap:T.cfg.cardCap,missRate:T.cfg.missRate,maxGuess:T.cfg.maxGuess,guessOpen:T.cfg.guessOpen,letterOpen:T.cfg.letterOpen,uploadOpen:T.cfg.uploadOpen,formUrl:T.cfg.formUrl}));
     const need=36-T.students.length;
     const opt=T.students.map(s=>`<option value="${s.seat}">${s.seat} 號 ${esc(s.name)}</option>`).join('');
     const ruleTxt=r=>r.type==='row'?`${this.lbl(r.seat)} 必須坐第 ${r.rows.join('、')} 列`:r.type==='col'?`${this.lbl(r.seat)} 必須坐第 ${r.cols.join('、')} 排`:`${this.lbl(r.a)} 與 ${this.lbl(r.b)} 不可相鄰`;
@@ -359,12 +359,13 @@ const Teacher={
       <label>每人猜測次數<input type="number" id="cGuess" value="${d.maxGuess}" min="0"></label></div>
       <table><tr><th>特權卡</th><th>抽中特權時的比例（%）</th></tr>${Object.keys(d.probs).map(k=>`<tr><td>${CARDS[k]}</td><td><input type="number" step="0.01" data-p="${k}" value="${d.probs[k]}"></td></tr>`).join('')}</table>
       <label class="row" style="gap:8px"><input type="checkbox" id="cUp" ${d.uploadOpen?'checked':''}> 開放上傳</label>
-      <label class="row" style="gap:8px"><input type="checkbox" id="cGo" ${d.guessOpen?'checked':''}> 開放猜測（週五中午取消勾選）</label>
+      <label class="row" style="gap:8px"><input type="checkbox" id="cGo" ${d.guessOpen?'checked':''}> 開放猜測（週五第七節取消勾選）</label>
+      <label class="row" style="gap:8px"><input type="checkbox" id="cLt" ${d.letterOpen!==false?'checked':''}> 開放寫信點歌（週一中午取消勾選）</label>
       <label>備援上傳表單網址（可留空）<input id="cForm" value="${esc(d.formUrl||'')}"></label></div>
     <div class="card stack"><h3>任務題庫（${d.tasks.length} 題，一行一題）</h3><textarea id="tasks" style="min-height:320px">${esc(d.tasks.join('\n'))}</textarea><p class="note">修改題庫後要重新初始化才會分配給學生。</p></div></div>
     <div class="row" style="margin-top:16px"><button class="red" id="save">儲存並試排</button><span id="sv"></span></div>`;
     const sync=()=>{d.cardCap=+$('#cCap').value;d.missRate=+$('#cMiss').value;d.goldMax=+$('#cGold').value;d.maxGuess=+$('#cGuess').value;
-      document.querySelectorAll('[data-p]').forEach(i=>d.probs[i.dataset.p]=+i.value);d.uploadOpen=$('#cUp').checked;d.guessOpen=$('#cGo').checked;d.formUrl=$('#cForm').value.trim();
+      document.querySelectorAll('[data-p]').forEach(i=>d.probs[i.dataset.p]=+i.value);d.uploadOpen=$('#cUp').checked;d.guessOpen=$('#cGo').checked;d.letterOpen=$('#cLt').checked;d.formUrl=$('#cForm').value.trim();
       d.tasks=$('#tasks').value.split('\n').map(s=>s.trim()).filter(Boolean)};
     el.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{sync();const c=+x.dataset.c,i=d.blocked.indexOf(c);if(i>=0)d.blocked.splice(i,1);else if(d.blocked.length<need)d.blocked.push(c);this.t_set(el)});
     el.querySelectorAll('[data-del]').forEach(x=>x.onclick=()=>{sync();d.rules.splice(+x.dataset.del,1);this.t_set(el)});
@@ -383,7 +384,7 @@ const Teacher={
     <div class="card" style="margin-top:16px"><div class="row between"><h3>名單（${T.students.length} 人）</h3><button id="pr" ${T.cfg.initialized?'':'disabled'}>列印密碼紙條</button></div>
       <div class="scroll"><table><thead><tr><th>座號</th><th>姓名</th><th>感應碼</th><th>任務</th><th>目標同學</th><th>缺席</th><th>自選座位</th><th>不能抽卡</th><th></th></tr></thead><tbody>
       ${T.students.map(s=>`<tr><td>${s.seat}</td><td>${esc(s.name)}</td><td><b>${esc(s.code)}</b></td><td>${esc(s.task)}</td><td><select data-tg="${s.seat}" style="min-width:130px">${T.students.filter(x=>x.seat!==s.seat).map(x=>`<option value="${x.seat}" ${x.seat===s.target?'selected':''}>${x.seat} 號 ${esc(x.name)}</option>`).join('')}</select></td>${['absent','selfPick','noCard'].map(k=>`<td><input type="checkbox" data-sp="${s.seat}" data-k="${k}" ${(T.cfg.special||{})[s.seat]?.[k]?'checked':''} aria-label="${s.seat} 號 ${k}"></td>`).join('')}<td><button class="sm alt" data-rc="${s.seat}">重設密碼</button></td></tr>`).join('')}</tbody></table></div>
-      <p class="note">可直接改目標同學，例如讓平常不熟的兩人配在一起。「缺席」的同學不會被分配成別人的目標（初始化前勾好最準）；「自選座位」週五步驟 A 由老師幫他點位置；「不能抽卡」任務通過也不能抽特權卡。</p></div>
+      <p class="note">可直接改目標同學，例如讓平常不熟的兩人配在一起。「缺席」的同學不會被分配成別人的目標（初始化前勾好最準）；「自選座位」換座位步驟 A 由老師幫他點位置；「不能抽卡」任務通過也不能抽特權卡。</p></div>
     <div id="slips" class="slips" style="margin-top:16px">${T.students.map(s=>{const sp=(T.cfg.special||{})[s.seat]||{};const extra=[sp.selfPick?'★ 你可以自選座位：週五前告訴老師想坐哪一格。':'',sp.noCard?'★ 你這次不參加抽卡，週五座位由系統隨機安排。':''].filter(Boolean);
       return `<div class="slip"><div class="slip-top"><div><div><b>${s.seat} 號</b>　${esc(s.name)}</div><div class="code">${esc(s.code)}</div><div class="warn">特務感應碼</div></div><div class="qr" data-qr="${esc(this.seatLink(s.seat))}"></div></div>
       <ol class="steps"><li>手機掃右邊 QR Code</li><li>輸入上面的 4 位數感應碼</li><li>查看你的秘密任務，不要告訴別人！</li></ol>${extra.map(x=>`<div class="extra">${esc(x)}</div>`).join('')}<div class="warn">紙條請收好，勿撕毀、交換或給別人看</div></div>`}).join('')}</div>`;
@@ -475,7 +476,7 @@ const Teacher={
       <button id="png" style="width:100%;margin-top:10px">產生座位表圖片</button><button class="alt" id="csv" style="width:100%;margin-top:8px">複製 CSV</button><div id="out" style="margin-top:10px"></div>`}
     el.innerHTML=`<div class="fri"><div class="card">${room}</div><div class="card stack">${side}
       <details><summary class="sub">紀錄</summary>${F.log.slice().reverse().map(t=>`<p class="note">${esc(t)}</p>`).join('')}</details>
-      <button class="sm alt" id="frs">重設週五流程</button></div></div>`;
+      <button class="sm alt" id="frs">重設換座位流程</button></div></div>`;
     this.bindFri(el);
   },
   bindFri(el){
@@ -494,7 +495,7 @@ const Teacher={
     const xl=$('#xlsx');if(xl)xl.onclick=()=>this.exportXlsx().catch(e=>alertBox('匯出失敗',e.message));
     const csv=$('#csv');if(csv)csv.onclick=()=>{const t='座號,姓名,第幾列(橫),第幾排(直)\n'+this.T.students.map(s=>{const[r,c]=rc(F.asg[s.seat]);return `${s.seat},${s.name},${r},${7-c}`}).join('\n');
       navigator.clipboard.writeText(t).then(()=>$('#out').innerHTML='<p class="note">CSV 已複製</p>',()=>$('#out').innerHTML=`<textarea readonly>${esc(t)}</textarea>`)};
-    $('#frs').onclick=()=>modal('<h3>重設週五流程？</h3><p class="sub">王位券選位、開獎、特權發動都會清除，可以從步驟 A 重來。特權卡本身不受影響。</p><div class="row"><button class="red" id="y">重設</button><button class="alt" id="n">取消</button></div>',m=>{
+    $('#frs').onclick=()=>modal('<h3>重設換座位流程？</h3><p class="sub">王位券選位、開獎、特權發動都會清除，可以從步驟 A 重來。特權卡本身不受影響。</p><div class="row"><button class="red" id="y">重設</button><button class="alt" id="n">取消</button></div>',m=>{
       m.querySelector('#n').onclick=closeModal;m.querySelector('#y').onclick=async()=>{closeModal();try{const j=await this.call('friReset');this.setF(null);this.shown=new Set();this.outUrl=null;re()}catch(e){fail(e)}}});
   },
   async reveal(el){
