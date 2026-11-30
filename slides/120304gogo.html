@@ -121,6 +121,10 @@ const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:
 const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}},del:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};
 const CARDS={gold:'黃金王位券',bff:'死黨綁定券',swap:'乾坤大挪移券',shield:'雙倍幸運護盾卡',vip:'講台 VIP 轉嫁券',miss:'銘謝惠顧'};
 const rc=c=>[Math.floor(c/6)+1,c%6+1];
+// 截止時間：後端存 ISO（台灣時間），輸入框用 datetime-local
+const isoLocal=iso=>iso?String(iso).slice(0,16):'';
+const localIso=v=>v?v+':00+08:00':'';
+const fmtDL=iso=>{if(!iso)return '老師另行通知';const m=String(iso).match(/(\d+)-(\d+)-(\d+)T(\d+):(\d+)/);if(!m)return iso;const wd='日一二三四五六'[new Date(+m[1],m[2]-1,+m[3]).getDay()];return `${+m[2]}/${+m[3]}（${wd}）${m[4]}:${m[5]}`};
 
 // API 網址：網址帶 ?api= 時自動存起來
 const qs=new URLSearchParams(location.search);
@@ -274,7 +278,7 @@ const Student={
   guessTab(){
     const {me,classmates,rules}=this.data,b=$('#tabBody');
     const pend=me.guesses.filter(g=>!g.result).length,left=rules.maxGuess-me.wrong-pend;
-    b.innerHTML=`<div class="card stack"><h3>猜猜他的任務是什麼</h3><p class="sub">剩下 <b>${Math.max(0,left)}</b> 次機會。猜中可以搶走對方的抽卡機會，猜錯會扣一次。${rules.guessOpen?'':'<b>猜測已關閉。</b>'}</p>
+    b.innerHTML=`<div class="card stack"><h3>猜猜他的任務是什麼</h3><p class="sub">剩下 <b>${Math.max(0,left)}</b> 次機會。猜中可以搶走對方的抽卡機會，猜錯會扣一次。${rules.guessOpen?`開放到 ${fmtDL(rules.guessDeadline)}。`:'<b>猜測已經截止了。</b>'}</p>
     <div><label class="note" for="gTo">要猜誰</label><select id="gTo">${classmates.map(c=>`<option value="${c.seat}">${c.seat} 號 ${esc(c.name)}</option>`).join('')}</select></div>
     <div><label class="note" for="gTx">你覺得他的任務是</label><textarea id="gTx" maxlength="200" placeholder="例如：一直想跟某人比愛心合照"></textarea></div>
     <button class="red" id="gGo" ${left<=0||!rules.guessOpen?'disabled':''}>送出猜測</button><div id="gMsg"></div></div>
@@ -284,7 +288,7 @@ const Student={
   },
   letterTab(){
     const L=this.data.me.letter||{},b=$('#tabBody');
-    b.innerHTML=`<div class="card stack"><h3>給全班的一封信</h3><p class="sub">會在 podcast 裡朗讀。開放到週一中午，截止前都可以修改。</p>
+    b.innerHTML=`<div class="card stack"><h3>給全班的一封信</h3><p class="sub">會在 podcast 裡朗讀。開放到 ${fmtDL(this.data.rules.letterDeadline)}，截止前都可以修改。</p>
     <div><label class="note" for="lTx">信件內容</label><textarea id="lTx" maxlength="3000" style="min-height:180px">${esc(L.text||'')}</textarea></div>
     <div class="grid2" style="gap:10px"><div><label class="note" for="lSong">點播歌名</label><input id="lSong" maxlength="100" value="${esc(L.song||'')}"></div><div><label class="note" for="lArt">歌手</label><input id="lArt" maxlength="100" value="${esc(L.artist||'')}"></div></div>
     <label class="row" style="gap:8px"><input type="checkbox" id="lAnon" ${L.anon?'checked':''}> 匿名播出</label>
@@ -342,7 +346,7 @@ const Teacher={
 
   // ---------- 座位與規則 ----------
   t_set(el){
-    const T=this.T;const d=this.draft=this.draft||JSON.parse(JSON.stringify({blocked:T.cfg.blocked,rules:T.cfg.rules,tasks:T.cfg.tasks,probs:T.cfg.probs,goldMax:T.cfg.goldMax,cardCap:T.cfg.cardCap,missRate:T.cfg.missRate,maxGuess:T.cfg.maxGuess,guessOpen:T.cfg.guessOpen,letterOpen:T.cfg.letterOpen,uploadOpen:T.cfg.uploadOpen,formUrl:T.cfg.formUrl}));
+    const T=this.T;const d=this.draft=this.draft||JSON.parse(JSON.stringify({blocked:T.cfg.blocked,rules:T.cfg.rules,tasks:T.cfg.tasks,probs:T.cfg.probs,goldMax:T.cfg.goldMax,cardCap:T.cfg.cardCap,missRate:T.cfg.missRate,maxGuess:T.cfg.maxGuess,guessOpen:T.cfg.guessOpen,letterOpen:T.cfg.letterOpen,guessDeadline:T.cfg.guessDeadline,letterDeadline:T.cfg.letterDeadline,uploadOpen:T.cfg.uploadOpen,formUrl:T.cfg.formUrl}));
     const need=36-T.students.length;
     const opt=T.students.map(s=>`<option value="${s.seat}">${s.seat} 號 ${esc(s.name)}</option>`).join('');
     const ruleTxt=r=>r.type==='row'?`${this.lbl(r.seat)} 必須坐第 ${r.rows.join('、')} 列`:r.type==='col'?`${this.lbl(r.seat)} 必須坐第 ${r.cols.join('、')} 排`:`${this.lbl(r.a)} 與 ${this.lbl(r.b)} 不可相鄰`;
@@ -359,13 +363,16 @@ const Teacher={
       <label>每人猜測次數<input type="number" id="cGuess" value="${d.maxGuess}" min="0"></label></div>
       <table><tr><th>特權卡</th><th>抽中特權時的比例（%）</th></tr>${Object.keys(d.probs).map(k=>`<tr><td>${CARDS[k]}</td><td><input type="number" step="0.01" data-p="${k}" value="${d.probs[k]}"></td></tr>`).join('')}</table>
       <label class="row" style="gap:8px"><input type="checkbox" id="cUp" ${d.uploadOpen?'checked':''}> 開放上傳</label>
-      <label class="row" style="gap:8px"><input type="checkbox" id="cGo" ${d.guessOpen?'checked':''}> 開放猜測（週五第七節取消勾選）</label>
-      <label class="row" style="gap:8px"><input type="checkbox" id="cLt" ${d.letterOpen!==false?'checked':''}> 開放寫信點歌（週一中午取消勾選）</label>
+      <label class="row" style="gap:8px"><input type="checkbox" id="cGo" ${d.guessOpen?'checked':''}> 開放猜測</label>
+      <label>猜任務自動截止時間<input type="datetime-local" id="cGd" value="${isoLocal(d.guessDeadline)}"></label>
+      <label class="row" style="gap:8px"><input type="checkbox" id="cLt" ${d.letterOpen!==false?'checked':''}> 開放寫信點歌</label>
+      <label>寫信點歌自動截止時間<input type="datetime-local" id="cLd" value="${isoLocal(d.letterDeadline)}"></label>
+      <p class="note">到了截止時間會自動關閉；想提早關閉就取消勾選。</p>
       <label>備援上傳表單網址（可留空）<input id="cForm" value="${esc(d.formUrl||'')}"></label></div>
     <div class="card stack"><h3>任務題庫（${d.tasks.length} 題，一行一題）</h3><textarea id="tasks" style="min-height:320px">${esc(d.tasks.join('\n'))}</textarea><p class="note">修改題庫後要重新初始化才會分配給學生。</p></div></div>
     <div class="row" style="margin-top:16px"><button class="red" id="save">儲存並試排</button><span id="sv"></span></div>`;
     const sync=()=>{d.cardCap=+$('#cCap').value;d.missRate=+$('#cMiss').value;d.goldMax=+$('#cGold').value;d.maxGuess=+$('#cGuess').value;
-      document.querySelectorAll('[data-p]').forEach(i=>d.probs[i.dataset.p]=+i.value);d.uploadOpen=$('#cUp').checked;d.guessOpen=$('#cGo').checked;d.letterOpen=$('#cLt').checked;d.formUrl=$('#cForm').value.trim();
+      document.querySelectorAll('[data-p]').forEach(i=>d.probs[i.dataset.p]=+i.value);d.uploadOpen=$('#cUp').checked;d.guessOpen=$('#cGo').checked;d.letterOpen=$('#cLt').checked;d.guessDeadline=localIso($('#cGd').value);d.letterDeadline=localIso($('#cLd').value);d.formUrl=$('#cForm').value.trim();
       d.tasks=$('#tasks').value.split('\n').map(s=>s.trim()).filter(Boolean)};
     el.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{sync();const c=+x.dataset.c,i=d.blocked.indexOf(c);if(i>=0)d.blocked.splice(i,1);else if(d.blocked.length<need)d.blocked.push(c);this.t_set(el)});
     el.querySelectorAll('[data-del]').forEach(x=>x.onclick=()=>{sync();d.rules.splice(+x.dataset.del,1);this.t_set(el)});
