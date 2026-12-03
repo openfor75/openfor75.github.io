@@ -332,8 +332,14 @@ const Teacher={
   lbl(s){const p=this.st(s);return p?`${s} 號 ${esc(p.name)}`:`${s} 號`},
   render(){
     const T=this.T,pend=T.students.filter(s=>s.status==='pending').length,gp=T.guesses.filter(g=>!g.result).length;
-    const tabs=[['set','座位與規則'],['init','名單與紙條'],['rev',`任務審閱（${pend}）`],['guess',`猜測判定（${gp}）`],['mail',`信件點歌（${T.letters.length}）`],['fri','換座位（週一）'],['link','連結設定']];
-    $('#app').innerHTML=`<div class="row between" style="margin-bottom:12px"><nav class="ttabs" style="margin:0">${tabs.map(([k,t])=>`<button data-tt="${k}" class="${this.tab===k?'on':''}">${t}</button>`).join('')}</nav><button class="sm alt" id="rl">重新整理</button></div><div id="tb"></div>`;
+    // 設定類分頁（含隱藏規則、名單感應碼）預設收起來，避免投影時被學生看到
+    const showSetup=ls.get('spyShowSetup')==='1';
+    if(this.present&&this.tab==='fri'){$('#app').innerHTML=`<div id="tb"></div><p style="text-align:right;margin-top:8px"><button class="sm alt" id="exitP">離開投影模式</button></p>`;
+      $('#exitP').onclick=()=>{this.present=false;this.render()};this.t_fri($('#tb'));return}
+    const tabs=[...(showSetup?[['set','座位與規則'],['init','名單與紙條']]:[]),['rev',`任務審閱（${pend}）`],['guess',`猜測判定（${gp}）`],['mail',`信件點歌（${T.letters.length}）`],['fri','換座位（週一）'],['link','連結設定']];
+    if(!tabs.some(t=>t[0]===this.tab))this.tab='rev';
+    $('#app').innerHTML=`<div class="row between" style="margin-bottom:12px"><nav class="ttabs" style="margin:0">${tabs.map(([k,t])=>`<button data-tt="${k}" class="${this.tab===k?'on':''}">${t}</button>`).join('')}</nav><div class="row"><button class="sm alt" id="tgSetup">${showSetup?'收起設定頁':'顯示設定頁'}</button><button class="sm alt" id="rl">重新整理</button></div></div><div id="tb"></div>`;
+    $('#tgSetup').onclick=()=>{ls.set('spyShowSetup',showSetup?'0':'1');if(showSetup&&(this.tab==='set'||this.tab==='init'))this.tab='rev';this.render()};
     document.querySelectorAll('[data-tt]').forEach(b=>b.onclick=()=>{this.tab=b.dataset.tt;this.render()});
     $('#rl').onclick=()=>this.reload().catch(e=>alertBox('錯誤',e.message));
     this['t_'+this.tab]($('#tb'));
@@ -413,10 +419,10 @@ const Teacher={
   t_rev(el){
     const list=this.T.students.filter(s=>s.status!=='none').sort((a,b)=>(a.status==='pending'?0:1)-(b.status==='pending'?0:1)||a.seat-b.seat);
     const done=this.T.students.filter(s=>s.status==='approved').length;
-    el.innerHTML=`<p class="sub">已通過 ${done} 人，未上傳 ${this.T.students.filter(s=>s.status==='none').length} 人。預覽需要這台電腦的瀏覽器已登入你的 Google 帳號。</p>
+    el.innerHTML=`<p class="sub">已通過 ${done} 人，未上傳 ${this.T.students.filter(s=>s.status==='none').length} 人。影片剛上傳時 Drive 需要幾分鐘轉檔，預覽暫時是灰的就稍等一下。</p>
     ${list.length?`<div class="grid2">${list.map(s=>`<div class="card stack"><div class="row between"><h3>${s.seat} 號 ${esc(s.name)}</h3><span class="pill ${s.status==='approved'?'ok':s.status==='rejected'?'bad':'wait'}">${{pending:'待審',approved:'已通過',rejected:'已退回'}[s.status]}</span></div>
       <p class="sub">任務：${esc(s.task)}（目標 ${this.lbl(s.target)}）<br>上傳時間：${esc(s.upTime)}</p>
-      <div id="pv${s.seat}"><button class="sm alt" data-pv="${esc(s.fileId)}" data-s="${s.seat}">載入預覽</button> <a href="${esc(s.fileUrl)}" target="_blank" rel="noopener">在 Drive 開啟</a></div>
+      <div><iframe class="preview" loading="lazy" src="https://drive.google.com/file/d/${encodeURIComponent(s.fileId)}/preview" allow="autoplay; fullscreen" allowfullscreen title="${s.seat} 號的任務影片"></iframe><a href="${esc(s.fileUrl)}" target="_blank" rel="noopener">在 Drive 開啟</a></div>
       <label class="row" style="gap:6px"><input type="checkbox" data-nf="${s.seat}" ${s.noFilm?'checked':''}> 不入片（剪片時避開）</label>
       ${s.status==='pending'?`<div class="row"><button class="sm okb" data-ok="${s.seat}">通過</button><input id="n${s.seat}" placeholder="退回原因" style="flex:1"><button class="sm alt" data-no="${s.seat}">退回</button></div>`:''}
       ${s.status==='rejected'?`<p class="note">退回原因：${esc(s.note)}</p>`:''}</div>`).join('')}</div>`:'<div class="card"><p class="sub">還沒有人上傳。</p></div>'}`;
@@ -483,7 +489,7 @@ const Teacher={
       <button id="png" style="width:100%;margin-top:10px">產生座位表圖片</button><button class="alt" id="csv" style="width:100%;margin-top:8px">複製 CSV</button><div id="out" style="margin-top:10px"></div>`}
     el.innerHTML=`<div class="fri"><div class="card">${room}</div><div class="card stack">${side}
       <details><summary class="sub">紀錄</summary>${F.log.slice().reverse().map(t=>`<p class="note">${esc(t)}</p>`).join('')}</details>
-      <button class="sm alt" id="frs">重設換座位流程</button></div></div>`;
+      <div class="row">${this.present?'':'<button class="sm gold" id="pres">投影模式（只顯示座位表）</button>'}<button class="sm alt" id="frs">重設換座位流程</button></div></div></div>`;
     this.bindFri(el);
   },
   bindFri(el){
@@ -502,6 +508,7 @@ const Teacher={
     const xl=$('#xlsx');if(xl)xl.onclick=()=>this.exportXlsx().catch(e=>alertBox('匯出失敗',e.message));
     const csv=$('#csv');if(csv)csv.onclick=()=>{const t='座號,姓名,第幾列(橫),第幾排(直)\n'+this.T.students.map(s=>{const[r,c]=rc(F.asg[s.seat]);return `${s.seat},${s.name},${r},${7-c}`}).join('\n');
       navigator.clipboard.writeText(t).then(()=>$('#out').innerHTML='<p class="note">CSV 已複製</p>',()=>$('#out').innerHTML=`<textarea readonly>${esc(t)}</textarea>`)};
+    const pres=$('#pres');if(pres)pres.onclick=()=>{this.present=true;this.render()};
     $('#frs').onclick=()=>modal('<h3>重設換座位流程？</h3><p class="sub">王位券選位、開獎、特權發動都會清除，可以從步驟 A 重來。特權卡本身不受影響。</p><div class="row"><button class="red" id="y">重設</button><button class="alt" id="n">取消</button></div>',m=>{
       m.querySelector('#n').onclick=closeModal;m.querySelector('#y').onclick=async()=>{closeModal();try{const j=await this.call('friReset');this.setF(null);this.shown=new Set();this.outUrl=null;re()}catch(e){fail(e)}}});
   },
