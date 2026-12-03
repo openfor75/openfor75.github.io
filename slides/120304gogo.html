@@ -170,7 +170,7 @@ const Student={
     this.pick();
   },
   async pick(){
-    $('#app').innerHTML=`<div class="phone card stack"><h2>特務感應系統</h2><p class="sub">請點選你的座號</p><div class="seatpick" id="sp"><p class="sub">載入中…</p></div><p class="note" style="text-align:right"><a href="#teacher">老師入口</a></p></div>`;
+    $('#app').innerHTML=`<div class="phone card stack"><h2>特務感應系統</h2><p class="sub">請點選你的座號</p><div class="seatpick" id="sp"><p class="sub">載入中…</p></div></div>`;
     try{const j=await api('seats');this.seats=j.seats}catch(e){$('#sp').innerHTML=`<p class="err">${esc(e.message)}</p>`;return}
     $('#sp').innerHTML=this.seats.map(s=>`<button data-s="${s}">${s}</button>`).join('');
     $('#sp').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;this.seat=+b.dataset.s;this.pin='';beep(660);this.pinScreen()};
