@@ -20,20 +20,24 @@ h1{margin:0;font-size:clamp(48px,10vw,150px);font-weight:900;line-height:1.05;co
 h2{margin:0;font-size:clamp(30px,5.4vw,84px);font-weight:900;line-height:1.15}
 h3{margin:0;font-size:clamp(20px,2.4vw,36px);font-weight:900;line-height:1.25}
 p{margin:0;font-size:clamp(15px,1.8vw,28px);line-height:1.5}
-.grid{display:grid;gap:2.2vw;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.grid{display:grid;gap:2.2vw;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
 .card{background:var(--lt);border:4px solid var(--dk);border-radius:22px;padding:2.2vh 1.6vw;box-shadow:8px 8px 0 var(--dk);display:flex;flex-direction:column;gap:1vh}
 .card:nth-child(odd){transform:rotate(-1deg)}.card:nth-child(even){transform:rotate(1deg)}
 .pill{align-self:flex-start;background:var(--dk);color:var(--lt);border-radius:99px;padding:.2em .9em;font-weight:700;font-size:clamp(13px,1.5vw,22px)}
 .big{font-size:clamp(40px,6vw,96px);font-weight:900;color:var(--acc);line-height:1}
 .foot{align-self:flex-start;background:var(--dk);color:var(--lt);padding:.5em 1.2em;border-radius:18px;font-weight:700}
-.bush{position:fixed;left:0;right:0;bottom:0;height:13vh;pointer-events:none;z-index:1}
+.bush{position:fixed;left:0;bottom:0;width:100vw;height:13vh;pointer-events:none;z-index:1;display:block}
 .peek{position:fixed;bottom:6vh;width:clamp(70px,9vw,140px);z-index:0;transition:transform .6s cubic-bezier(.3,1.6,.5,1);transform:translateY(120%)}
 .peek.up{transform:translateY(0)}
 nav{position:fixed;z-index:5;left:50%;bottom:1.6vh;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:rgba(31,61,46,.92);padding:8px 12px;border-radius:99px}
 nav button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:8px 16px;background:var(--y);color:var(--dk);cursor:pointer;font-size:16px}
 nav span{color:var(--lt);font-weight:700;min-width:60px;text-align:center}
 .cfg{position:fixed;z-index:6;right:12px;top:12px;font:inherit;border:0;border-radius:99px;padding:6px 12px;background:rgba(255,253,245,.85);cursor:pointer;font-size:14px}
+.zg{display:grid;gap:1.6vw;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:1100px){.zg{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.zg .card{padding:1.4vh 1vw}
+.side{align-self:flex-start;border-radius:99px;padding:.1em .7em;font-weight:900;font-size:clamp(12px,1.3vw,18px)}
 .zimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:3px solid var(--dk);background:#e9e4d4;display:flex;align-items:center;justify-content:center;font-size:48px}
 .btn{font:inherit;font-weight:900;border:4px solid var(--dk);border-radius:16px;padding:.5em 1em;background:var(--lt);box-shadow:5px 5px 0 var(--dk);cursor:pointer;font-size:clamp(15px,1.8vw,26px);color:var(--dk)}
 .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--dk)}
@@ -48,7 +52,7 @@ table.sb{width:100%;border-collapse:separate;border-spacing:0 10px}
 table.sb td{background:var(--lt);border-top:4px solid var(--dk);border-bottom:4px solid var(--dk);padding:8px 10px;font-size:clamp(14px,1.7vw,24px);font-weight:700}
 table.sb td:first-child{border-left:4px solid var(--dk);border-radius:16px 0 0 16px}
 table.sb td:last-child{border-right:4px solid var(--dk);border-radius:0 16px 16px 0}
-.sc{font-size:clamp(28px,4vw,60px);font-weight:900;text-align:center;min-width:2.2em}
+table.sb td.sc{font-size:clamp(28px,4vw,60px);font-weight:900;text-align:center;min-width:2.2em}
 .sbtn{font:inherit;font-weight:900;border:3px solid var(--dk);border-radius:12px;padding:6px 10px;margin:2px;background:var(--y);cursor:pointer;font-size:clamp(13px,1.5vw,20px)}
 .sbtn.neg{background:#F4B5A6}
 .lead td{background:#FFF1B8 !important}
@@ -87,7 +91,7 @@ table.sb td:last-child{border-right:4px solid var(--dk);border-radius:0 16px 16p
 <section class="slide o">
   <p class="eb">6 組・6 區・前後對抗</p>
   <h2>你的地盤在哪？</h2>
-  <div class="grid g3" id="zoneCards"></div>
+  <div class="zg" id="zoneCards"></div>
   <p class="foot">前三區（①②③）搜後三區，後三區（④⑤⑥）搜前三區</p>
 </section>
 
@@ -107,8 +111,9 @@ table.sb td:last-child{border-right:4px solid var(--dk);border-radius:0 16px 16p
 <section class="slide y">
   <p class="eb">8:00 抽區域</p>
   <h2>組長上來抽！</h2>
-  <div class="grid" id="zoneDraw"></div>
+  <div class="zg" id="zoneDraw"></div>
   <p class="res" id="zoneRes"></p>
+  <div id="zoneReset"></div>
 </section>
 
 <section class="slide o">
@@ -208,7 +213,7 @@ document.getElementById('cfgBtn').onclick=()=>{
   GAS=v.trim();try{localStorage.setItem(KEY+'_gas',GAS)}catch(e){}syncLabel(GAS?'已設定':'未連線');
 };
 
-document.getElementById('zoneCards').innerHTML=ZONES.map(z=>`<div class="card">${z.img?`<img class="zimg" src="261210_assets/${z.img}" alt="${z.n}">`:`<div class="zimg">${z.e}</div>`}<h3>${z.n}</h3><p>${z.s}・${z.side}三區</p></div>`).join('');
+document.getElementById('zoneCards').innerHTML=ZONES.map(z=>`<div class="card">${z.img?`<img class="zimg" src="261210_assets/${z.img}" alt="${z.n}">`:`<div class="zimg">${z.e}</div>`}<span class="side" style="background:${z.side==='前'?'#9ED9C8':'#FFD45C'}">${z.side}三區</span><h3>${z.n}</h3><p>${z.s}</p></div>`).join('');
 
 function roll(el,pool,label,done){
   let i=0;el.classList.add('roll');
@@ -219,7 +224,7 @@ function renderZone(){
   const used=Object.values(S.zones);
   document.getElementById('zoneDraw').innerHTML=[1,2,3,4,5,6].map(g=>{
     const z=S.zones[g];
-    return `<div class="card"><h3>第 ${g} 組</h3><p class="res" id="zr${g}">${z!=null?ZONES[z].n:'？'}</p><button class="btn go" data-g="${g}" ${z!=null?'disabled':''}>抽！</button></div>`}).join('')+`<div class="card"><h3>重抽</h3><p>連按兩下清空</p><button class="btn" id="zReset">清空</button></div>`;
+    return `<div class="card"><h3>第 ${g} 組</h3><p class="res" id="zr${g}">${z!=null?ZONES[z].n:'？'}</p><button class="btn go" data-g="${g}" ${z!=null?'disabled':''}>抽！</button></div>`}).join(''); document.getElementById('zoneReset').innerHTML='<button class="btn" id="zReset">清空重抽（連按兩下）</button>';
   document.querySelectorAll('#zoneDraw .btn.go').forEach(b=>b.onclick=()=>{
     const g=+b.dataset.g;const left=[0,1,2,3,4,5].filter(i=>!Object.values(S.zones).includes(i));if(!left.length)return;
     b.disabled=true;const el=document.getElementById('zr'+g);
@@ -248,7 +253,7 @@ document.getElementById('tmGo').onclick=()=>{if(tick){clearInterval(tick);tick=n
 (function(){let h='';for(let x=-40;x<2000;x+=105)h+=`<circle cx="${x}" cy="${110+(x*7%20)}" r="${66+(x*13%18)}" fill="#6FA35E"/>`;for(let x=10;x<2000;x+=95)h+=`<circle cx="${x}" cy="${148+(x*5%12)}" r="${58+(x*11%14)}" fill="#4C8248"/>`;document.getElementById('bush').innerHTML=h})();
 const slides=[...document.querySelectorAll('.slide')];let cur=0;const peek=document.getElementById('peek');
 function show(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle('on',k===cur));document.getElementById('pg').textContent=(cur+1)+' / '+slides.length;
-  peek.classList.remove('up');peek.style.left=(10+((cur*37)%75))+'vw';setTimeout(()=>peek.classList.add('up'),700);try{history.replaceState(null,'','#'+(cur+1))}catch(e){}}
+  peek.classList.remove('up');peek.style.left=([6,72,14,80,24,66,8,76,18,70,30,62][cur%12])+'vw';setTimeout(()=>peek.classList.add('up'),700);try{history.replaceState(null,'','#'+(cur+1))}catch(e){}}
 document.getElementById('prev').onclick=()=>show(cur-1);document.getElementById('next').onclick=()=>show(cur+1);
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key==='PageDown')show(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')show(cur-1)});
 let sx=null;addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));sx=null});
