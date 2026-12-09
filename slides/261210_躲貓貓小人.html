@@ -69,6 +69,8 @@ table.sb td.sc{font-size:clamp(28px,4vw,60px);font-weight:900;text-align:center;
 .rvo h3{color:var(--y);font-size:clamp(24px,3.4vw,52px)}
 .rvo .row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
 .rvo .x{position:absolute;right:20px;top:16px}
+.mz{position:absolute;border:4px solid var(--dk);background:color-mix(in srgb,var(--c) 45%,transparent);border-radius:10px}
+.mz span{position:absolute;left:4px;top:4px;background:var(--dk);color:var(--c);font-weight:900;font-size:clamp(11px,1.1vw,16px);padding:1px 8px;border-radius:99px;white-space:nowrap}
 .sr{position:absolute;left:-9999px}
 </style>
 <script>/* qrcode-generator 1.4.4 (MIT, Kazuhiko Arase) */
@@ -112,11 +114,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   <p class="eb">範圍</p>
   <h2>校園地圖</h2>
   <div style="display:flex;flex-wrap:wrap;gap:2vw;align-items:flex-start">
-    <div style="position:relative;width:min(100%,520px);flex:none"><img src="261210_assets/campus.png" alt="校園平面圖" style="width:100%;border:4px solid var(--dk);border-radius:14px;display:block"></div>
+    <div style="position:relative;width:min(100%,520px,50vh);flex:none"><img src="261210_assets/campus.png" alt="校園平面圖" style="width:100%;border:4px solid var(--dk);border-radius:14px;display:block"><div class="mz" style="left:74.82%;top:71.17%;width:20.57%;height:25.33%;--c:#9ED9C8"><span>① 木棧右</span></div><div class="mz" style="left:35.82%;top:71.17%;width:20.04%;height:25.33%;--c:#9ED9C8"><span>② 木棧左</span></div><div class="mz" style="left:56.91%;top:71.83%;width:16.84%;height:24.17%;--c:#9ED9C8"><span>③ 主路</span></div><div class="mz" style="left:55.85%;top:62.67%;width:19.15%;height:9.17%;--c:#FFD45C"><span>④ 司令台</span></div><div class="mz" style="left:5.14%;top:9.67%;width:38.48%;height:21.67%;--c:#FFD45C"><span>⑤ 中正堂外</span></div><div class="mz" style="left:46.10%;top:6.00%;width:28.19%;height:20.50%;--c:#FFD45C"><span>⑥ 綠色廣場</span></div></div>
     <div style="flex:1;min-width:240px;display:flex;flex-direction:column;gap:1.6vh">
       <div class="card"><h3>前三區</h3><p>① 木棧右（實習處前）<br>② 木棧左（主計室、總務處前）<br>③ 主路</p></div>
       <div class="card"><h3>後三區</h3><p>④ 司令台　⑤ 中正堂外<br>⑥ 綠色廣場（籃球場）</p></div>
-      <div class="card"><h3>抓到的小人</h3><p>直接帶回教室計分</p></div>
+      <div class="card"><h3>抓到的小人</h3><p>先拍照上傳，再帶回教室</p></div>
     </div>
   </div>
 </section>
