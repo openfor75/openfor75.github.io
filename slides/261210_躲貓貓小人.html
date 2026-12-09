@@ -126,7 +126,7 @@ table.sb td.sc{font-size:clamp(28px,4vw,60px);font-weight:900;text-align:center;
     <div class="card"><h3>④ 比</h3><p>拿到藏點旁比比看</p></div>
     <div class="card"><h3>⑤ 晾</h3><p>放在紙上晾乾</p></div>
   </div>
-  <p class="foot">一定墊報紙！9:35 停筆，晾 5 分鐘再藏</p>
+  <p class="foot">一定墊報紙、薄塗！畫完就放好、拍照，9:45 回教室</p>
 </section>
 
 <section class="slide t">
@@ -147,7 +147,7 @@ table.sb td.sc{font-size:clamp(28px,4vw,60px);font-weight:900;text-align:center;
   <p class="eb">藏 → 抓 → 計分</p>
   <h2>遊戲流程</h2>
   <div class="grid">
-    <div class="card"><p class="pill">9:40</p><h3>畫完就藏</h3><p>在自己的區藏好、拍證明照，回教室</p></div>
+    <div class="card"><p class="pill">9:05–9:45</p><h3>畫完就放</h3><p>畫好的人自己藏好、拍證明照、收拾</p></div>
     <div class="card"><p class="pill">10:03</p><h3>開抓！</h3><p>搜對面三區，抓到的帶在身上</p></div>
     <div class="card"><p class="pill">10:30</p><h3>吹哨收工</h3><p>沒被抓的自己拿回來，全部回教室</p></div>
     <div class="card"><p class="pill">10:35</p><h3>教室計分・翻牌</h3><p>秀證明照、投票、頒獎</p></div>
@@ -160,9 +160,9 @@ table.sb td.sc{font-size:clamp(28px,4vw,60px);font-weight:900;text-align:center;
 
 <section class="slide c">
   <p class="eb">計時器</p>
-  <h2 class="timer" id="tm">05:00</h2>
+  <h2 class="timer" id="tm">40:00</h2>
   <div style="display:flex;flex-wrap:wrap;gap:12px">
-    <button class="btn" data-t="300">藏 5 分</button>
+    <button class="btn" data-t="2400">上色 40 分</button>
     <button class="btn" data-t="1620">開抓 27 分</button>
     <button class="btn go" id="tmGo">開始／暫停</button>
   </div>
@@ -244,7 +244,7 @@ document.getElementById('undo').onclick=()=>{const h=S.hist.pop();if(!h)return;S
 function renderAll(){renderZone();renderSB()}
 renderAll();
 
-let left=300,tick=null;const tm=document.getElementById('tm');
+let left=2400,tick=null;const tm=document.getElementById('tm');
 function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.4,.8].forEach(t=>{const o=a.createOscillator();o.frequency.value=880;o.connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+.25)})}catch(e){}}
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{clearInterval(tick);tick=null;left=+b.dataset.t;tm.textContent=fmt(left)});
