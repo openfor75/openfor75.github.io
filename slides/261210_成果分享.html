@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>躲貓貓小人｜成果分享</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{--dk:#1F3D2E;--lt:#FFFDF5;--y:#FFD45C;--o:#FFA95E;--t:#9ED9C8;--cream:#F7F4EA;--acc:#A3471B}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--dk);font-family:'LINE Seed TW','Noto Sans TC',sans-serif;color:var(--dk);overflow:hidden}
+.deck{position:relative;width:100vw;height:100dvh}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;gap:2.2vh;padding:5vh 5vw 16vh;overflow-y:auto}
+.slide.on{display:flex}
+.slide.y{background:var(--y)}.slide.o{background:var(--o)}.slide.t{background:var(--t)}.slide.c{background:var(--cream)}.slide.d{background:var(--dk);color:var(--lt)}
+.eb{align-self:flex-start;background:var(--dk);color:var(--y);padding:.35em 1em;border-radius:99px;font-weight:700;font-size:clamp(14px,1.9vw,26px);transform:rotate(-2deg);letter-spacing:2px}
+.d .eb{background:var(--y);color:var(--dk)}
+h1{margin:0;font-size:clamp(48px,10vw,150px);font-weight:900;line-height:1.05;color:var(--y)}
+h2{margin:0;font-size:clamp(30px,5.4vw,84px);font-weight:900;line-height:1.15}
+h3{margin:0;font-size:clamp(20px,2.4vw,36px);font-weight:900;line-height:1.25}
+p{margin:0;font-size:clamp(15px,1.8vw,28px);line-height:1.5}
+.grid{display:grid;gap:2.2vw;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--lt);border:4px solid var(--dk);border-radius:22px;padding:2.2vh 1.6vw;box-shadow:8px 8px 0 var(--dk);display:flex;flex-direction:column;gap:1vh}
+.card:nth-child(odd){transform:rotate(-1deg)}.card:nth-child(even){transform:rotate(1deg)}
+.pill{align-self:flex-start;background:var(--dk);color:var(--lt);border-radius:99px;padding:.2em .9em;font-weight:700;font-size:clamp(13px,1.5vw,22px)}
+.big{font-size:clamp(40px,6vw,96px);font-weight:900;color:var(--acc);line-height:1}
+.foot{align-self:flex-start;background:var(--dk);color:var(--lt);padding:.5em 1.2em;border-radius:18px;font-weight:700}
+.bush{position:fixed;left:0;bottom:0;width:100vw;height:13vh;pointer-events:none;z-index:1;display:block}
+.peek{position:fixed;bottom:6vh;width:clamp(70px,9vw,140px);z-index:0;transition:transform .6s cubic-bezier(.3,1.6,.5,1);transform:translateY(120%)}
+.peek.up{transform:translateY(0)}
+nav{position:fixed;z-index:5;left:50%;bottom:1.6vh;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:rgba(31,61,46,.92);padding:8px 12px;border-radius:99px}
+nav button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:8px 16px;background:var(--y);color:var(--dk);cursor:pointer;font-size:16px}
+nav span{color:var(--lt);font-weight:700;min-width:60px;text-align:center}
+.cfg{position:fixed;z-index:6;right:12px;top:12px;font:inherit;border:0;border-radius:99px;padding:6px 12px;background:rgba(255,253,245,.85);cursor:pointer;font-size:14px}
+.zg{display:grid;gap:1.6vw;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:1100px){.zg{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.zg .card{padding:1.4vh 1vw}
+.side{align-self:flex-start;border-radius:99px;padding:.1em .7em;font-weight:900;font-size:clamp(12px,1.3vw,18px)}
+.zimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:3px solid var(--dk);background:#e9e4d4;display:flex;align-items:center;justify-content:center;font-size:48px}
+.btn{font:inherit;font-weight:900;border:4px solid var(--dk);border-radius:16px;padding:.5em 1em;background:var(--lt);box-shadow:5px 5px 0 var(--dk);cursor:pointer;font-size:clamp(15px,1.8vw,26px);color:var(--dk)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--dk)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.go{background:var(--y)}
+.res{font-size:clamp(18px,2.4vw,36px);font-weight:900;min-height:1.4em}
+.roll{animation:shake .12s linear infinite}
+@keyframes shake{0%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}100%{transform:rotate(-2deg)}}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+.popin{animation:pop .5s both}
+table.sb{width:100%;border-collapse:separate;border-spacing:0 10px}
+table.sb td{background:var(--lt);border-top:4px solid var(--dk);border-bottom:4px solid var(--dk);padding:8px 10px;font-size:clamp(14px,1.7vw,24px);font-weight:700}
+table.sb td:first-child{border-left:4px solid var(--dk);border-radius:16px 0 0 16px}
+table.sb td:last-child{border-right:4px solid var(--dk);border-radius:0 16px 16px 0}
+table.sb td.sc{font-size:clamp(28px,4vw,60px);font-weight:900;text-align:center;min-width:2.2em}
+.sbtn{font:inherit;font-weight:900;border:3px solid var(--dk);border-radius:12px;padding:6px 10px;margin:2px;background:var(--y);cursor:pointer;font-size:clamp(13px,1.5vw,20px)}
+.sbtn.neg{background:#F4B5A6}
+.lead td{background:#FFF1B8 !important}
+.timer{font-size:clamp(56px,11vw,170px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.pc{display:flex;gap:12px;align-items:center}
+.status{font-size:13px;opacity:.75}
+.qrrow{display:flex;gap:3vw;align-items:center;flex-wrap:wrap}
+.qrbox{flex:none;background:#fff;border:4px solid var(--dk);border-radius:22px;padding:16px;box-shadow:8px 8px 0 var(--dk);width:clamp(220px,26vw,400px);aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700}
+.qrbox svg{width:100%;height:100%;display:block}
+.rvo{position:fixed;inset:0;z-index:20;background:rgba(20,40,30,.96);display:none;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:3vh 3vw;color:var(--lt)}
+.rvo.on{display:flex}
+.rvo img{height:58vh;width:auto;max-width:90vw;object-fit:contain;border:6px solid var(--y);border-radius:20px;background:#fff}
+.rvo .ph{height:58vh;width:min(90vw,44vh);border:6px dashed var(--y);border-radius:20px;display:flex;align-items:center;justify-content:center;text-align:center;padding:2vw;font-size:clamp(16px,2vw,28px)}
+.rvo h3{color:var(--y);font-size:clamp(24px,3.4vw,52px)}
+.rvo .row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.rvo .x{position:absolute;right:20px;top:16px}
+.mz{position:absolute;border:4px solid var(--dk);background:color-mix(in srgb,var(--c) 45%,transparent);border-radius:10px}
+.mz span{position:absolute;left:4px;top:4px;background:var(--dk);color:var(--c);font-weight:900;font-size:clamp(11px,1.1vw,16px);padding:1px 8px;border-radius:99px;white-space:nowrap}
+.sr{position:absolute;left:-9999px}
+
+.bars{display:flex;gap:8px;align-items:flex-end;height:16vh;margin-top:1vh}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-weight:700;font-size:clamp(12px,1.3vw,18px)}
+.bars i{display:block;width:100%;background:var(--acc);border-radius:8px 8px 0 0;min-height:3px;transition:height .6s}
+.hbars{display:flex;flex-direction:column;gap:1.2vh;margin-top:1vh}
+.hbars div{display:grid;grid-template-columns:7em 1fr 2.5em;gap:8px;align-items:center;font-weight:700;font-size:clamp(13px,1.5vw,22px)}
+.hbars i{display:block;height:2.4vh;background:var(--acc);border-radius:99px;min-width:3px;transition:width .6s}
+.quotes{display:grid;gap:2vw;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.quotes .card p{font-size:clamp(17px,2.1vw,32px);font-weight:700}
+.wall{display:grid;gap:1.4vw;grid-template-columns:repeat(auto-fill,minmax(min(45%,200px),1fr))}
+.wall img{width:100%;aspect-ratio:3/4;object-fit:cover;border:4px solid var(--y);border-radius:14px;background:#fff}
+</style>
+</head>
+<body>
+<div class="deck">
+<section class="slide d">
+  <p class="eb">商二乙・12/10 成果分享</p>
+  <h1>躲貓貓小人</h1>
+  <p style="font-size:clamp(20px,3vw,44px);font-weight:900">3D 列印 × 保護色 × 校園大地遊戲</p>
+  <p style="opacity:.85">三節連堂・33 人・6 組</p>
+</section>
+
+<section class="slide y">
+  <p class="eb">設計想法</p>
+  <h2>把「觀察」變成遊戲</h2>
+  <div class="grid">
+    <div class="card"><p class="big">🖨️</p><h3>3D 列印白色小人</h3><p>每人一隻，像一張空白畫布</p></div>
+    <div class="card"><p class="big">🎨</p><h3>保護色</h3><p>對著實景調色，畫成跟環境一樣</p></div>
+    <div class="card"><p class="big">🙈</p><h3>藏與找</h3><p>藏得好、找得準，兩邊都要觀察力</p></div>
+    <div class="card"><p class="big">🏆</p><h3>組隊對抗</h3><p>前三區對後三區，有勝負才有投入</p></div>
+  </div>
+</section>
+
+<section class="slide t">
+  <p class="eb">三節課怎麼跑</p>
+  <h2>學 → 畫 → 找</h2>
+  <div class="grid g3">
+    <div class="card"><p class="pill">第一節</p><h3>學調色</h3><p>實習老師教調色、上色，用印壞的小人試色；組長抽區域</p></div>
+    <div class="card"><p class="pill">第二節</p><h3>實景上色＋藏</h3><p>到自己的區對著環境畫，畫完就藏，拍照上傳</p></div>
+    <div class="card"><p class="pill">第三節</p><h3>搜索＋翻牌</h3><p>搜對面三區，抓到拍照；大螢幕審照片、填問卷、頒獎</p></div>
+  </div>
+</section>
+
+<section class="slide o">
+  <p class="eb">玩法上的安排</p>
+  <h2>讓 33 人同時在校園玩</h2>
+  <div class="grid">
+    <div class="card"><h3>六區前後對抗</h3><p>同半邊不互搜，大家可以同時藏，不怕被偷看</p></div>
+    <div class="card"><h3>拍照當證據</h3><p>抓到先拍照上傳，老師在大螢幕審核才加分</p></div>
+    <div class="card"><h3>零紙張</h3><p>抽籤、計分、上傳、問卷都在網頁上完成</p></div>
+    <div class="card"><h3>個資不上網</h3><p>學生只輸入座號，姓名只存在老師的雲端</p></div>
+  </div>
+</section>
+
+<section class="slide c">
+  <p class="eb">今天的數字</p>
+  <h2>大家有多投入？</h2>
+  <div class="grid">
+    <div class="card"><p class="big" id="nResp">—</p><p>填了回饋問卷</p></div>
+    <div class="card"><p class="big" id="nPhoto">—</p><p>張上色與藏點照片</p></div>
+    <div class="card"><p class="big" id="nFind">—</p><p>隻小人被抓到（審核通過）</p></div>
+    <div class="card"><p class="big" id="nSurv">—</p><p>隻小人撐到最後沒被找到</p></div>
+  </div>
+  <p class="status" id="nVid"></p>
+</section>
+
+<section class="slide y">
+  <p class="eb">學生怎麼說</p>
+  <h2>好玩嗎？學會了嗎？</h2>
+  <div class="grid">
+    <div class="card"><h3>今天好玩嗎</h3><p class="big" id="funAvg">—</p><div class="bars" id="funBar"></div></div>
+    <div class="card"><h3>學會調色上色了嗎</h3><p class="big" id="paintAvg">—</p><div class="bars" id="paintBar"></div></div>
+    <div class="card"><h3>最喜歡哪一段</h3><div class="hbars" id="favBar"></div></div>
+  </div>
+</section>
+
+<section class="slide t">
+  <p class="eb">學生原話</p>
+  <h2>今天最難忘的一刻</h2>
+  <div class="quotes" id="moments"><p class="status">等學生填問卷…</p></div>
+  <div><button class="btn" id="moreQ">換一批</button></div>
+</section>
+
+<section class="slide d">
+  <p class="eb">照片牆</p>
+  <h2 style="color:var(--y)">被抓到的偽裝高手</h2>
+  <div class="wall" id="wall"><p>審核通過的照片會出現在這裡</p></div>
+</section>
+
+<section class="slide c">
+  <p class="eb">最後成績</p>
+  <h2>各組分數</h2>
+  <table class="sb" id="sb"></table>
+  <p class="status">分數＝照片審核通過數＋撐到最後的人數×3</p>
+</section>
+
+<section class="slide o">
+  <p class="eb">下次怎麼改</p>
+  <h2>學生給的建議</h2>
+  <div class="quotes" id="advice"><p class="status">等學生填問卷…</p></div>
+</section>
+
+<section class="slide d">
+  <p class="eb">謝謝聆聽</p>
+  <h1>躲貓貓小人</h1>
+  <p style="font-size:clamp(18px,2.4vw,36px)">商業經營科・商二乙</p>
+</section>
+</div>
+<svg class="bush" viewBox="0 0 1920 170" preserveAspectRatio="none" aria-hidden="true" id="bush"></svg>
+<svg class="peek" id="peek" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-6 50 50)"><path d="M26 100 V84 C26 72 36 66 50 66 C64 66 74 72 74 84 V100 Z" fill="#FBFAF6" stroke="#1F3D2E" stroke-width="3"/><circle cx="50" cy="42" r="23" fill="#FBFAF6" stroke="#1F3D2E" stroke-width="3"/></g></svg>
+<button class="cfg" id="cfgBtn" aria-label="雲端設定">☁ <span id="sync">未連線</span></button>
+<nav><button id="prev" aria-label="上一張">◀</button><span id="pg">1 / 1</span><button id="next" aria-label="下一張">▶</button></nav>
+<script>
+const K='hideseek261210';
+let GAS='';try{GAS=localStorage.getItem(K+'_gas')||''}catch(e){}
+const $=id=>document.getElementById(id);
+function syncLabel(t){$('sync').textContent=t}
+$('cfgBtn').onclick=()=>{const v=prompt('貼上 Google Apps Script 網址',GAS);if(v===null)return;GAS=v.trim();try{localStorage.setItem(K+'_gas',GAS)}catch(e){}load()};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D=null;
+function avg(d){let n=0,s=0;for(const k in d){n+=d[k];s+=k*d[k]}return n?(s/n).toFixed(1):'—'}
+function bars(id,d){const m=Math.max(1,...Object.values(d));$(id).innerHTML=[1,2,3,4,5].map(k=>`<div>${d[k]||0}<i style="height:${(d[k]||0)/m*80}%"></i>${k}</div>`).join('')}
+function pick(a,n){return a.slice().sort(()=>Math.random()-.5).slice(0,n)}
+function quotes(id,a,n){$(id).innerHTML=a.length?pick(a,n).map(t=>`<div class="card"><p>「${esc(t)}」</p></div>`).join(''):'<p class="status">還沒有人寫</p>'}
+function render(){if(!D)return;const s=D.survey;
+  $('nResp').textContent=`${s.n}/${D.total}`;$('nPhoto').textContent=D.photos.files;$('nFind').textContent=D.finds.ok;
+  let surv=0;for(const g in D.groups)surv+=D.groups[g].survived;$('nSurv').textContent=surv;
+  $('nVid').textContent=`另外還有 ${D.videos} 支尋寶影片`;
+  $('funAvg').textContent=avg(s.fun);bars('funBar',s.fun);$('paintAvg').textContent=avg(s.paint);bars('paintBar',s.paint);
+  const favs=['調色上色','藏小人','抓小人','翻牌計分'],fm=Math.max(1,...favs.map(f=>s.fav[f]||0));
+  $('favBar').innerHTML=favs.map(f=>`<div><span>${f}</span><i style="width:${(s.fav[f]||0)/fm*100}%"></i><span>${s.fav[f]||0}</span></div>`).join('');
+  quotes('moments',s.moments,6);quotes('advice',s.advice,6);
+  $('wall').innerHTML=D.pics.length?D.pics.map(u=>`<img src="${u}" alt="被抓到的小人">`).join(''):'<p>審核通過的照片會出現在這裡</p>';
+  const sc=[1,2,3,4,5,6].map(g=>({g,v:D.groups[g].found+3*D.groups[g].survived,o:D.groups[g]})).sort((a,b)=>b.v-a.v);
+  $('sb').innerHTML=sc.map((r,i)=>`<tr class="${i===0&&r.v>0?'lead':''}"><td>${i===0&&r.v>0?'👑 ':''}第 ${r.g} 組</td><td class="sc">${r.v}</td><td>抓到 ${r.o.found}・撐到最後 ${r.o.survived}</td></tr>`).join('');
+}
+function load(){if(!GAS){syncLabel('未連線');return}syncLabel('更新中…');
+  fetch(GAS+(GAS.includes('?')?'&':'?')+'action=summary').then(r=>r.json()).then(j=>{if(!j.ok)throw 0;D=j;render();syncLabel('已更新 '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}))}).catch(()=>syncLabel('更新失敗，按這裡重試'))}
+$('moreQ').onclick=()=>D&&quotes('moments',D.survey.moments,6);
+$('sync').parentElement.addEventListener('dblclick',load);
+load();setInterval(load,60000);
+
+(function(){let h='';for(let x=-40;x<2000;x+=105)h+=`<circle cx="${x}" cy="${110+(x*7%20)}" r="${66+(x*13%18)}" fill="#6FA35E"/>`;for(let x=10;x<2000;x+=95)h+=`<circle cx="${x}" cy="${148+(x*5%12)}" r="${58+(x*11%14)}" fill="#4C8248"/>`;$('bush').innerHTML=h})();
+const slides=[...document.querySelectorAll('.slide')];let cur=0;const peek=$('peek');
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle('on',k===cur));$('pg').textContent=(cur+1)+' / '+slides.length;
+  peek.classList.remove('up');peek.style.left=([6,72,14,80,24,66,8,76,18,70,30][cur%11])+'vw';setTimeout(()=>peek.classList.add('up'),700);try{history.replaceState(null,'','#'+(cur+1))}catch(e){}}
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')show(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')show(cur-1)});
+let sx=null;addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));sx=null});
+show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
