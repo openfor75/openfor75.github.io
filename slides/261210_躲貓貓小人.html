@@ -246,7 +246,7 @@ const ZONES=[{n:'① 木棧右區',s:'實習處前',img:'deck.jpg',side:'前'},{
 const KEY='hideseek261210';
 let S={zones:{},score:{1:0,2:0,3:0,4:0,5:0,6:0},hist:[]};
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)S=Object.assign(S,v)}catch(e){}
-let GAS='';try{GAS=localStorage.getItem(KEY+'_gas')||''}catch(e){}
+const GAS_DEFAULT='https://script.google.com/macros/s/AKfycbxSgsObfp9mdF5WMQkRH1oYzsZtfVA5qhmnhaOmXzt--LHSauj80So41e5hT1mABG7q_w/exec';let GAS=GAS_DEFAULT;try{GAS=localStorage.getItem(KEY+'_gas')||GAS_DEFAULT}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function syncLabel(t){document.getElementById('sync').textContent=t}
 syncLabel(GAS?'已設定':'未連線');

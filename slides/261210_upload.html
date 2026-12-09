@@ -169,7 +169,7 @@ const ls={get:k=>{try{return localStorage.getItem(K+k)}catch(e){return null}},se
 // 讀 QR code 帶進來的雲端網址
 const hp=new URLSearchParams(location.hash.slice(1));
 if(hp.get('g'))ls.set('gas',hp.get('g'));
-const GAS=ls.get('gas')||'';
+const GAS=ls.get('gas')||'https://script.google.com/macros/s/AKfycbxSgsObfp9mdF5WMQkRH1oYzsZtfVA5qhmnhaOmXzt--LHSauj80So41e5hT1mABG7q_w/exec';
 if(!GAS)document.getElementById('noGas').hidden=false;
 try{history.replaceState(null,'',location.pathname)}catch(e){}
 

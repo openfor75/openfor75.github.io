@@ -185,7 +185,7 @@ table.sb td.sc{font-size:clamp(28px,4vw,60px);font-weight:900;text-align:center;
 <nav><button id="prev" aria-label="上一張">◀</button><span id="pg">1 / 1</span><button id="next" aria-label="下一張">▶</button></nav>
 <script>
 const K='hideseek261210';
-let GAS='';try{GAS=localStorage.getItem(K+'_gas')||''}catch(e){}
+const GAS_DEFAULT='https://script.google.com/macros/s/AKfycbxSgsObfp9mdF5WMQkRH1oYzsZtfVA5qhmnhaOmXzt--LHSauj80So41e5hT1mABG7q_w/exec';let GAS=GAS_DEFAULT;try{GAS=localStorage.getItem(K+'_gas')||GAS_DEFAULT}catch(e){}
 const $=id=>document.getElementById(id);
 function syncLabel(t){$('sync').textContent=t}
 $('cfgBtn').onclick=()=>{const v=prompt('貼上 Google Apps Script 網址',GAS);if(v===null)return;GAS=v.trim();try{localStorage.setItem(K+'_gas',GAS)}catch(e){}load()};
