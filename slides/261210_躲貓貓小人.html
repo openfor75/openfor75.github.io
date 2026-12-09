@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>躲貓貓小人｜商二乙 12/10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{--dk:#1F3D2E;--lt:#FFFDF5;--y:#FFD45C;--o:#FFA95E;--t:#9ED9C8;--cream:#F7F4EA;--acc:#A3471B}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--dk);font-family:'LINE Seed TW','Noto Sans TC',sans-serif;color:var(--dk);overflow:hidden}
+.deck{position:relative;width:100vw;height:100dvh}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;gap:2.2vh;padding:5vh 5vw 16vh;overflow-y:auto}
+.slide.on{display:flex}
+.slide.y{background:var(--y)}.slide.o{background:var(--o)}.slide.t{background:var(--t)}.slide.c{background:var(--cream)}.slide.d{background:var(--dk);color:var(--lt)}
+.eb{align-self:flex-start;background:var(--dk);color:var(--y);padding:.35em 1em;border-radius:99px;font-weight:700;font-size:clamp(14px,1.9vw,26px);transform:rotate(-2deg);letter-spacing:2px}
+.d .eb{background:var(--y);color:var(--dk)}
+h1{margin:0;font-size:clamp(48px,10vw,150px);font-weight:900;line-height:1.05;color:var(--y)}
+h2{margin:0;font-size:clamp(30px,5.4vw,84px);font-weight:900;line-height:1.15}
+h3{margin:0;font-size:clamp(20px,2.4vw,36px);font-weight:900;line-height:1.25}
+p{margin:0;font-size:clamp(15px,1.8vw,28px);line-height:1.5}
+.grid{display:grid;gap:2.2vw;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--lt);border:4px solid var(--dk);border-radius:22px;padding:2.2vh 1.6vw;box-shadow:8px 8px 0 var(--dk);display:flex;flex-direction:column;gap:1vh}
+.card:nth-child(odd){transform:rotate(-1deg)}.card:nth-child(even){transform:rotate(1deg)}
+.pill{align-self:flex-start;background:var(--dk);color:var(--lt);border-radius:99px;padding:.2em .9em;font-weight:700;font-size:clamp(13px,1.5vw,22px)}
+.big{font-size:clamp(40px,6vw,96px);font-weight:900;color:var(--acc);line-height:1}
+.foot{align-self:flex-start;background:var(--dk);color:var(--lt);padding:.5em 1.2em;border-radius:18px;font-weight:700}
+.bush{position:fixed;left:0;right:0;bottom:0;height:13vh;pointer-events:none;z-index:1}
+.peek{position:fixed;bottom:6vh;width:clamp(70px,9vw,140px);z-index:0;transition:transform .6s cubic-bezier(.3,1.6,.5,1);transform:translateY(120%)}
+.peek.up{transform:translateY(0)}
+nav{position:fixed;z-index:5;left:50%;bottom:1.6vh;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:rgba(31,61,46,.92);padding:8px 12px;border-radius:99px}
+nav button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:8px 16px;background:var(--y);color:var(--dk);cursor:pointer;font-size:16px}
+nav span{color:var(--lt);font-weight:700;min-width:60px;text-align:center}
+.cfg{position:fixed;z-index:6;right:12px;top:12px;font:inherit;border:0;border-radius:99px;padding:6px 12px;background:rgba(255,253,245,.85);cursor:pointer;font-size:14px}
+.zimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:3px solid var(--dk);background:#e9e4d4;display:flex;align-items:center;justify-content:center;font-size:48px}
+.btn{font:inherit;font-weight:900;border:4px solid var(--dk);border-radius:16px;padding:.5em 1em;background:var(--lt);box-shadow:5px 5px 0 var(--dk);cursor:pointer;font-size:clamp(15px,1.8vw,26px);color:var(--dk)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--dk)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.go{background:var(--y)}
+.res{font-size:clamp(18px,2.4vw,36px);font-weight:900;min-height:1.4em}
+.roll{animation:shake .12s linear infinite}
+@keyframes shake{0%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}100%{transform:rotate(-2deg)}}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+.popin{animation:pop .5s both}
+table.sb{width:100%;border-collapse:separate;border-spacing:0 10px}
+table.sb td{background:var(--lt);border-top:4px solid var(--dk);border-bottom:4px solid var(--dk);padding:8px 10px;font-size:clamp(14px,1.7vw,24px);font-weight:700}
+table.sb td:first-child{border-left:4px solid var(--dk);border-radius:16px 0 0 16px}
+table.sb td:last-child{border-right:4px solid var(--dk);border-radius:0 16px 16px 0}
+.sc{font-size:clamp(28px,4vw,60px);font-weight:900;text-align:center;min-width:2.2em}
+.sbtn{font:inherit;font-weight:900;border:3px solid var(--dk);border-radius:12px;padding:6px 10px;margin:2px;background:var(--y);cursor:pointer;font-size:clamp(13px,1.5vw,20px)}
+.sbtn.neg{background:#F4B5A6}
+.lead td{background:#FFF1B8 !important}
+.timer{font-size:clamp(56px,11vw,170px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.pc{display:flex;gap:12px;align-items:center}
+.status{font-size:13px;opacity:.75}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<section class="slide d">
+  <p class="eb">1、2、3……躲好了沒？</p>
+  <h1>躲貓貓小人</h1>
+  <p style="font-size:clamp(22px,3.4vw,56px);font-weight:700">藏好自己的，抓走別人的</p>
+  <p style="opacity:.85">商二乙｜12/10 三節連堂</p>
+</section>
+
+<section class="slide y">
+  <p class="eb">今天的任務</p>
+  <h2>三節課，一條線串起來</h2>
+  <div class="grid g3">
+    <div class="card"><p class="pill">8:00 第一節</p><h3>抽區＋學調色</h3><p>抽到你的地盤，跟實習老師學調色，用練習品試色。</p></div>
+    <div class="card"><p class="pill">9:00 第二節</p><h3>現場上色</h3><p>帶顏料到自己的區，對著實景畫。</p></div>
+    <div class="card"><p class="pill">10:00 第三節</p><h3>開抓！</h3><p>藏在自己區，去搜對面三區。</p></div>
+  </div>
+</section>
+
+<section class="slide t">
+  <p class="eb">遊戲的秘密</p>
+  <h2>藏得好不好，<br>看的是顏色。</h2>
+  <p>變色龍靠保護色躲過天敵。你的小人也一樣：坐在你的區，看著旁邊的東西調色。</p>
+</section>
+
+<section class="slide o">
+  <p class="eb">6 組・6 區・前後對抗</p>
+  <h2>你的地盤在哪？</h2>
+  <div class="grid g3" id="zoneCards"></div>
+  <p class="foot">前三區（①②③）搜後三區，後三區（④⑤⑥）搜前三區</p>
+</section>
+
+<section class="slide c">
+  <p class="eb">範圍</p>
+  <h2>校園地圖</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:2vw;align-items:flex-start">
+    <div style="position:relative;width:min(100%,520px);flex:none"><img src="261210_assets/campus.png" alt="校園平面圖" style="width:100%;border:4px solid var(--dk);border-radius:14px;display:block"></div>
+    <div style="flex:1;min-width:240px;display:flex;flex-direction:column;gap:1.6vh">
+      <div class="card"><h3>前三區</h3><p>① 木棧右（實習處前）<br>② 木棧左（主計室、總務處前）<br>③ 主路</p></div>
+      <div class="card"><h3>後三區</h3><p>④ 司令台　⑤ 中正堂外<br>⑥ 綠色廣場（籃球場）</p></div>
+      <div class="card"><h3>抓到的小人</h3><p>直接帶回教室計分</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide y">
+  <p class="eb">8:00 抽區域</p>
+  <h2>組長上來抽！</h2>
+  <div class="grid" id="zoneDraw"></div>
+  <p class="res" id="zoneRes"></p>
+</section>
+
+<section class="slide o">
+  <p class="eb">第一節｜實習老師教學</p>
+  <h2>上色 5 步驟</h2>
+  <div class="grid">
+    <div class="card"><h3>① 磨</h3><p>砂紙磨掉支撐痕和毛邊</p></div>
+    <div class="card"><h3>② 底</h3><p>先塗一層底色</p></div>
+    <div class="card"><h3>③ 疊</h3><p>直接疊深淺、畫紋路</p></div>
+    <div class="card"><h3>④ 比</h3><p>拿到藏點旁比比看</p></div>
+    <div class="card"><h3>⑤ 晾</h3><p>放在紙上晾乾</p></div>
+  </div>
+  <p class="foot">第二節一定墊報紙！9:38 停筆</p>
+</section>
+
+<section class="slide t">
+  <p class="eb">9:40 講規則</p>
+  <h2>哪裡可以藏？</h2>
+  <div class="grid g3">
+    <div class="card"><h3>✔ 看得到</h3><p>站著找就能看到一部分</p></div>
+    <div class="card"><h3>✔ 藏在自己的區</h3><p>不可以跑到別區</p></div>
+    <div class="card"><h3>✔ 拍證明照</h3><p>被抓時用來認領</p></div>
+    <div class="card"><h3>✘ 要翻要搬</h3><p>抽屜、垃圾桶、埋土裡都不行</p></div>
+    <div class="card"><h3>✘ 要爬才放得到</h3><p>不踩椅子、不爬樹</p></div>
+    <div class="card"><h3>✘ 用東西蓋住</h3><p>只能靠顏色偽裝</p></div>
+  </div>
+  <p class="foot">不進跑道操場・不大聲喊叫・不踩灌木叢・不靠近教室窗邊</p>
+</section>
+
+<section class="slide t">
+  <p class="eb">第三節</p>
+  <h2>遊戲流程</h2>
+  <div class="grid">
+    <div class="card"><p class="pill">10:02</p><h3>6 組同時藏</h3><p>4 分鐘・拍證明照</p></div>
+    <div class="card"><p class="pill">10:06</p><h3>開抓！</h3><p>搜對面三區，抓到的帶在身上</p></div>
+    <div class="card"><p class="pill">10:30</p><h3>吹哨收工</h3><p>沒被抓的自己拿回來，全部回教室</p></div>
+    <div class="card"><p class="pill">10:35</p><h3>教室計分・翻牌</h3><p>秀證明照、投票、頒獎</p></div>
+  </div>
+  <div class="grid g3">
+    <div class="card"><p class="big">＋1</p><p>抓到對面的小人</p></div>
+    <div class="card"><p class="big">＋3</p><p>自己的撐到最後</p></div>
+  </div>
+</section>
+
+<section class="slide c">
+  <p class="eb">計時器</p>
+  <h2 class="timer" id="tm">04:00</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:12px">
+    <button class="btn" data-t="240">藏 4 分</button>
+    <button class="btn" data-t="1440">開抓 24 分</button>
+    <button class="btn go" id="tmGo">開始／暫停</button>
+  </div>
+  <p class="status">時間到會「嗶」三聲</p>
+</section>
+
+<section class="slide y">
+  <p class="eb">排行榜</p>
+  <h2>現在誰領先？</h2>
+  <table class="sb" id="sb"></table>
+  <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="undo">復原上一步</button></div>
+</section>
+
+<section class="slide d">
+  <p class="eb">遊戲結束前</p>
+  <h1>翻牌！</h1>
+  <p style="font-size:clamp(18px,2.6vw,40px)">沒被抓到的人，打開證明照給大家看你藏在哪裡！</p>
+  <p style="font-size:clamp(24px,3.6vw,56px);font-weight:900;color:var(--y)">準備好了嗎？</p>
+</section>
+
+</div>
+
+<svg class="bush" viewBox="0 0 1920 170" preserveAspectRatio="none" aria-hidden="true" id="bush"></svg>
+<svg class="peek" id="peek" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-6 50 50)"><path d="M26 100 V84 C26 72 36 66 50 66 C64 66 74 72 74 84 V100 Z" fill="#FBFAF6" stroke="#1F3D2E" stroke-width="3"/><circle cx="50" cy="42" r="23" fill="#FBFAF6" stroke="#1F3D2E" stroke-width="3"/></g></svg>
+<button class="cfg" id="cfgBtn" aria-label="雲端設定">☁ <span id="sync">未連線</span></button>
+<nav><button id="prev" aria-label="上一張">◀</button><span id="pg">1 / 1</span><button id="next" aria-label="下一張">▶</button></nav>
+
+<script>
+const ZONES=[{n:'① 木棧右區',s:'實習處前',img:'deck.jpg',side:'前'},{n:'② 木棧左區',s:'主計室、總務處前',img:'deck.jpg',side:'前'},{n:'③ 主路區',s:'方磚、紅磚、花台',img:'main.jpg',side:'前'},{n:'④ 司令台區',s:'木格柵、階梯',img:'stage.jpg',side:'後'},{n:'⑤ 中正堂外',s:'活動中心外牆',img:'',side:'後',e:'🏛'},{n:'⑥ 綠色廣場',s:'籃球場一帶',img:'',side:'後',e:'🏀'}];
+const KEY='hideseek261210';
+let S={zones:{},score:{1:0,2:0,3:0,4:0,5:0,6:0},hist:[]};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)S=Object.assign(S,v)}catch(e){}
+let GAS='';try{GAS=localStorage.getItem(KEY+'_gas')||''}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function syncLabel(t){document.getElementById('sync').textContent=t}
+syncLabel(GAS?'已設定':'未連線');
+function push(kind,group,detail){
+  save();
+  if(!GAS)return;
+  syncLabel('上傳中…');
+  fetch(GAS,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({kind,group,detail,state:S,ts:new Date().toISOString()})})
+   .then(()=>syncLabel('已上傳 '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}))).catch(()=>syncLabel('上傳失敗（已存在本機）'));
+}
+document.getElementById('cfgBtn').onclick=()=>{
+  const v=prompt('貼上 Google Apps Script 網址（留空＝只存在這台裝置）\n輸入 load 可從雲端載入最新紀錄',GAS);
+  if(v===null)return;
+  if(v.trim()==='load'){if(!GAS)return alert('請先設定網址');fetch(GAS).then(r=>r.json()).then(j=>{if(j&&j.state){S=Object.assign(S,j.state);save();renderAll();alert('已載入雲端紀錄')}}).catch(()=>alert('載入失敗'));return}
+  GAS=v.trim();try{localStorage.setItem(KEY+'_gas',GAS)}catch(e){}syncLabel(GAS?'已設定':'未連線');
+};
+
+document.getElementById('zoneCards').innerHTML=ZONES.map(z=>`<div class="card">${z.img?`<img class="zimg" src="261210_assets/${z.img}" alt="${z.n}">`:`<div class="zimg">${z.e}</div>`}<h3>${z.n}</h3><p>${z.s}・${z.side}三區</p></div>`).join('');
+
+function roll(el,pool,label,done){
+  let i=0;el.classList.add('roll');
+  const iv=setInterval(()=>{el.textContent=label(pool[i++%pool.length])},80);
+  setTimeout(()=>{clearInterval(iv);el.classList.remove('roll');done()},1600);
+}
+function renderZone(){
+  const used=Object.values(S.zones);
+  document.getElementById('zoneDraw').innerHTML=[1,2,3,4,5,6].map(g=>{
+    const z=S.zones[g];
+    return `<div class="card"><h3>第 ${g} 組</h3><p class="res" id="zr${g}">${z!=null?ZONES[z].n:'？'}</p><button class="btn go" data-g="${g}" ${z!=null?'disabled':''}>抽！</button></div>`}).join('')+`<div class="card"><h3>重抽</h3><p>連按兩下清空</p><button class="btn" id="zReset">清空</button></div>`;
+  document.querySelectorAll('#zoneDraw .btn.go').forEach(b=>b.onclick=()=>{
+    const g=+b.dataset.g;const left=[0,1,2,3,4,5].filter(i=>!Object.values(S.zones).includes(i));if(!left.length)return;
+    b.disabled=true;const el=document.getElementById('zr'+g);
+    roll(el,left,i=>ZONES[i].n,()=>{const pick=left[Math.floor(Math.random()*left.length)];S.zones[g]=pick;el.textContent=ZONES[pick].n;el.classList.add('popin');document.getElementById('zoneRes').textContent=`第 ${g} 組 → ${ZONES[pick].n}（${ZONES[pick].side}三區）`;push('抽區域',g,ZONES[pick].n);renderSB()});
+  });
+  dbl(document.getElementById('zReset'),()=>{S.zones={};push('清空區域',0,'');renderZone();renderSB()});
+}
+function dbl(btn,fn){let armed=false,t;btn.onclick=()=>{if(armed){clearTimeout(t);armed=false;btn.textContent='清空';fn()}else{armed=true;btn.textContent='再按一次確認';t=setTimeout(()=>{armed=false;btn.textContent='清空'},2500)}}}
+function renderSB(){
+  const max=Math.max(...Object.values(S.score));
+  document.getElementById('sb').innerHTML=[1,2,3,4,5,6].map(g=>{
+    const z=S.zones[g];const lead=max>0&&S.score[g]===max;
+    return `<tr class="${lead?'lead':''}"><td>${lead?'👑 ':''}第 ${g} 組<br><span style="font-size:.75em;font-weight:400">${z!=null?ZONES[z].n:''}</span></td><td class="sc">${S.score[g]}</td><td><button class="sbtn" data-g="${g}" data-v="1">＋1 抓到</button><button class="sbtn" data-g="${g}" data-v="3">＋3 撐到最後</button><button class="sbtn neg" data-g="${g}" data-v="-1">−1</button></td></tr>`}).join('');
+  document.querySelectorAll('#sb .sbtn').forEach(b=>b.onclick=()=>{const g=+b.dataset.g,v=+b.dataset.v;S.score[g]+=v;S.hist.push([g,v]);push('計分',g,(v>0?'+':'')+v+' → '+S.score[g]);renderSB()});
+}
+document.getElementById('undo').onclick=()=>{const h=S.hist.pop();if(!h)return;S.score[h[0]]-=h[1];push('復原',h[0],'撤回 '+h[1]);renderSB()};
+function renderAll(){renderZone();renderSB()}
+renderAll();
+
+let left=240,tick=null;const tm=document.getElementById('tm');
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.4,.8].forEach(t=>{const o=a.createOscillator();o.frequency.value=880;o.connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+.25)})}catch(e){}}
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{clearInterval(tick);tick=null;left=+b.dataset.t;tm.textContent=fmt(left)});
+document.getElementById('tmGo').onclick=()=>{if(tick){clearInterval(tick);tick=null;return}tick=setInterval(()=>{left--;tm.textContent=fmt(Math.max(left,0));if(left<=0){clearInterval(tick);tick=null;beep()}},1000)};
+
+(function(){let h='';for(let x=-40;x<2000;x+=105)h+=`<circle cx="${x}" cy="${110+(x*7%20)}" r="${66+(x*13%18)}" fill="#6FA35E"/>`;for(let x=10;x<2000;x+=95)h+=`<circle cx="${x}" cy="${148+(x*5%12)}" r="${58+(x*11%14)}" fill="#4C8248"/>`;document.getElementById('bush').innerHTML=h})();
+const slides=[...document.querySelectorAll('.slide')];let cur=0;const peek=document.getElementById('peek');
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle('on',k===cur));document.getElementById('pg').textContent=(cur+1)+' / '+slides.length;
+  peek.classList.remove('up');peek.style.left=(10+((cur*37)%75))+'vw';setTimeout(()=>peek.classList.add('up'),700);try{history.replaceState(null,'','#'+(cur+1))}catch(e){}}
+document.getElementById('prev').onclick=()=>show(cur-1);document.getElementById('next').onclick=()=>show(cur+1);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key==='PageDown')show(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')show(cur-1)});
+let sx=null;addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));sx=null});
+show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
