@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>躲貓貓小人｜上傳區</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{--dk:#1F3D2E;--lt:#FFFDF5;--y:#FFD45C;--o:#FFA95E;--t:#9ED9C8;--cream:#F7F4EA;--acc:#A3471B;--ok:#3E8E5A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--y);font-family:'LINE Seed TW','Noto Sans TC',sans-serif;color:var(--dk);padding:18px 16px 140px;max-width:640px;margin:0 auto}
+h1{margin:4px 0 2px;font-size:32px;font-weight:900}
+h2{margin:0 0 6px;font-size:22px;font-weight:900}
+p{margin:0;font-size:16px;line-height:1.55}
+.eb{display:inline-block;background:var(--dk);color:var(--y);padding:4px 14px;border-radius:99px;font-weight:700;font-size:14px;transform:rotate(-2deg);letter-spacing:2px}
+.card{background:var(--lt);border:4px solid var(--dk);border-radius:20px;padding:16px;box-shadow:6px 6px 0 var(--dk);margin:16px 0}
+.btn{font:inherit;font-weight:900;border:3px solid var(--dk);border-radius:14px;padding:12px 16px;background:var(--y);box-shadow:4px 4px 0 var(--dk);cursor:pointer;font-size:18px;color:var(--dk)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--dk)}
+.btn[disabled]{opacity:.45}
+.btn.full{width:100%}
+input[type=number],input[type=text],textarea{font:inherit;font-size:20px;border:3px solid var(--dk);border-radius:12px;padding:10px 12px;width:100%;background:#fff;color:var(--dk)}
+textarea{font-size:17px;min-height:80px;resize:vertical}
+.row{display:flex;gap:10px;align-items:center}
+.me{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.me b{font-size:22px}
+.link{background:none;border:0;font:inherit;text-decoration:underline;color:var(--dk);cursor:pointer;font-size:15px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.tab{font:inherit;font-weight:900;font-size:16px;border:3px solid var(--dk);border-radius:14px;padding:10px 4px;background:var(--lt);cursor:pointer;color:var(--dk)}
+.tab.on{background:var(--dk);color:var(--y)}
+.pane{display:none}.pane.on{display:block}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.slot{border:3px dashed var(--dk);border-radius:16px;background:#fff;aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;position:relative;overflow:hidden;padding:6px}
+.slot b{font-size:17px}.slot small{font-size:12px;opacity:.75}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot .st{position:absolute;left:4px;right:4px;bottom:4px;background:rgba(31,61,46,.9);color:var(--lt);font-size:13px;font-weight:700;border-radius:10px;padding:3px}
+.slot.done{border-style:solid;border-color:var(--ok)}
+.slot .ic{font-size:34px}
+.bar{height:18px;border:3px solid var(--dk);border-radius:99px;overflow:hidden;background:#fff;margin:10px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.q{margin:18px 0 8px;font-weight:900;font-size:18px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font:inherit;font-size:16px;font-weight:700;border:3px solid var(--dk);border-radius:12px;padding:9px 12px;background:#fff;cursor:pointer;color:var(--dk)}
+.opt.on{background:var(--dk);color:var(--y)}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:56px;height:56px;font-size:30px;font-weight:900;border:3px solid var(--dk);border-radius:14px;background:var(--y);cursor:pointer;color:var(--dk)}
+.stepper output{font-size:46px;font-weight:900;min-width:60px;text-align:center}
+.hint{font-size:14px;opacity:.8;margin-top:4px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(150%);background:var(--dk);color:var(--lt);padding:12px 20px;border-radius:16px;font-weight:700;transition:transform .3s;z-index:9;max-width:90vw;text-align:center}
+.toast.up{transform:translateX(-50%) translateY(0)}
+.list{margin:10px 0 0;padding:0;list-style:none}
+.list li{padding:6px 0;border-top:2px dashed #cfc8b0;font-size:15px}
+.warn{background:#F4B5A6;border-color:var(--acc)}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<span class="eb">商二乙・12/10</span>
+<h1>躲貓貓上傳區</h1>
+<p>每個人用自己的手機填，分數會算進你的組。</p>
+
+<div class="card warn" id="noGas" hidden><h2>連不到雲端</h2><p>請重新掃教室螢幕上的 QR code 再打開一次。</p></div>
+
+<!-- 座號 -->
+<div class="card" id="who">
+  <h2>你是幾號？</h2>
+  <div class="row"><input type="number" id="seat" inputmode="numeric" placeholder="輸入座號，例如 7" aria-label="座號"><button class="btn" id="seatGo">確定</button></div>
+  <p class="hint" id="seatMsg"></p>
+</div>
+<div class="card me" id="meBox" hidden>
+  <div><b id="meTxt"></b><p id="zoneTxt" class="hint"></p></div>
+  <button class="link" id="chg">不是我</button>
+</div>
+
+<div id="main" hidden>
+<div class="tabs" role="tablist">
+  <button class="tab on" data-p="hide">① 我的小人</button>
+  <button class="tab" data-p="video">② 尋寶影片</button>
+  <button class="tab" data-p="survey">③ 回饋問卷</button>
+</div>
+
+<!-- ① 我的小人 -->
+<section class="pane on" id="p-hide">
+  <div class="card">
+    <h2>拍三張照片</h2>
+    <p>點格子就能拍照或選照片，上傳完會變綠色。</p>
+    <div class="slots" style="margin-top:12px">
+      <label class="slot" data-k="before"><span class="ic">🤍</span><b>畫前</b><small>白色小人</small><input type="file" accept="image/*" class="sr"></label>
+      <label class="slot" data-k="after"><span class="ic">🎨</span><b>畫後</b><small>上色完成</small><input type="file" accept="image/*" class="sr"></label>
+      <label class="slot" data-k="spot"><span class="ic">🙈</span><b>藏好了</b><small>拍出藏的位置</small><input type="file" accept="image/*" class="sr"></label>
+    </div>
+    <p class="hint" style="margin-top:10px">「藏好了」這張要拍到旁邊的東西，翻牌時才看得出你藏在哪。拍的時候別讓對面的人看到！</p>
+  </div>
+</section>
+
+<!-- ② 尋寶影片 -->
+<section class="pane" id="p-video">
+  <div class="card">
+    <h2>上傳尋寶影片</h2>
+    <p>搜小人的過程、抓到的瞬間都可以，一次選一支。</p>
+    <label class="btn full" style="display:block;text-align:center;margin-top:12px">🎬 選擇影片<input type="file" accept="video/*" id="vid" class="sr"></label>
+    <div id="vProg" hidden><div class="bar"><i id="vBar"></i></div><p class="hint" id="vTxt"></p></div>
+    <ul class="list" id="vList"></ul>
+    <p class="hint">影片越長傳越久，傳的時候請不要關掉這個畫面。建議 1 分鐘以內。</p>
+  </div>
+</section>
+
+<!-- ③ 回饋問卷 -->
+<section class="pane" id="p-survey">
+  <div class="card">
+    <h2>回饋問卷</h2>
+    <p>前兩題會變成你們組的分數！</p>
+
+    <p class="q">1. 你抓到幾隻別人的小人？</p>
+    <div class="stepper"><button type="button" id="fm" aria-label="減一">−</button><output id="fv">0</output><button type="button" id="fp" aria-label="加一">＋</button></div>
+    <p class="hint">一隻 ＋1 分。老師會對照你帶回來的小人。</p>
+
+    <p class="q">2. 你的小人呢？</p>
+    <div class="opts" data-q="mine">
+      <button class="opt" data-v="被抓到了">被抓到了</button>
+      <button class="opt" data-v="撐到最後">撐到最後（＋3）</button>
+      <button class="opt" data-v="沒藏成功">沒藏成功</button>
+    </div>
+
+    <p class="q">3. 今天好玩嗎？</p>
+    <div class="opts" data-q="fun"></div>
+
+    <p class="q">4. 你覺得你學會調色上色了嗎？</p>
+    <div class="opts" data-q="paint"></div>
+
+    <p class="q">5. 最喜歡哪一段？</p>
+    <div class="opts" data-q="fav">
+      <button class="opt" data-v="調色上色">調色上色</button>
+      <button class="opt" data-v="藏小人">藏小人</button>
+      <button class="opt" data-v="抓小人">抓小人</button>
+      <button class="opt" data-v="翻牌計分">翻牌計分</button>
+    </div>
+
+    <p class="q">6. 今天最難忘的一刻？</p>
+    <textarea id="moment" placeholder="例如：差一點就被抓到…"></textarea>
+
+    <p class="q">7. 下次想怎麼玩？給老師的建議</p>
+    <textarea id="advice" placeholder="想說什麼都可以"></textarea>
+
+    <button class="btn full" id="send" style="margin-top:18px">送出</button>
+    <p class="hint" id="sendMsg">寫錯了可以重新送出，以最後一次為準。</p>
+  </div>
+</section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const GROUP={1:3,2:1,4:5,5:4,6:2,7:3,8:4,9:2,11:1,12:6,13:6,14:5,15:4,16:2,17:3,18:1,19:6,20:5,21:2,22:6,23:2,24:1,25:4,26:3,27:5,28:3,30:3,31:4,32:6,33:1,34:2,35:1,36:5};
+const ZONES=['① 木棧右區','② 木棧左區','③ 主路區','④ 司令台區','⑤ 中正堂外','⑥ 綠色廣場'];
+const K='hs1210_';
+const ls={get:k=>{try{return localStorage.getItem(K+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(K+k,v)}catch(e){}}};
+
+// 讀 QR code 帶進來的雲端網址
+const hp=new URLSearchParams(location.hash.slice(1));
+if(hp.get('g'))ls.set('gas',hp.get('g'));
+const GAS=ls.get('gas')||'';
+if(!GAS)document.getElementById('noGas').hidden=false;
+try{history.replaceState(null,'',location.pathname)}catch(e){}
+
+const $=id=>document.getElementById(id);
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('up');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('up'),2600)}
+async function call(obj){
+  if(!GAS)throw new Error('沒有雲端網址');
+  const r=await fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)});
+  const j=await r.json();if(!j.ok)throw new Error(j.error||'上傳失敗');return j;
+}
+
+// 座號
+let seat=+ls.get('seat')||0;
+function setMe(){
+  const g=GROUP[seat];
+  $('who').hidden=!!g;$('meBox').hidden=!g;$('main').hidden=!g;
+  if(!g)return;
+  $('meTxt').textContent=`第 ${g} 組・${seat} 號`;
+  $('zoneTxt').textContent='';
+  if(GAS)fetch(GAS).then(r=>r.json()).then(j=>{const z=j&&j.state&&j.state.zones&&j.state.zones[g];if(z!=null)$('zoneTxt').textContent='你們這區：'+ZONES[z]}).catch(()=>{});
+  renderSlots();renderVids();loadSurvey();
+}
+$('seatGo').onclick=()=>{const v=parseInt($('seat').value,10);if(!GROUP[v]){$('seatMsg').textContent='找不到這個座號，再確認一次';return}seat=v;ls.set('seat',v);setMe()};
+$('seat').addEventListener('keydown',e=>{if(e.key==='Enter')$('seatGo').click()});
+$('chg').onclick=()=>{seat=0;ls.set('seat','');$('seat').value='';$('seatMsg').textContent='';setMe()};
+
+// 分頁
+function tab(p){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.p===p));document.querySelectorAll('.pane').forEach(s=>s.classList.toggle('on',s.id==='p-'+p))}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>tab(b.dataset.p));
+if(['hide','video','survey'].includes(hp.get('t')))tab(hp.get('t'));
+
+// ① 照片：先在手機上縮小再傳
+function shrink(file,max=1600){return new Promise((ok,no)=>{const img=new Image();const u=URL.createObjectURL(file);img.onload=()=>{let w=img.naturalWidth,h=img.naturalHeight;const s=Math.min(1,max/Math.max(w,h));w=Math.round(w*s);h=Math.round(h*s);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85))};img.onerror=()=>no(new Error('讀不到這張照片'));img.src=u})}
+function slotKey(k){return 'ph_'+seat+'_'+k}
+function renderSlots(){document.querySelectorAll('.slot').forEach(s=>{const d=ls.get(slotKey(s.dataset.k));s.classList.toggle('done',!!d);s.querySelectorAll('img,.st').forEach(x=>x.remove());if(d){const im=new Image();im.src=d;im.alt='';s.appendChild(im);const st=document.createElement('span');st.className='st';st.textContent='✓ 已上傳（可重拍）';s.appendChild(st)}})}
+document.querySelectorAll('.slot input').forEach(inp=>inp.onchange=async()=>{
+  const s=inp.closest('.slot'),k=s.dataset.k,f=inp.files[0];inp.value='';if(!f)return;
+  s.querySelectorAll('img,.st').forEach(x=>x.remove());
+  const st=document.createElement('span');st.className='st';st.textContent='上傳中…';s.appendChild(st);
+  try{
+    const url=await shrink(f);
+    const im=new Image();im.src=url;im.alt='';s.insertBefore(im,st);
+    await call({action:'photo',seat,slot:k,data:url.split(',')[1]});
+    try{ls.set(slotKey(k),await shrink(f,240))}catch(e){}
+    renderSlots();toast('上傳成功！');
+  }catch(e){st.textContent='失敗，點一下重傳';toast(e.message)}
+});
+
+// ② 影片：切成小塊傳
+const CH=4*1024*1024;
+function b64(blob){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(blob)})}
+function renderVids(){const a=JSON.parse(ls.get('vids_'+seat)||'[]');$('vList').innerHTML=a.map(v=>`<li>✓ ${v}</li>`).join('')}
+$('vid').onchange=async()=>{
+  const f=$('vid').files[0];$('vid').value='';if(!f)return;
+  const mb=(f.size/1048576).toFixed(1);
+  $('vProg').hidden=false;$('vBar').style.width='0';$('vTxt').textContent=`準備上傳（${mb} MB）…`;
+  try{
+    const mime=f.type||'video/mp4';
+    const s=await call({action:'vstart',seat,name:f.name,mime,size:f.size});
+    let pos=0,res;
+    while(pos<f.size){
+      const end=Math.min(pos+CH,f.size);const data=await b64(f.slice(pos,end));
+      for(let t=0;;t++){try{res=await call({action:'vchunk',seat,session:s.session,mime,start:pos,total:f.size,data,name:f.name});break}catch(e){if(t>=2)throw e;await new Promise(r=>setTimeout(r,1500))}}
+      pos=end;const pc=Math.round(pos/f.size*100);$('vBar').style.width=pc+'%';$('vTxt').textContent=`上傳中 ${pc}%（${mb} MB）`;
+    }
+    const a=JSON.parse(ls.get('vids_'+seat)||'[]');a.push(f.name+'（'+mb+' MB）');ls.set('vids_'+seat,JSON.stringify(a));
+    $('vTxt').textContent='上傳完成！';renderVids();toast('影片上傳成功！');
+  }catch(e){$('vTxt').textContent='上傳失敗：'+e.message+'，請再選一次';toast('影片上傳失敗')}
+};
+
+// ③ 問卷
+const stars=['1 😴','2','3','4','5 🤩'];
+['fun','paint'].forEach(q=>document.querySelector(`[data-q="${q}"]`).innerHTML=stars.map((s,i)=>`<button class="opt" data-v="${i+1}">${s}</button>`).join(''));
+const A={found:0};
+document.querySelectorAll('.opts').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;o.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));A[o.dataset.q]=b.dataset.v}));
+function setFound(n){A.found=Math.max(0,Math.min(20,n));$('fv').textContent=A.found}
+$('fm').onclick=()=>setFound(A.found-1);$('fp').onclick=()=>setFound(A.found+1);
+function loadSurvey(){const v=JSON.parse(ls.get('sv_'+seat)||'null');if(!v)return;setFound(v.found||0);['mine','fun','paint','fav'].forEach(q=>{A[q]=v[q];document.querySelectorAll(`[data-q="${q}"] .opt`).forEach(b=>b.classList.toggle('on',b.dataset.v===String(v[q])))});$('moment').value=v.moment||'';$('advice').value=v.advice||'';$('sendMsg').textContent='你已經送出過了，可以修改後重新送出。'}
+$('send').onclick=async()=>{
+  if(!A.mine){toast('第 2 題還沒選');return}
+  const body={action:'survey',seat,found:A.found,mine:A.mine,fun:A.fun||'',paint:A.paint||'',fav:A.fav||'',moment:$('moment').value.trim(),advice:$('advice').value.trim()};
+  $('send').disabled=true;$('send').textContent='送出中…';
+  try{await call(body);ls.set('sv_'+seat,JSON.stringify(body));$('sendMsg').textContent='送出成功！謝謝你 🙌 要修改可以重新送出。';toast('送出成功！')}
+  catch(e){toast('送出失敗：'+e.message)}
+  $('send').disabled=false;$('send').textContent='送出';
+};
+
+setMe();
+</script>
+</body>
+</html>
