@@ -24,7 +24,7 @@ textarea{font-size:17px;min-height:80px;resize:vertical}
 .me{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .me b{font-size:22px}
 .link{background:none;border:0;font:inherit;text-decoration:underline;color:var(--dk);cursor:pointer;font-size:15px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}
 .tab{font:inherit;font-weight:900;font-size:16px;border:3px solid var(--dk);border-radius:14px;padding:10px 4px;background:var(--lt);cursor:pointer;color:var(--dk)}
 .tab.on{background:var(--dk);color:var(--y)}
 .pane{display:none}.pane.on{display:block}
@@ -73,9 +73,10 @@ textarea{font-size:17px;min-height:80px;resize:vertical}
 
 <div id="main" hidden>
 <div class="tabs" role="tablist">
-  <button class="tab on" data-p="hide">① 我的小人</button>
-  <button class="tab" data-p="video">② 尋寶影片</button>
-  <button class="tab" data-p="survey">③ 回饋問卷</button>
+  <button class="tab on" data-p="hide">我的小人</button>
+  <button class="tab" data-p="find">抓到了</button>
+  <button class="tab" data-p="video">影片</button>
+  <button class="tab" data-p="survey">問卷</button>
 </div>
 
 <!-- ① 我的小人 -->
@@ -89,6 +90,20 @@ textarea{font-size:17px;min-height:80px;resize:vertical}
       <label class="slot" data-k="spot"><span class="ic">🙈</span><b>藏好了</b><small>拍出藏的位置</small><input type="file" accept="image/*" class="sr"></label>
     </div>
     <p class="hint" style="margin-top:10px">「藏好了」這張要拍到旁邊的東西，翻牌時才看得出你藏在哪。拍的時候別讓對面的人看到！</p>
+  </div>
+</section>
+
+<!-- 抓到了 -->
+<section class="pane" id="p-find">
+  <div class="card">
+    <h2>抓到了！拍照領分</h2>
+    <p>一隻拍一張，老師審核通過，你們組＋1。</p>
+    <p class="q">在哪一區抓到的？</p>
+    <div class="opts" id="fz"></div>
+    <label class="btn full" id="fBtn" style="display:block;text-align:center;margin-top:14px">📸 拍下抓到的小人<input type="file" accept="image/*" id="fimg" class="sr"></label>
+    <p class="hint" id="fMsg"></p>
+    <ul class="list" id="fList"></ul>
+    <p class="hint">拍到原本藏的樣子最好。拍完把小人帶走，同一隻重複拍不會過。</p>
   </div>
 </section>
 
@@ -108,26 +123,22 @@ textarea{font-size:17px;min-height:80px;resize:vertical}
 <section class="pane" id="p-survey">
   <div class="card">
     <h2>回饋問卷</h2>
-    <p>前兩題會變成你們組的分數！</p>
+    <p>第 1 題會變成你們組的分數！</p>
 
-    <p class="q">1. 你抓到幾隻別人的小人？</p>
-    <div class="stepper"><button type="button" id="fm" aria-label="減一">−</button><output id="fv">0</output><button type="button" id="fp" aria-label="加一">＋</button></div>
-    <p class="hint">一隻 ＋1 分。老師會對照你帶回來的小人。</p>
-
-    <p class="q">2. 你的小人呢？</p>
+    <p class="q">1. 你的小人呢？</p>
     <div class="opts" data-q="mine">
       <button class="opt" data-v="被抓到了">被抓到了</button>
       <button class="opt" data-v="撐到最後">撐到最後（＋3）</button>
       <button class="opt" data-v="沒藏成功">沒藏成功</button>
     </div>
 
-    <p class="q">3. 今天好玩嗎？</p>
+    <p class="q">2. 今天好玩嗎？</p>
     <div class="opts" data-q="fun"></div>
 
-    <p class="q">4. 你覺得你學會調色上色了嗎？</p>
+    <p class="q">3. 你覺得你學會調色上色了嗎？</p>
     <div class="opts" data-q="paint"></div>
 
-    <p class="q">5. 最喜歡哪一段？</p>
+    <p class="q">4. 最喜歡哪一段？</p>
     <div class="opts" data-q="fav">
       <button class="opt" data-v="調色上色">調色上色</button>
       <button class="opt" data-v="藏小人">藏小人</button>
@@ -135,10 +146,10 @@ textarea{font-size:17px;min-height:80px;resize:vertical}
       <button class="opt" data-v="翻牌計分">翻牌計分</button>
     </div>
 
-    <p class="q">6. 今天最難忘的一刻？</p>
+    <p class="q">5. 今天最難忘的一刻？</p>
     <textarea id="moment" placeholder="例如：差一點就被抓到…"></textarea>
 
-    <p class="q">7. 下次想怎麼玩？給老師的建議</p>
+    <p class="q">6. 下次想怎麼玩？給老師的建議</p>
     <textarea id="advice" placeholder="想說什麼都可以"></textarea>
 
     <button class="btn full" id="send" style="margin-top:18px">送出</button>
@@ -178,8 +189,8 @@ function setMe(){
   if(!g)return;
   $('meTxt').textContent=`第 ${g} 組・${seat} 號`;
   $('zoneTxt').textContent='';
-  if(GAS)fetch(GAS).then(r=>r.json()).then(j=>{const z=j&&j.state&&j.state.zones&&j.state.zones[g];if(z!=null)$('zoneTxt').textContent='你們這區：'+ZONES[z]}).catch(()=>{});
-  renderSlots();renderVids();loadSurvey();
+  if(GAS)fetch(GAS).then(r=>r.json()).then(j=>{const z=j&&j.state&&j.state.zones&&j.state.zones[g];if(z!=null){$('zoneTxt').textContent='你們這區：'+ZONES[z];renderFZ(z)}}).catch(()=>{});
+  renderSlots();renderVids();loadSurvey();renderFZ(null);renderFinds();
 }
 $('seatGo').onclick=()=>{const v=parseInt($('seat').value,10);if(!GROUP[v]){$('seatMsg').textContent='找不到這個座號，再確認一次';return}seat=v;ls.set('seat',v);setMe()};
 $('seat').addEventListener('keydown',e=>{if(e.key==='Enter')$('seatGo').click()});
@@ -188,10 +199,10 @@ $('chg').onclick=()=>{seat=0;ls.set('seat','');$('seat').value='';$('seatMsg').t
 // 分頁
 function tab(p){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.p===p));document.querySelectorAll('.pane').forEach(s=>s.classList.toggle('on',s.id==='p-'+p))}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>tab(b.dataset.p));
-if(['hide','video','survey'].includes(hp.get('t')))tab(hp.get('t'));
+if(['hide','find','video','survey'].includes(hp.get('t')))tab(hp.get('t'));
 
 // ① 照片：先在手機上縮小再傳
-function shrink(file,max=1600){return new Promise((ok,no)=>{const img=new Image();const u=URL.createObjectURL(file);img.onload=()=>{let w=img.naturalWidth,h=img.naturalHeight;const s=Math.min(1,max/Math.max(w,h));w=Math.round(w*s);h=Math.round(h*s);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85))};img.onerror=()=>no(new Error('讀不到這張照片'));img.src=u})}
+function shrink(file,max=1600,q){return new Promise((ok,no)=>{const img=new Image();const u=URL.createObjectURL(file);img.onload=()=>{let w=img.naturalWidth,h=img.naturalHeight;const s=Math.min(1,max/Math.max(w,h));w=Math.round(w*s);h=Math.round(h*s);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',q||(max<500?.6:.85)))};img.onerror=()=>no(new Error('讀不到這張照片'));img.src=u})}
 function slotKey(k){return 'ph_'+seat+'_'+k}
 function renderSlots(){document.querySelectorAll('.slot').forEach(s=>{const d=ls.get(slotKey(s.dataset.k));s.classList.toggle('done',!!d);s.querySelectorAll('img,.st').forEach(x=>x.remove());if(d){const im=new Image();im.src=d;im.alt='';s.appendChild(im);const st=document.createElement('span');st.className='st';st.textContent='✓ 已上傳（可重拍）';s.appendChild(st)}})}
 document.querySelectorAll('.slot input').forEach(inp=>inp.onchange=async()=>{
@@ -206,6 +217,24 @@ document.querySelectorAll('.slot input').forEach(inp=>inp.onchange=async()=>{
     renderSlots();toast('上傳成功！');
   }catch(e){st.textContent='失敗，點一下重傳';toast(e.message)}
 });
+
+// 抓到了：拍照，老師審核
+let fzone='';
+function renderFZ(myZone){const opp=myZone==null?[0,1,2,3,4,5]:(myZone<3?[3,4,5]:[0,1,2]);fzone='';$('fz').innerHTML=opp.map(i=>`<button class="opt" data-v="${ZONES[i]}">${ZONES[i]}</button>`).join('')}
+$('fz').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;$('fz').querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));fzone=b.dataset.v});
+$('fBtn').addEventListener('click',e=>{if(!fzone){e.preventDefault();toast('先選在哪一區抓到的')}});
+function renderFinds(){const a=JSON.parse(ls.get('finds_'+seat)||'[]');$('fList').innerHTML=a.map(v=>`<li>📸 ${v}　等老師審核</li>`).join('')}
+$('fimg').onchange=async()=>{
+  const f=$('fimg').files[0];$('fimg').value='';if(!f)return;
+  $('fMsg').textContent='上傳中…';
+  try{
+    const full=await shrink(f),thumb=await shrink(f,360);
+    await call({action:'find',seat,zone:fzone,data:full.split(',')[1],thumb});
+    const t=new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
+    const a=JSON.parse(ls.get('finds_'+seat)||'[]');a.push(t+'・'+fzone);ls.set('finds_'+seat,JSON.stringify(a));
+    renderFinds();$('fMsg').textContent='上傳成功！抓到下一隻再拍一張。';toast('上傳成功！')
+  }catch(e){$('fMsg').textContent='失敗：'+e.message+'，再拍一次';toast('上傳失敗')}
+};
 
 // ② 影片：切成小塊傳
 const CH=4*1024*1024;
@@ -232,14 +261,12 @@ $('vid').onchange=async()=>{
 // ③ 問卷
 const stars=['1 😴','2','3','4','5 🤩'];
 ['fun','paint'].forEach(q=>document.querySelector(`[data-q="${q}"]`).innerHTML=stars.map((s,i)=>`<button class="opt" data-v="${i+1}">${s}</button>`).join(''));
-const A={found:0};
+const A={};
 document.querySelectorAll('.opts').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;o.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));A[o.dataset.q]=b.dataset.v}));
-function setFound(n){A.found=Math.max(0,Math.min(20,n));$('fv').textContent=A.found}
-$('fm').onclick=()=>setFound(A.found-1);$('fp').onclick=()=>setFound(A.found+1);
-function loadSurvey(){const v=JSON.parse(ls.get('sv_'+seat)||'null');if(!v)return;setFound(v.found||0);['mine','fun','paint','fav'].forEach(q=>{A[q]=v[q];document.querySelectorAll(`[data-q="${q}"] .opt`).forEach(b=>b.classList.toggle('on',b.dataset.v===String(v[q])))});$('moment').value=v.moment||'';$('advice').value=v.advice||'';$('sendMsg').textContent='你已經送出過了，可以修改後重新送出。'}
+function loadSurvey(){const v=JSON.parse(ls.get('sv_'+seat)||'null');if(!v)return;['mine','fun','paint','fav'].forEach(q=>{A[q]=v[q];document.querySelectorAll(`[data-q="${q}"] .opt`).forEach(b=>b.classList.toggle('on',b.dataset.v===String(v[q])))});$('moment').value=v.moment||'';$('advice').value=v.advice||'';$('sendMsg').textContent='你已經送出過了，可以修改後重新送出。'}
 $('send').onclick=async()=>{
-  if(!A.mine){toast('第 2 題還沒選');return}
-  const body={action:'survey',seat,found:A.found,mine:A.mine,fun:A.fun||'',paint:A.paint||'',fav:A.fav||'',moment:$('moment').value.trim(),advice:$('advice').value.trim()};
+  if(!A.mine){toast('第 1 題還沒選');return}
+  const body={action:'survey',seat,mine:A.mine,fun:A.fun||'',paint:A.paint||'',fav:A.fav||'',moment:$('moment').value.trim(),advice:$('advice').value.trim()};
   $('send').disabled=true;$('send').textContent='送出中…';
   try{await call(body);ls.set('sv_'+seat,JSON.stringify(body));$('sendMsg').textContent='送出成功！謝謝你 🙌 要修改可以重新送出。';toast('送出成功！')}
   catch(e){toast('送出失敗：'+e.message)}

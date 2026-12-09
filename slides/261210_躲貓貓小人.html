@@ -62,6 +62,13 @@ table.sb td.sc{font-size:clamp(28px,4vw,60px);font-weight:900;text-align:center;
 .qrrow{display:flex;gap:3vw;align-items:center;flex-wrap:wrap}
 .qrbox{flex:none;background:#fff;border:4px solid var(--dk);border-radius:22px;padding:16px;box-shadow:8px 8px 0 var(--dk);width:clamp(220px,26vw,400px);aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700}
 .qrbox svg{width:100%;height:100%;display:block}
+.rvo{position:fixed;inset:0;z-index:20;background:rgba(20,40,30,.96);display:none;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:3vh 3vw;color:var(--lt)}
+.rvo.on{display:flex}
+.rvo img{height:58vh;width:auto;max-width:90vw;object-fit:contain;border:6px solid var(--y);border-radius:20px;background:#fff}
+.rvo .ph{height:58vh;width:min(90vw,44vh);border:6px dashed var(--y);border-radius:20px;display:flex;align-items:center;justify-content:center;text-align:center;padding:2vw;font-size:clamp(16px,2vw,28px)}
+.rvo h3{color:var(--y);font-size:clamp(24px,3.4vw,52px)}
+.rvo .row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.rvo .x{position:absolute;right:20px;top:16px}
 .sr{position:absolute;left:-9999px}
 </style>
 <script>/* qrcode-generator 1.4.4 (MIT, Kazuhiko Arase) */
@@ -158,10 +165,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       <div class="card"><p class="pill">9:00</p><h3>🤍 拍畫前</h3><p>白色小人先拍一張</p></div>
       <div class="card"><p class="pill">畫完</p><h3>🎨 拍畫後</h3><p>上色完成的樣子</p></div>
       <div class="card"><p class="pill">藏好</p><h3>🙈 拍藏點</h3><p>拍到旁邊的東西，翻牌要用</p></div>
-      <div class="card"><p class="pill">10:03</p><h3>🎬 錄影</h3><p>抓到的瞬間錄下來，回教室再傳</p></div>
+      <div class="card"><p class="pill">10:03</p><h3>📸 抓到就拍</h3><p>一隻一張，老師審核過＋1</p></div>
     </div>
   </div>
-  <p class="foot">掃 QR → 輸入座號 → 點格子拍照。分數算進你的組。</p>
+  <p class="foot">掃 QR → 輸入座號 → 拍照。抓的過程也可以錄影上傳！</p>
 </section>
 
 <section class="slide t">
@@ -169,9 +176,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   <h2>遊戲流程</h2>
   <div class="grid">
     <div class="card"><p class="pill">9:05–9:45</p><h3>畫完就放</h3><p>藏好、拍三張照上傳、收拾</p></div>
-    <div class="card"><p class="pill">10:03</p><h3>開抓！</h3><p>搜對面三區，抓到的帶在身上</p></div>
+    <div class="card"><p class="pill">10:03</p><h3>開抓！</h3><p>抓到先拍照上傳，再帶在身上</p></div>
     <div class="card"><p class="pill">10:30</p><h3>吹哨收工</h3><p>沒被抓的自己拿回來，全部回教室</p></div>
-    <div class="card"><p class="pill">10:35</p><h3>填問卷・翻牌</h3><p>每人填問卷，分數自動算進組別</p></div>
+    <div class="card"><p class="pill">10:35</p><h3>審照片・翻牌</h3><p>大螢幕審核抓到的照片，填問卷</p></div>
   </div>
   <div class="grid g3">
     <div class="card"><p class="big">＋1</p><p>抓到對面的小人</p></div>
@@ -192,23 +199,23 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
 <section class="slide t">
   <p class="eb">每個人都要填</p>
-  <h2>回饋問卷＝你們組的分數</h2>
+  <h2>填回饋問卷</h2>
   <div class="qrrow">
     <div class="qrbox" data-t="survey"></div>
     <div class="grid g3" style="flex:1">
-      <div class="card"><p class="big">＋1</p><p>你抓到幾隻，就幫組上加幾分</p></div>
-      <div class="card"><p class="big">＋3</p><p>你的小人撐到最後</p></div>
-      <div class="card"><p class="big">✓</p><p>老師會對照帶回來的小人</p></div>
+      <div class="card"><p class="big">＋3</p><p>第 1 題：你的小人撐到最後</p></div>
+      <div class="card"><p class="big">✓</p><p>翻牌時要拿出自己的小人</p></div>
+      <div class="card"><p class="big">🎬</p><p>影片還沒傳的，到「影片」分頁</p></div>
     </div>
   </div>
-  <p class="foot">影片還沒傳的，在「② 尋寶影片」上傳。</p>
+  <p class="foot">抓到的照片：老師在大螢幕一張一張審！</p>
 </section>
 
 <section class="slide y">
   <p class="eb">排行榜</p>
   <h2>現在誰領先？</h2>
   <table class="sb" id="sb"></table>
-  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn go" id="imp">☁ 匯入問卷分數</button><button class="btn" id="undo">復原上一步</button><span class="status" id="impMsg"></span></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn go" id="rv">📸 審核抓到的照片</button><button class="btn" id="imp">☁ 重新計算分數</button><button class="btn" id="undo">復原上一步</button><span class="status" id="impMsg"></span></div>
 </section>
 
 <section class="slide d">
@@ -222,6 +229,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
 <svg class="bush" viewBox="0 0 1920 170" preserveAspectRatio="none" aria-hidden="true" id="bush"></svg>
 <svg class="peek" id="peek" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-6 50 50)"><path d="M26 100 V84 C26 72 36 66 50 66 C64 66 74 72 74 84 V100 Z" fill="#FBFAF6" stroke="#1F3D2E" stroke-width="3"/><circle cx="50" cy="42" r="23" fill="#FBFAF6" stroke="#1F3D2E" stroke-width="3"/></g></svg>
+<div class="rvo" id="rvo" role="dialog" aria-label="審核抓到的照片">
+  <button class="btn x" id="rvX">關閉</button>
+  <p id="rvN" style="font-weight:700"></p>
+  <div id="rvPic"></div>
+  <h3 id="rvT"></h3>
+  <div class="row"><button class="btn go" id="rvOk">✓ 通過 ＋1</button><button class="btn" id="rvNo" style="background:#F4B5A6">✗ 不算</button><button class="btn" id="rvSkip">先跳過</button></div>
+</div>
 <button class="cfg" id="cfgBtn" aria-label="雲端設定">☁ <span id="sync">未連線</span></button>
 <nav><button id="prev" aria-label="上一張">◀</button><span id="pg">1 / 1</span><button id="next" aria-label="下一張">▶</button></nav>
 
@@ -287,11 +301,31 @@ document.getElementById('imp').onclick=()=>{
   const m=document.getElementById('impMsg');m.textContent='讀取中…';
   fetch(GAS+(GAS.includes('?')?'&':'?')+'action=scores').then(r=>r.json()).then(j=>{
     if(!j.ok)throw 0;const old={...S.score};const lines=[];
-    for(let g=1;g<=6;g++){const o=j.groups[g];S.score[g]=o.found+3*o.survived;lines.push(`第${g}組 ${o.n}/${o.size}人`)}
+    let pend=0;for(let g=1;g<=6;g++){const o=j.groups[g];S.score[g]=o.found+3*o.survived;pend+=o.pending;lines.push(`第${g}組 ${o.n}/${o.size}`)}
     S.hist.push(['imp',old]);push('匯入問卷分數',0,JSON.stringify(S.score));renderSB();
-    m.textContent='已填：'+lines.join('・');
+    m.textContent='照片通過數＋撐到最後×3｜問卷已填 '+lines.join('・')+(pend?`｜還有 ${pend} 張照片待審`:'');
   }).catch(()=>{m.textContent='讀取失敗，再按一次'});
 };
+
+let RV=[],ri=0;
+function rvShow(){const box=document.getElementById('rvPic');
+  if(ri>=RV.length){document.getElementById('rvN').textContent='';box.innerHTML='<div class="ph">這批審完了！<br>學生還在傳的話，關掉再按一次「審核」</div>';document.getElementById('rvT').textContent='';['rvOk','rvNo','rvSkip'].forEach(i=>document.getElementById(i).hidden=true);return}
+  ['rvOk','rvNo','rvSkip'].forEach(i=>document.getElementById(i).hidden=false);
+  const f=RV[ri];document.getElementById('rvN').textContent=`待審 ${ri+1} / ${RV.length}`;
+  box.innerHTML=f.thumb?`<img src="${f.thumb}" alt="抓到的小人">`:'<div class="ph">這張沒有縮圖<br>到試算表「抓到」分頁看照片</div>';
+  document.getElementById('rvT').textContent=`第 ${f.group} 組 抓到・${f.zone||''}・${f.time}`}
+function judgeF(ok){const f=RV[ri];if(!f)return;
+  fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'judge',id:f.id,ok})}).then(r=>r.json()).then(j=>{if(!j.ok)alert('沒存到：'+(j.error||''))}).catch(()=>alert('沒存到，網路有問題'));
+  if(ok&&f.group){S.score[f.group]+=1;S.hist.push([f.group,1]);push('照片通過',f.group,'+1 → '+S.score[f.group]);renderSB()}
+  ri++;rvShow()}
+document.getElementById('rv').onclick=()=>{
+  if(!GAS)return alert('請先按右上角 ☁ 設定雲端網址');
+  const o=document.getElementById('rvo');o.classList.add('on');document.getElementById('rvPic').innerHTML='<div class="ph">讀取中…</div>';document.getElementById('rvT').textContent='';
+  fetch(GAS+(GAS.includes('?')?'&':'?')+'action=finds').then(r=>r.json()).then(j=>{RV=(j.finds||[]).filter(f=>f.status==='待審');ri=0;rvShow()}).catch(()=>{document.getElementById('rvPic').innerHTML='<div class="ph">讀取失敗，關掉再試一次</div>'})};
+document.getElementById('rvOk').onclick=()=>judgeF(true);
+document.getElementById('rvNo').onclick=()=>judgeF(false);
+document.getElementById('rvSkip').onclick=()=>{ri++;rvShow()};
+document.getElementById('rvX').onclick=()=>document.getElementById('rvo').classList.remove('on');
 function renderAll(){renderZone();renderSB()}
 renderAll();
 
@@ -306,8 +340,8 @@ const slides=[...document.querySelectorAll('.slide')];let cur=0;const peek=docum
 function show(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle('on',k===cur));document.getElementById('pg').textContent=(cur+1)+' / '+slides.length;
   peek.classList.remove('up');peek.style.left=([6,72,14,80,24,66,8,76,18,70,30,62][cur%12])+'vw';setTimeout(()=>peek.classList.add('up'),700);try{history.replaceState(null,'','#'+(cur+1))}catch(e){}}
 document.getElementById('prev').onclick=()=>show(cur-1);document.getElementById('next').onclick=()=>show(cur+1);
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key==='PageDown')show(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')show(cur-1)});
-let sx=null;addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));sx=null});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(document.getElementById('rvo').classList.contains('on')){if(e.key==='Escape')document.getElementById('rvX').click();return}if(e.key==='ArrowRight'||e.key==='PageDown')show(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')show(cur-1)});
+let sx=null;addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(sx===null||document.getElementById('rvo').classList.contains('on'))return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));sx=null});
 show((parseInt(location.hash.slice(1))||1)-1);
 </script>
 </body>
