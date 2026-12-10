@@ -83,7 +83,8 @@ textarea{font-size:17px;min-height:80px;resize:vertical}
 <section class="pane on" id="p-hide">
   <div class="card">
     <h2>拍三張照片</h2>
-    <p>點格子就能拍照或選照片，上傳完會變綠色。</p>
+    <p>有兩隻小人的，先選是第幾隻，每隻各拍三張。</p>
+    <div class="opts" id="fig" style="margin-top:10px"><button class="opt on" data-v="1">第 1 隻</button><button class="opt" data-v="2">第 2 隻</button></div>
     <div class="slots" style="margin-top:12px">
       <label class="slot" data-k="before"><span class="ic">🤍</span><b>畫前</b><small>白色小人</small><input type="file" accept="image/*" class="sr"></label>
       <label class="slot" data-k="after"><span class="ic">🎨</span><b>畫後</b><small>上色完成</small><input type="file" accept="image/*" class="sr"></label>
@@ -203,7 +204,9 @@ if(['hide','find','video','survey'].includes(hp.get('t')))tab(hp.get('t'));
 
 // ① 照片：先在手機上縮小再傳
 function shrink(file,max=1600,q){return new Promise((ok,no)=>{const img=new Image();const u=URL.createObjectURL(file);img.onload=()=>{let w=img.naturalWidth,h=img.naturalHeight;const s=Math.min(1,max/Math.max(w,h));w=Math.round(w*s);h=Math.round(h*s);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',q||(max<500?.6:.85)))};img.onerror=()=>no(new Error('讀不到這張照片'));img.src=u})}
-function slotKey(k){return 'ph_'+seat+'_'+k}
+let FIG='1';
+function slotKey(k){return 'ph_'+seat+'_'+(FIG==='1'?'':'f2_')+k}
+$('fig').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;FIG=b.dataset.v;$('fig').querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));renderSlots()});
 function renderSlots(){document.querySelectorAll('.slot').forEach(s=>{const d=ls.get(slotKey(s.dataset.k));s.classList.toggle('done',!!d);s.querySelectorAll('img,.st').forEach(x=>x.remove());if(d){const im=new Image();im.src=d;im.alt='';s.appendChild(im);const st=document.createElement('span');st.className='st';st.textContent='✓ 已上傳（可重拍）';s.appendChild(st)}})}
 document.querySelectorAll('.slot input').forEach(inp=>inp.onchange=async()=>{
   const s=inp.closest('.slot'),k=s.dataset.k,f=inp.files[0];inp.value='';if(!f)return;
@@ -212,7 +215,7 @@ document.querySelectorAll('.slot input').forEach(inp=>inp.onchange=async()=>{
   try{
     const url=await shrink(f);
     const im=new Image();im.src=url;im.alt='';s.insertBefore(im,st);
-    await call({action:'photo',seat,slot:k,data:url.split(',')[1]});
+    await call({action:'photo',seat,slot:k,fig:FIG,data:url.split(',')[1]});
     try{ls.set(slotKey(k),await shrink(f,240))}catch(e){}
     renderSlots();toast('上傳成功！');
   }catch(e){st.textContent='失敗，點一下重傳';toast(e.message)}
