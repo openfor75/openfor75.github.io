@@ -98,7 +98,7 @@ body.wall .eb{font-size:clamp(14px,2.2vmin,30px)}
 </style>
 </head>
 <body>
-<div class="demo" id="demoBar" hidden>🧪 示範模式・可以隨便玩，不會記錄（編號 1～50 都能登記；7、21 是示範隱藏款）</div>
+<div class="demo" id="demoBar" hidden>🧪 示範模式・可以隨便玩，不會記錄（編號 1～50 都能登記，重新整理就清空）</div>
 <div class="wrap">
 
 <!-- 老師手機畫面 -->
@@ -140,9 +140,9 @@ body.wall .eb{font-size:clamp(14px,2.2vmin,30px)}
     <ol class="rules">
       <li>找到小人，<b>拍一張照</b>，再<b>翻過來看底部的編號</b>，在上面登記。</li>
       <li>登記完會<b>開箱</b>：看看做這隻小人的學生想對你說什麼。</li>
-      <li>✨ 50 隻裡藏了 <b>5 隻隱藏款</b>，看不出來，登記了才知道！每隻隱藏款<b>第一位登記</b>的老師有小驚喜。</li>
-      <li>登記完<b>放回原位</b>，留給其他老師找。同一隻只算一次。</li>
-      <li>想換點心：<b>拿走 1 隻</b>到 <b id="office">實習處科主任辦公室的交誼桌</b>登記，換 1 份點心。<br>每人限換 1 份，<b>前 25 位</b>，換完為止。</li>
+      <li>🎁 <b>只帶走你找到的第 1 隻</b>，到 <b id="office">實習處科主任辦公室的交誼桌</b>換 1 份點心（<b>前 25 位</b>，換完為止）。</li>
+      <li>第 2 隻以後：拍照登記完<b>放回原位</b>，留給其他老師找。同一隻只算一次。</li>
+      <li>✨ 50 隻裡偷偷藏了 <b>5 隻隱藏款</b>，看不出來、手機也不會告訴你！系統會自動記下每隻隱藏款<b>第一位登記</b>的老師，<b>12:00 在大螢幕揭曉</b>。隱藏款不用帶走，照樣放回原位就好。</li>
       <li><b>13:00 結算</b>，找到最多隻的老師，教務處有加碼獎品！</li>
     </ol>
   </div>
@@ -177,7 +177,7 @@ body.wall .eb{font-size:clamp(14px,2.2vmin,30px)}
         <div><b id="bF">–</b><span>隻小人被找到過</span></div>
         <div><b id="bM">–</b><span>份點心還剩</span></div>
       </div></div>
-      <div class="card sec-card"><h2><span class="sparkle" style="display:inline-block">✨</span> 隱藏款</h2><p style="font-weight:900">共 5 隻，已被發現 <b id="secN" style="font-size:1.4em;color:var(--acc)">0</b> 隻</p><ul class="sl" id="secL"></ul></div>
+      <div class="card sec-card"><h2><span class="sparkle" style="display:inline-block">✨</span> 隱藏款</h2><div id="secBox"><p style="font-weight:900">5 隻隱藏款藏在校園裡…</p></div></div>
       <div class="card" style="text-align:center"><p style="font-weight:900">距離結算還有</p><div class="big" id="cd">--:--</div></div>
       <div class="card" style="text-align:center"><p style="font-weight:900">掃 QR 加入</p><div id="qr" style="max-width:260px;margin:8px auto 0"></div></div>
     </div>
@@ -229,7 +229,7 @@ async function call(o){const r=await fetch(GAS,{method:'POST',headers:{'Content-
 async function get(q){const r=await fetch(GAS+'?'+q);return r.json()}
 /* ---------- 示範模式：全部在這支手機上模擬，不會寫進正式紀錄 ---------- */
 if(DEMO){
-  const D={secret:[7,21],now:Date.now(),meals:23,
+  const D={secret:[8,19],now:Date.now(),meals:23,
     players:[{t:'demo01aa',name:'教國文的王老師',nums:[3,12,25,40]},{t:'demo02bb',name:'尋寶獵人阿明',nums:[8,19,33]},{t:'demo03cc',name:'教數學的陳老師',nums:[30]}],
     msgs:{3:'被你發現了！我藏了好久耶 😆',7:'老師好眼力！這個位置是我想了很久的',8:'恭喜找到我！記得把我放回去喔',12:'我是用藍色畫的，因為想跟天空一樣',19:'老師辛苦了，找到我就去換個點心吧',21:'哇！你找到隱藏款了！我超驚訝',25:'被抓到了…下次我會藏更好',30:'嗨老師！我藏在你每天都會經過的地方',33:'恭喜！我是第一次幫小人上色，好看嗎',40:'老師找得好認真，給你一個讚 👍'},photos:[]};
   const fakeThumb=(c)=>{const cv=document.createElement('canvas');cv.width=240;cv.height=180;const x=cv.getContext('2d');x.fillStyle='#cfe8d8';x.fillRect(0,0,240,180);x.fillStyle=c;x.beginPath();x.arc(120,55,22,0,7);x.fill();x.beginPath();x.ellipse(120,108,30,36,0,0,7);x.fill();x.fillRect(96,130,16,40);x.fillRect(128,130,16,40);return cv.toDataURL('image/jpeg',.7)};
@@ -237,18 +237,18 @@ if(DEMO){
   const firstOf=n=>{for(const p of D.players)if(p.nums.includes(n))return p;return null};
   const board=()=>{const list=D.players.map(p=>({t:p.t.slice(0,6),name:p.name,n:p.nums.length,meal:p.t!=='demo03cc'})).sort((a,b)=>b.n-a.n);
     const seen={},secrets=[];D.players.forEach(p=>p.nums.forEach(n=>{if(D.secret.includes(n)&&!seen[n])secrets.push({name:p.name,num:n});seen[n]=1}));
-    const now=Date.now();return{ok:true,max:50,meals:25,mealsLeft:D.meals,start:D.now-3600e3,end:D.now+2*3600e3+(now-D.now),now,players:D.players.length,finds:0,found:Object.keys(seen).length,secretTotal:5,secrets,list}};
+    const now=Date.now();return{ok:true,max:50,meals:25,mealsLeft:D.meals,start:D.now-3600e3,end:D.now+2*3600e3+(now-D.now),now,players:D.players.length,finds:0,found:Object.keys(seen).length,secretTotal:5,reveal:now-60e3,revealed:true,secrets,list}};
   get=async q=>{const a=new URLSearchParams(q).get('action');
     if(a==='hboard')return board();
     if(a==='hphotos')return{ok:true,list:D.photos.slice().reverse()};
-    if(a==='hme'){const p=D.players.find(x=>x.t===token);return{ok:true,name:p?p.name:'',nums:p?p.nums:[],items:p?p.nums.map(n=>({num:n,msg:D.msgs[n]||'',secret:D.secret.includes(n)})):[]}}
+    if(a==='hme'){const p=D.players.find(x=>x.t===token);return{ok:true,name:p?p.name:'',nums:p?p.nums:[],items:p?p.nums.map(n=>({num:n,msg:D.msgs[n]||''})):[]}}
     return{ok:false}};
   call=async o=>{await new Promise(r=>setTimeout(r,500));
     if(o.action==='hjoin'){const name=o.custom||('教'+o.subj+'的'+o.surname+'老師');let p=D.players.find(x=>x.t===token);if(p)p.name=name;else D.players.push({t:token,name,nums:[]});return{ok:true,name}}
     if(o.action==='hfind'){const n=parseInt(o.num,10);if(!(n>=1&&n<=50))throw new Error('編號是 1～50，再看一次小人底部');const p=D.players.find(x=>x.t===token);if(!p)throw new Error('請先登記名字');
       if(p.nums.includes(n))return{ok:true,dup:true};const f=firstOf(n);p.nums.push(n);
       D.photos.push({name:p.name,num:n,th:o.thumb||fakeThumb('#A3471B'),msg:D.msgs[n]||''});
-      return{ok:true,dup:false,first:!f,secret:D.secret.includes(n),firstName:f?f.name:'',msg:D.msgs[n]||''}}
+      return{ok:true,dup:false,count:p.nums.length,first:!f,msg:D.msgs[n]||''}}
     throw new Error('示範模式不能用這個功能')};
 }
 
@@ -268,8 +268,14 @@ async function refresh(){
   ['st','st2'].forEach(id=>{const el=$(id);if(el){el.textContent=t;el.className='status '+c}});
   [['sP','bP','players'],['sF','bF','found'],['sM','bM','mealsLeft']].forEach(([a,b,k])=>{$(a).textContent=B[k];$(b).textContent=B[k]});
   $('aM').textContent=B.mealsLeft;
-  const sc=B.secrets||[];$('secN').textContent=sc.length;$('secL').innerHTML=sc.map(x=>`<li>✨ ${x.num} 號・${esc(x.name)}</li>`).join('')||'<li style="font-weight:700">還沒有人發現…</li>';
-  if(MODE==='board'){if(seenSec!==null&&sc.length>seenSec){const x=sc[sc.length-1];$('annc').innerHTML=`<span class="eb">隱藏款出現了</span><h1 class="sparkle">✨ ${x.num} 號 ✨</h1><h2>被「${esc(x.name)}」發現了！</h2><p style="font-weight:900">還剩 ${B.secretTotal-sc.length} 隻隱藏款藏在校園裡</p>`;$('ann').hidden=false;confetti();setTimeout(()=>$('ann').hidden=true,9000)}seenSec=sc.length}
+  const sc=B.secrets||[],now=B.now;
+  if(!B.revealed){const t=Math.max(0,Math.floor((B.reveal-now)/1000));
+    $('secBox').innerHTML=`<p style="font-weight:900">50 隻裡偷偷藏了 5 隻，誰已經找到了？</p><p style="font-weight:900;margin-top:6px">⏰ <b style="color:var(--acc);font-size:1.3em">12:00</b> 大螢幕揭曉！</p>`}
+  else $('secBox').innerHTML=`<p style="font-weight:900">共 5 隻，已被找到 <b style="font-size:1.4em;color:var(--acc)">${sc.length}</b> 隻</p><ul class="sl">${sc.map(x=>`<li>✨ ${x.num} 號・${esc(x.name)}</li>`).join('')||'<li style="font-weight:700">還沒有人找到…</li>'}</ul>${sc.length?'<p style="font-weight:700;margin-top:6px">🎁 請到交誼桌領驚喜！</p>':''}`;
+  if(MODE==='board'&&seenSec!==null){
+    if(B.revealed&&seenRev===false){$('annc').innerHTML=`<span class="eb">12:00 隱藏款揭曉</span><h1 class="sparkle">✨ 隱藏款揭曉 ✨</h1>${sc.length?sc.map(x=>`<h2>${x.num} 號・${esc(x.name)}</h2>`).join(''):'<h2>5 隻都還沒被找到！最後一小時加油！</h2>'}${sc.length?'<p style="font-weight:900;margin-top:1vh">以上老師請到交誼桌領驚喜 🎁</p>':''}`;$('ann').hidden=false;confetti();setTimeout(()=>$('ann').hidden=true,25000)}
+    else if(B.revealed&&sc.length>seenSec){const x=sc[sc.length-1];$('annc').innerHTML=`<span class="eb">隱藏款又被找到了</span><h1 class="sparkle">✨ ${x.num} 號 ✨</h1><h2>第一位找到：「${esc(x.name)}」</h2><p style="font-weight:900">還剩 ${B.secretTotal-sc.length} 隻隱藏款藏在校園裡</p>`;$('ann').hidden=false;confetti();setTimeout(()=>$('ann').hidden=true,9000)}}
+  seenSec=sc.length;seenRev=!!B.revealed;
   const me=token.slice(0,6);
   $('rank').innerHTML=rankHTML(B.list,10,me);$('rank2').innerHTML=rankHTML(B.list,10,null);
   const i=B.list.findIndex(x=>x.t===me);
@@ -280,7 +286,7 @@ async function refresh(){
 
 /* 老師手機 */
 function showMe(){const joined=!!myName;$('joinBox').hidden=joined;$('meBox').hidden=!joined;$('findBox').hidden=!joined;
-  if(joined){$('meName').textContent=myName;$('meN').textContent=myNums.length;$('myNums').innerHTML=myItems.length?'<p class="hint">我登記過的（點一下再看一次留言）：</p>'+myItems.slice().sort((a,b)=>a.num-b.num).map(x=>`<span class="chip ${x.secret?'sec':x.msg?'has':''}" data-n="${x.num}" style="cursor:pointer">${x.secret?'✨':''}${x.num}${x.msg?' 💌':''}</span>`).join(''):''}}
+  if(joined){$('meName').textContent=myName;$('meN').textContent=myNums.length;$('myNums').innerHTML=myItems.length?'<p class="hint">我登記過的（點一下再看一次留言）：</p>'+myItems.slice().sort((a,b)=>a.num-b.num).map(x=>`<span class="chip ${x.msg?'has':''}" data-n="${x.num}" style="cursor:pointer">${x.num}${x.msg?' 💌':''}</span>`).join(''):''}}
 let cusMode=false;
 $('nmTog').onclick=()=>{cusMode=!cusMode;$('nmStd').hidden=cusMode;$('nmCus').hidden=!cusMode;$('nmTog').textContent=cusMode?'改回「教○○的○老師」':'想用自己取的名字？點這裡';(cusMode?$('custom'):$('subj')).focus()};
 $('joinGo').onclick=async()=>{const subj=$('subj').value.trim(),sur=$('sur').value.trim(),custom=cusMode?$('custom').value.trim():'';
@@ -294,26 +300,28 @@ $('pic').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('shotTxt').
   catch(err){toast(err.message);$('shotTxt').textContent='📷 點這裡拍小人'}};
 function confetti(){const cs=['#FFD45C','#FFA95E','#9ED9C8','#A3471B','#3E8E5A'];for(let i=0;i<70;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=cs[i%cs.length];d.style.animationDuration=(1.8+Math.random()*1.8)+'s';d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}}
 function noteHTML(msg){return msg?`<div class="note"><small>💌 做這隻小人的商二乙同學想對你說</small>${esc(msg)}</div>`:'<div class="note"><small>💌 開箱</small>這隻小人的主人害羞，沒有留話～</div>'}
-function openBox(num,j){let head;
-  if(j.secret&&j.first)head=`<span class="tag">✨ 隱藏款 ✨</span><div class="bign sparkle">${num}</div><h2>恭喜！你是第一位找到這隻隱藏款的老師！</h2><p>${DEMO?'（這是示範，12/17 當天找到才算喔）':'請拍下這個畫面，到交誼桌領小驚喜 🎁'}</p>`;
-  else if(j.secret)head=`<span class="tag">✨ 隱藏款 ✨</span><div class="bign">${num}</div><h2>是隱藏款！</h2><p>可惜被「${esc(j.firstName||'別的老師')}」搶先一步了，但還是算 1 隻！</p>`;
-  else head=`<div class="bign">${num}</div><h2>${j.first?'🎉 你是第一個找到它的人！':'✅ 登記成功！'}</h2>`;
-  $('ovc').innerHTML=head+noteHTML(j.msg)+`<p class="hint" style="margin-top:12px">記得把小人放回原位，留給其他老師找喔</p><button class="btn" id="ovx" style="margin-top:12px;width:100%">好</button>`;
-  $('ov').hidden=false;$('ovx').onclick=()=>$('ov').hidden=true;if(j.secret&&j.first)confetti()}
+function openBox(num,j){
+  const firstOne=j.count===1;
+  const head=`<div class="bign">${num}</div><h2>${j.first?'🎉 你是第一個找到它的人！':'✅ 登記成功！'}</h2>`;
+  const tail=firstOne
+    ?`<div class="note" style="background:#E3F4EC"><small>🎁 這是你找到的第 1 隻</small>請帶著它到<b>實習處科主任辦公室的交誼桌</b>換點心（前 25 位）${DEMO?'<br>（示範模式，當天才算喔）':''}</div>`
+    :'<p class="hint" style="margin-top:12px;font-size:16px;font-weight:700">第 2 隻以後請放回原位，留給其他老師找喔</p>';
+  $('ovc').innerHTML=head+noteHTML(j.msg)+tail+`<button class="btn" id="ovx" style="margin-top:12px;width:100%">好</button>`;
+  $('ov').hidden=false;$('ovx').onclick=()=>$('ov').hidden=true;if(firstOne)confetti()}
 $('findGo').onclick=async()=>{const v=$('num').value.trim();const m=$('msg');
   if(!pic&&!DEMO){m.textContent='先拍一張小人的照片';m.className='msg bad';return}
   if(!v){m.textContent='再輸入底部的編號';m.className='msg bad';return}
   $('findGo').disabled=true;m.textContent='登記中…（上傳照片要幾秒）';m.className='msg';
   try{const j=await call({action:'hfind',token,num:v,data:pic?pic.split(',')[1]:'',thumb});
     if(j.dup){m.textContent=`${v} 號你登記過囉，找找別隻！`;m.className='msg bad'}
-    else{m.textContent='';const it={num:+v,msg:j.msg||'',secret:!!j.secret,first:!!(j.secret&&j.first)};if(!myNums.includes(+v)){myNums.push(+v);myItems.push(it)}
+    else{m.textContent='';const it={num:+v,msg:j.msg||''};if(!myNums.includes(+v)){myNums.push(+v);myItems.push(it)}
       openBox(v,j);$('meN').classList.remove('pop');void $('meN').offsetWidth;$('meN').classList.add('pop');
       pic=null;thumb='';$('shot').querySelectorAll('img').forEach(x=>x.remove());$('shotTxt').textContent='📷 點這裡拍小人'}
     $('num').value='';$('pic').value='';showMe();refresh()}
   catch(e){m.textContent=e.message;m.className='msg bad'}
   $('findGo').disabled=false};
 $('myNums').addEventListener('click',e=>{const c=e.target.closest('[data-n]');if(!c)return;const it=myItems.find(x=>x.num===+c.dataset.n);if(!it)return;
-  $('ovc').innerHTML=`${it.secret?'<span class="tag">✨ 隱藏款 ✨</span>':''}<div class="bign">${it.num}</div>`+noteHTML(it.msg)+`<button class="btn" id="ovx" style="margin-top:12px;width:100%">好</button>`;$('ov').hidden=false;$('ovx').onclick=()=>$('ov').hidden=true});
+  $('ovc').innerHTML=`<div class="bign">${it.num}</div>`+noteHTML(it.msg)+`<button class="btn" id="ovx" style="margin-top:12px;width:100%">好</button>`;$('ov').hidden=false;$('ovx').onclick=()=>$('ov').hidden=true});
 $('num').addEventListener('keydown',e=>{if(e.key==='Enter')$('findGo').click()});
 async function loadMe(){try{const j=await get('action=hme&token='+token);if(j.ok){myNums=j.nums||[];myItems=j.items||myNums.map(n=>({num:n,msg:''}));if(j.name){myName=j.name;ls.set('name',myName)}showMe()}}catch(e){}}
 
@@ -322,7 +330,7 @@ function tick(){if(!B)return;const left=Math.max(0,B.end-(B.now+(Date.now()-B._t
   $('cd').textContent=B.now<B.start?'8:00 開始':left<=0?'結算！':`${Math.floor(s/3600)}:${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
 
 /* 管理 */
-let adminPin='',seenSec=null;
+let adminPin='',seenSec=null,seenRev=null;
 async function loadWall(){try{const j=await get('action=hphotos');if(j.ok&&j.list.length)$('wall').innerHTML=j.list.slice(0,6).map(x=>`<div class="wc"><img src="${x.th.startsWith('data:')?x.th:'data:image/jpeg;base64,'+x.th}" alt=""><div class="cap"><span>${x.num} 號</span>・${esc(x.name)}</div>${x.msg?`<div class="m">💌 ${esc(x.msg)}</div>`:''}</div>`).join('')}catch(e){}}
 async function loadPhotos(){try{const j=await get('action=hphotos');if(j.ok&&j.list.length)$('photos').innerHTML=j.list.slice(0,8).map(x=>`<figure><img src="data:image/jpeg;base64,${x.th.replace(/^data:image\/jpeg;base64,/,'')}" alt=""><figcaption>${x.num} 號・${esc(x.name)}</figcaption></figure>`).join('')}catch(e){}}
 function renderAdmin(){const q=$('q').value.trim();const list=B.list.filter(x=>!q||x.name.includes(q));
