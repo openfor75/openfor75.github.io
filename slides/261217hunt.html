@@ -140,7 +140,7 @@ body.wall .eb{font-size:clamp(14px,2.2vmin,30px)}
     <ol class="rules">
       <li>找到小人，<b>拍一張照</b>，再<b>翻過來看底部的編號</b>，在上面登記。</li>
       <li>登記完會<b>開箱</b>：看看做這隻小人的學生想對你說什麼。</li>
-      <li>🎁 <b>只帶走你找到的第 1 隻</b>，到 <b id="office">實習處科主任辦公室的交誼桌</b>換 1 份點心餐盒（<b>前 25 位</b>，換完為止）。<b>餐盒 12:00 抵達，可以先來登記</b>。</li>
+      <li>🎁 <b>只帶走你找到的第 1 隻</b>，到 <b id="office">實習處科主任辦公室的交誼桌</b>換 1 份點心餐盒（<b>前 20 位</b>，換完為止）。<b>餐盒 12:00 抵達，可以先來登記</b>。</li>
       <li>第 2 隻以後：拍照登記完<b>放回原位</b>，留給其他老師找。同一隻只算一次。</li>
       <li>✨ 50 隻裡偷偷藏了 <b>5 隻隱藏款</b>，看不出來、手機也不會告訴你！系統會自動記下每隻隱藏款<b>第一位登記</b>的老師，<b>12:00 在大螢幕揭曉</b>。隱藏款不用帶走，照樣放回原位就好。</li>
       <li><b>13:00 結算</b>，找到最多隻的老師，教務處有加碼獎品！</li>
@@ -229,7 +229,7 @@ async function call(o){const r=await fetch(GAS,{method:'POST',headers:{'Content-
 async function get(q){const r=await fetch(GAS+'?'+q);return r.json()}
 /* ---------- 示範模式：全部在這支手機上模擬，不會寫進正式紀錄 ---------- */
 if(DEMO){
-  const D={secret:[8,19],now:Date.now(),meals:23,
+  const D={secret:[8,19],now:Date.now(),meals:18,
     players:[{t:'demo01aa',name:'教國文的王老師',nums:[3,12,25,40]},{t:'demo02bb',name:'尋寶獵人阿明',nums:[8,19,33]},{t:'demo03cc',name:'教數學的陳老師',nums:[30]}],
     msgs:{3:'被你發現了！我藏了好久耶 😆',7:'老師好眼力！這個位置是我想了很久的',8:'恭喜找到我！記得把我放回去喔',12:'我是用藍色畫的，因為想跟天空一樣',19:'老師辛苦了，找到我就去換個點心吧',21:'哇！你找到隱藏款了！我超驚訝',25:'被抓到了…下次我會藏更好',30:'嗨老師！我藏在你每天都會經過的地方',33:'恭喜！我是第一次幫小人上色，好看嗎',40:'老師找得好認真，給你一個讚 👍'},photos:[]};
   const fakeThumb=(c)=>{const cv=document.createElement('canvas');cv.width=240;cv.height=180;const x=cv.getContext('2d');x.fillStyle='#cfe8d8';x.fillRect(0,0,240,180);x.fillStyle=c;x.beginPath();x.arc(120,55,22,0,7);x.fill();x.beginPath();x.ellipse(120,108,30,36,0,0,7);x.fill();x.fillRect(96,130,16,40);x.fillRect(128,130,16,40);return cv.toDataURL('image/jpeg',.7)};
@@ -237,7 +237,7 @@ if(DEMO){
   const firstOf=n=>{for(const p of D.players)if(p.nums.includes(n))return p;return null};
   const board=()=>{const list=D.players.map(p=>({t:p.t.slice(0,6),name:p.name,n:p.nums.length,meal:p.t!=='demo03cc'})).sort((a,b)=>b.n-a.n);
     const seen={},secrets=[];D.players.forEach(p=>p.nums.forEach(n=>{if(D.secret.includes(n)&&!seen[n])secrets.push({name:p.name,num:n});seen[n]=1}));
-    const now=Date.now();return{ok:true,max:50,meals:25,mealsLeft:D.meals,start:D.now-3600e3,end:D.now+2*3600e3+(now-D.now),now,players:D.players.length,finds:0,found:Object.keys(seen).length,secretTotal:5,reveal:now-60e3,revealed:true,secrets,list}};
+    const now=Date.now();return{ok:true,max:50,meals:20,mealsLeft:D.meals,start:D.now-3600e3,end:D.now+2*3600e3+(now-D.now),now,players:D.players.length,finds:0,found:Object.keys(seen).length,secretTotal:5,reveal:now-60e3,revealed:true,secrets,list}};
   get=async q=>{const a=new URLSearchParams(q).get('action');
     if(a==='hboard')return board();
     if(a==='hphotos')return{ok:true,list:D.photos.slice().reverse()};
@@ -304,7 +304,7 @@ function openBox(num,j){
   const firstOne=j.count===1;
   const head=`<div class="bign">${num}</div><h2>${j.first?'🎉 你是第一個找到它的人！':'✅ 登記成功！'}</h2>`;
   const tail=firstOne
-    ?`<div class="note" style="background:#E3F4EC"><small>🎁 這是你找到的第 1 隻</small>請帶著它到<b>實習處科主任辦公室的交誼桌</b>換點心餐盒（前 25 位，餐盒 12:00 抵達，可以先來登記）${DEMO?'<br>（示範模式，當天才算喔）':''}</div>`
+    ?`<div class="note" style="background:#E3F4EC"><small>🎁 這是你找到的第 1 隻</small>請帶著它到<b>實習處科主任辦公室的交誼桌</b>換點心餐盒（前 20 位，餐盒 12:00 抵達，可以先來登記）${DEMO?'<br>（示範模式，當天才算喔）':''}</div>`
     :'<p class="hint" style="margin-top:12px;font-size:16px;font-weight:700">第 2 隻以後請放回原位，留給其他老師找喔</p>';
   $('ovc').innerHTML=head+noteHTML(j.msg)+tail+`<button class="btn" id="ovx" style="margin-top:12px;width:100%">好</button>`;
   $('ov').hidden=false;$('ovx').onclick=()=>$('ov').hidden=true;if(firstOne)confetti()}
