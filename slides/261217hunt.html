@@ -121,6 +121,16 @@ details.more[open] summary:after{content:' ▲'}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts button{font:inherit;font-weight:700;font-size:15px;background:#fff;border:2px solid var(--dk);border-radius:99px;padding:6px 12px;cursor:pointer;color:var(--dk)}
 .opts button.on{background:var(--dk);color:var(--y)}
+.ticket{position:relative;margin-top:12px;background:#FFF1B8;border:3px solid var(--dk);border-radius:16px;padding:14px 16px 12px;text-align:center;overflow:hidden;
+  -webkit-mask:radial-gradient(circle 12px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 12px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat}
+.ticket .tt{font-weight:900;font-size:22px;letter-spacing:2px}
+.ticket .no{font-family:'Noto Sans TC',sans-serif;font-weight:900;font-size:56px;line-height:1;color:var(--acc);margin:4px 0}
+.ticket .nm{font-weight:900;font-size:18px}
+.ticket .cut{border-top:3px dashed var(--dk);margin:12px -16px 10px}
+.ticket .how{font-weight:700;font-size:15px;line-height:1.5}
+.ticket .clk{font-size:13px;font-weight:700;opacity:.7;margin-top:4px}
+.ticket .stamp{position:absolute;right:8px;top:18px;transform:rotate(-14deg);border:4px solid #C0392B;color:#C0392B;font-weight:900;font-size:24px;padding:2px 10px;border-radius:10px;background:rgba(255,255,255,.6)}
 </style>
 </head>
 <body>
@@ -141,7 +151,7 @@ details.more[open] summary:after{content:' ▲'}
       <div><i>🔢</i>打編號<small>看底部數字</small></div>
       <div><i>🎁</i>看結果<small>手機會告訴你</small></div>
     </div>
-    <p class="tip">拍完放回原位就好，有沒有拿到餐盒，手機會直接告訴你！</p>
+    <p class="tip">拍完放回原位就好，有沒有拿到雞蛋糕兌換券，手機會直接告訴你！</p>
   </div>
 
   <div class="card" id="joinBox" hidden>
@@ -179,7 +189,7 @@ details.more[open] summary:after{content:' ▲'}
       <p class="fbq">① 好玩嗎？</p>
       <div class="faces" id="fbFun"><button data-v="1">😑</button><button data-v="2">🙂</button><button data-v="3">😊</button><button data-v="4">😆</button><button data-v="5">🤩</button></div>
       <p class="fbq">② 最喜歡哪個部分？</p>
-      <div class="opts" id="fbFav"><button>找小人的過程</button><button>開箱看學生留言</button><button>拿到點心餐盒</button><button>跟老師們比排行</button><button>看大螢幕照片牆</button></div>
+      <div class="opts" id="fbFav"><button>找小人的過程</button><button>開箱看學生留言</button><button>拿到雞蛋糕</button><button>跟老師們比排行</button><button>看大螢幕照片牆</button></div>
       <p class="fbq">③ 想對商二乙同學說的話（選填）</p>
       <textarea class="cmt" id="fbStu" maxlength="200" placeholder="例如：小人畫得好可愛！"></textarea>
       <p class="fbq">④ 對這個活動的建議（選填）</p>
@@ -196,12 +206,12 @@ details.more[open] summary:after{content:' ▲'}
   </div>
 
   <div class="card">
-    <details class="more"><summary>看完整規則（餐盒、隱藏款、獎品）</summary>
+    <details class="more"><summary>看完整規則（兌換券、隱藏款、獎品）</summary>
     <ol class="rules">
       <li>找到小人，<b>拍一張照</b>，再<b>翻過來看底部的編號</b>，在上面登記。</li>
       <li>登記完會<b>開箱</b>：看看做這隻小人的學生想對你說什麼。</li>
       <li>開箱後幫這隻小人打 <b>1～5 顆星</b> ⭐，最高分的小人作者會有獎品！</li>
-      <li>🎁 <b>前 20 位</b>完成登記的老師可得點心餐盒一份。<b>每隻小人只能幫一位老師換到餐盒</b>，如果你找到的那隻已經被別人換過，再找找其他隻就好。<b>餐盒 12:00 抵達</b>，12:00 後到 <b id="office">實習處科主任辦公室的交誼桌</b>出示手機領取。</li>
+      <li>🎟️ <b>前 20 位找到的老師</b>，可以換<b>雞蛋糕一盒</b>！系統會自動判讀是否獲得兌換券。<b>每隻小人只能幫一位老師換到兌換券</b>，如果你找到的那隻已經被別人換過，再找找其他隻就好。<b>12:00 後</b>到 <b id="office">實習處科主任辦公室</b>出示兌換券領取。</li>
       <li>小人<b>拍完照都放回原位</b>，不用帶走，留給其他老師找。同一隻只算一次。</li>
       <li>✨ 50 隻裡偷偷藏了 <b>5 隻隱藏款</b>，看不出來、手機也不會告訴你！系統會自動記下每隻隱藏款<b>第一位登記</b>的老師，<b>12:00 在大螢幕揭曉</b>。</li>
       <li><b>13:00 結算</b>，找到最多隻的老師，教務處有加碼獎品！</li>
@@ -212,7 +222,7 @@ details.more[open] summary:after{content:' ▲'}
     <div class="stats">
       <div><b id="sP">–</b><span>位老師參加</span></div>
       <div><b id="sF">–</b><span>隻小人被找到過</span></div>
-      <div><b id="sM">–</b><span>個餐盒名額還剩</span></div>
+      <div><b id="sM">–</b><span>張兌換券還剩</span></div>
     </div>
   </div>
 
@@ -236,7 +246,7 @@ details.more[open] summary:after{content:' ▲'}
       <div class="card"><div class="stats">
         <div><b id="bP">–</b><span>位老師參加</span></div>
         <div><b id="bF">–</b><span>隻小人被找到過</span></div>
-        <div><b id="bM">–</b><span>個餐盒名額還剩</span></div>
+        <div><b id="bM">–</b><span>張兌換券還剩</span></div>
       </div></div>
       <div class="card sec-card"><h2><span class="sparkle" style="display:inline-block">✨</span> 隱藏款</h2><div id="secBox"><p style="font-weight:900">5 隻隱藏款藏在校園裡…</p></div></div>
       <div class="card" style="text-align:center"><p style="font-weight:900">距離結算還有</p><div class="big" id="cd">--:--</div></div>
@@ -253,13 +263,13 @@ details.more[open] summary:after{content:' ▲'}
   <div class="wgrid" id="wall"><div class="card"><p>還沒有老師找到小人，等等就會出現在這裡！</p></div></div>
 </div>
 
-<!-- 管理：換點心 -->
+<!-- 管理：兌換雞蛋糕 -->
 <div id="vAdmin" hidden>
   <span class="eb">管理</span>
-  <h1>領餐盒</h1>
+  <h1>兌換雞蛋糕</h1>
   <div class="card">
     <div class="row"><input id="pin" type="password" inputmode="numeric" placeholder="管理密碼" style="flex:1" aria-label="管理密碼"><button class="btn sm" id="pinGo">確定</button></div>
-    <p class="hint">餐盒名額還剩 <b id="aM">–</b> 個</p>
+    <p class="hint">兌換券還剩 <b id="aM">–</b> 張</p>
   </div>
   <div class="card" id="admBox" hidden>
     <input id="q" placeholder="搜尋：會計、林…" style="width:100%;font-size:18px" aria-label="搜尋老師">
@@ -324,7 +334,7 @@ if(DEMO){
 
 let token=ls.get('token');
 if(!token){token=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');ls.set('token',token)}
-let B=null,myName=ls.get('name')||'',myNums=[],myItems=[],myMeal=0;
+let B=null,myName=ls.get('name')||'',myNums=[],myItems=[],myMeal=0,myTaken=false;
 
 function stateOf(b){if(!b)return['讀取中…','st-wait'];if(b.now<b.start)return['尚未開始・12/17 早上 8:00 開放','st-wait'];if(b.now>=b.end)return['已結算・謝謝大家！','st-end'];return['進行中・13:00 結算','st-on']}
 function rankHTML(list,max,meTok){if(!list.length)return'<li>還沒有人登記，搶頭香！</li>';
@@ -341,9 +351,9 @@ async function refresh(){
   const sc=B.secrets||[],now=B.now;
   if(!B.revealed){const t=Math.max(0,Math.floor((B.reveal-now)/1000));
     $('secBox').innerHTML=`<p style="font-weight:900">50 隻裡偷偷藏了 5 隻，誰已經找到了？</p><p style="font-weight:900;margin-top:6px">⏰ <b style="color:var(--acc);font-size:1.3em">12:00</b> 大螢幕揭曉！</p>`}
-  else $('secBox').innerHTML=`<p style="font-weight:900">共 5 隻，已被找到 <b style="font-size:1.4em;color:var(--acc)">${sc.length}</b> 隻</p><ul class="sl">${sc.map(x=>`<li>✨ ${x.num} 號・${esc(x.name)}</li>`).join('')||'<li style="font-weight:700">還沒有人找到…</li>'}</ul>${sc.length?'<p style="font-weight:700;margin-top:6px">🎁 請到交誼桌領驚喜！</p>':''}`;
+  else $('secBox').innerHTML=`<p style="font-weight:900">共 5 隻，已被找到 <b style="font-size:1.4em;color:var(--acc)">${sc.length}</b> 隻</p><ul class="sl">${sc.map(x=>`<li>✨ ${x.num} 號・${esc(x.name)}</li>`).join('')||'<li style="font-weight:700">還沒有人找到…</li>'}</ul>${sc.length?'<p style="font-weight:700;margin-top:6px">🎁 請到實習處科主任辦公室領驚喜！</p>':''}`;
   if(MODE==='board'&&seenSec!==null){
-    if(B.revealed&&seenRev===false){$('annc').innerHTML=`<span class="eb">12:00 隱藏款揭曉</span><h1 class="sparkle">✨ 隱藏款揭曉 ✨</h1>${sc.length?sc.map(x=>`<h2>${x.num} 號・${esc(x.name)}</h2>`).join(''):'<h2>5 隻都還沒被找到！最後一小時加油！</h2>'}${sc.length?'<p style="font-weight:900;margin-top:1vh">以上老師請到交誼桌領驚喜 🎁</p>':''}`;$('ann').hidden=false;confetti();setTimeout(()=>$('ann').hidden=true,25000)}
+    if(B.revealed&&seenRev===false){$('annc').innerHTML=`<span class="eb">12:00 隱藏款揭曉</span><h1 class="sparkle">✨ 隱藏款揭曉 ✨</h1>${sc.length?sc.map(x=>`<h2>${x.num} 號・${esc(x.name)}</h2>`).join(''):'<h2>5 隻都還沒被找到！最後一小時加油！</h2>'}${sc.length?'<p style="font-weight:900;margin-top:1vh">以上老師請到實習處科主任辦公室領驚喜 🎁</p>':''}`;$('ann').hidden=false;confetti();setTimeout(()=>$('ann').hidden=true,25000)}
     else if(B.revealed&&sc.length>seenSec){const x=sc[sc.length-1];$('annc').innerHTML=`<span class="eb">隱藏款又被找到了</span><h1 class="sparkle">✨ ${x.num} 號 ✨</h1><h2>第一位找到：「${esc(x.name)}」</h2><p style="font-weight:900">還剩 ${B.secretTotal-sc.length} 隻隱藏款藏在校園裡</p>`;$('ann').hidden=false;confetti();setTimeout(()=>$('ann').hidden=true,9000)}}
   seenSec=sc.length;seenRev=!!B.revealed;
   const me=token.slice(0,6);
@@ -356,7 +366,7 @@ async function refresh(){
 
 /* 老師手機 */
 function showMe(){const joined=!!myName;$('joinBox').hidden=joined;$('meBox').hidden=!joined;$('findBox').hidden=!joined||fbMode;$('fbBox').hidden=!joined||!fbMode;
-  if(joined){$('meName').textContent=myName;$('meN').textContent=myNums.length;$('myNums').innerHTML=(myMeal?mealHTML(myMeal):'')+(myItems.length?'<p class="hint">我登記過的（點一下看留言、改星星）：</p>'+myItems.slice().sort((a,b)=>a.num-b.num).map(x=>`<span class="chip ${x.msg?'has':''}" data-n="${x.num}" style="cursor:pointer">${x.num}${x.msg?' 💌':''}${x.stars?' '+x.stars+'⭐':''}</span>`).join(''):'')}}
+  if(joined){$('meName').textContent=myName;$('meN').textContent=myNums.length;$('myNums').innerHTML=(myMeal?mealHTML(myMeal,myTaken):'')+(myItems.length?'<p class="hint">我登記過的（點一下看留言、改星星）：</p>'+myItems.slice().sort((a,b)=>a.num-b.num).map(x=>`<span class="chip ${x.msg?'has':''}" data-n="${x.num}" style="cursor:pointer">${x.num}${x.msg?' 💌':''}${x.stars?' '+x.stars+'⭐':''}</span>`).join(''):'')}}
 let cusMode=false,fbMode=false,fbFun=0,fbFav='';
 function openFb(){fbMode=true;$('ov').hidden=true;$('fbForm').hidden=false;$('fbDone').hidden=true;showMe();$('fbBox').scrollIntoView({behavior:'smooth',block:'start'})}
 function backToFind(){fbMode=false;showMe();$('findBox').scrollIntoView({behavior:'smooth',block:'start'})}
@@ -380,10 +390,13 @@ function confetti(){const cs=['#FFD45C','#FFA95E','#9ED9C8','#A3471B','#3E8E5A']
 function noteHTML(msg){return msg?`<div class="note"><small>💌 做這隻小人的商二乙同學想對你說</small>${esc(msg)}</div>`:'<div class="note"><small>💌 開箱</small>這隻小人的主人害羞，沒有留話～</div>'}
 function starsHTML(num,cur,cm){return `<p class="rate-t">幫這隻小人打個分數吧！</p><div class="stars" data-num="${num}">${[1,2,3,4,5].map(n=>`<button aria-label="${n} 顆星" data-s="${n}" class="${n<=cur?'on':''}">⭐</button>`).join('')}</div><p class="hint" id="rateMsg">${cur?`你給了 ${cur} 顆星（可以改）`:'點星星就會送出'}</p>
   <p class="rate-t" style="margin-top:10px">想對作者說的話（選填）</p><textarea class="cmt" id="cmt" maxlength="100" placeholder="例如：顏色好特別！藏得超難找">${esc(cm||'')}</textarea><button class="btn sm" id="cmtGo" data-num="${num}" style="margin-top:6px">送出留言</button> <span class="hint" id="cmtMsg">${cm?'已送出（可以改）':''}</span>`}
-function mealHTML(rank){return rank?`<div class="win">🎁 恭喜！你是第 <b style="font-size:1.3em;color:var(--acc)">${rank}</b> 位完成登記的老師，獲得點心餐盒一份！<br>12:00 後到實習處科主任辦公室交誼桌，出示這個畫面領取${DEMO?'（示範模式，當天才算喔）':''}</div>`:''}
+function mealHTML(rank,taken){if(!rank)return'';const no=String(rank).padStart(2,'0');
+  return `<div class="ticket">${taken?'<span class="stamp">已兌換</span>':''}<div class="tt">🎟️ 雞蛋糕兌換券</div><div class="no">No.${no}</div><div class="nm">${esc(myName||'')}</div>
+  <div class="cut"></div><div class="how">恭喜！你是第 ${rank} 位找到的老師<br>12:00 後到<b>實習處科主任辦公室</b>出示此券領取${DEMO?'<br>（示範模式，當天才算喔）':''}</div><div class="clk">🕒 <span class="liveclk"></span></div></div>`}
+setInterval(()=>{const t=new Date().toLocaleTimeString('zh-TW',{hour12:false});document.querySelectorAll('.liveclk').forEach(e=>e.textContent=t)},1000);
 function openBox(num,j){
   const head=`<div class="bign">${num}</div><h2>${j.first?'🎉 你是第一個找到它的人！':'✅ 登記成功！'}</h2>`;
-  const tail=(j.mealRank||j.hasMeal?'':j.mealsLeft<=0?'<p class="hint" style="margin-top:10px;font-weight:700">餐盒名額已經滿了，但排行榜還在比，繼續找！</p>':j.numUsed?`<div class="win" style="background:#FFF7D6">這隻小人已經幫別的老師換過餐盒囉！每隻小人只能換一盒，再找找其他小人（還剩 ${j.mealsLeft} 個名額）</div>`:'')+'<p class="hint" style="margin-top:10px;font-size:16px;font-weight:700">拍完照請放回原位，留給其他老師找喔</p>';
+  const tail=(j.mealRank||j.hasMeal?'':j.mealsLeft<=0?'<p class="hint" style="margin-top:10px;font-weight:700">兌換券已經發完了，但排行榜還在比，繼續找！</p>':j.numUsed?`<div class="win" style="background:#FFF7D6">這隻小人已經幫別的老師換過兌換券囉！再找找其他小人（兌換券還剩 ${j.mealsLeft} 張）</div>`:'')+'<p class="hint" style="margin-top:10px;font-size:16px;font-weight:700">拍完照請放回原位，留給其他老師找喔</p>';
   $('ovc').innerHTML=head+mealHTML(j.mealRank)+noteHTML(j.msg)+starsHTML(num,0,'')+tail+`<div class="btn2"><button class="btn" id="ovx">🔍 繼續找</button><button class="btn ghost" id="ovStop">🙋 不找了</button></div>`;
   $('ov').hidden=false;$('ov').scrollTop=0;$('ovx').onclick=()=>$('ov').hidden=true;$('ovStop').onclick=openFb;if(j.mealRank){myMeal=j.mealRank;showMe();confetti()}}
 $('findGo').onclick=async()=>{const v=$('num').value.trim();const m=$('msg');
@@ -407,7 +420,7 @@ $('ovc').addEventListener('click',async e=>{const cb=e.target.closest('#cmtGo');
 $('myNums').addEventListener('click',e=>{const c=e.target.closest('[data-n]');if(!c)return;const it=myItems.find(x=>x.num===+c.dataset.n);if(!it)return;
   $('ovc').innerHTML=`<div class="bign">${it.num}</div>`+noteHTML(it.msg)+starsHTML(it.num,it.stars||0,it.comment||'')+`<div class="btn2"><button class="btn" id="ovx">🔍 繼續找</button><button class="btn ghost" id="ovStop">🙋 不找了</button></div>`;$('ov').hidden=false;$('ov').scrollTop=0;$('ovx').onclick=()=>$('ov').hidden=true;$('ovStop').onclick=openFb});
 $('num').addEventListener('keydown',e=>{if(e.key==='Enter')$('findGo').click()});
-async function loadMe(){try{const j=await get('action=hme&token='+token);if(j.ok){myNums=j.nums||[];myItems=j.items||myNums.map(n=>({num:n,msg:''}));myMeal=j.mealRank||0;if(j.name){myName=j.name;ls.set('name',myName)}showMe()}}catch(e){}}
+async function loadMe(){try{const j=await get('action=hme&token='+token);if(j.ok){myNums=j.nums||[];myItems=j.items||myNums.map(n=>({num:n,msg:''}));myMeal=j.mealRank||0;myTaken=!!j.mealTaken;if(j.name){myName=j.name;ls.set('name',myName)}showMe()}}catch(e){}}
 
 /* 大螢幕倒數 */
 function tick(){if(!B)return;const left=Math.max(0,B.end-(B.now+(Date.now()-B._t)));const s=Math.floor(left/1000);
@@ -436,7 +449,7 @@ if(MODE==='board'){document.body.classList.add('board');$('vPlay').hidden=true;$
   const u=location.origin+location.pathname;try{const q=qrcode(0,'M');q.addData(u);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){}}
 else if(MODE==='wall'){document.body.classList.add('wall');$('vPlay').hidden=true;$('vWall').hidden=false;loadWall();setInterval(loadWall,20000)}
 else if(MODE==='admin'){$('vPlay').hidden=true;$('vAdmin').hidden=false}
-else{showMe();loadMe()}
+else{showMe();loadMe();setInterval(()=>{if(!DEMO&&myName&&myMeal&&!myTaken)loadMe()},20000)}
 if(DEMO){$('demoBar').hidden=false;if(MODE!=='board'&&MODE!=='wall')$('shotTxt').textContent='📷 點這裡拍小人（示範模式可略過）'}
 refresh();setInterval(refresh,MODE==='board'?10000:20000);
 </script>
