@@ -140,7 +140,7 @@ body.wall .eb{font-size:clamp(14px,2.2vmin,30px)}
     <ol class="rules">
       <li>找到小人，<b>拍一張照</b>，再<b>翻過來看底部的編號</b>，在上面登記。</li>
       <li>登記完會<b>開箱</b>：看看做這隻小人的學生想對你說什麼。</li>
-      <li>🎁 <b>只帶走你找到的第 1 隻</b>，到 <b id="office">實習處科主任辦公室的交誼桌</b>換 1 份點心（<b>前 25 位</b>，換完為止）。</li>
+      <li>🎁 <b>只帶走你找到的第 1 隻</b>，到 <b id="office">實習處科主任辦公室的交誼桌</b>換 1 份點心餐盒（<b>前 25 位</b>，換完為止）。<b>餐盒 12:00 抵達，可以先來登記</b>。</li>
       <li>第 2 隻以後：拍照登記完<b>放回原位</b>，留給其他老師找。同一隻只算一次。</li>
       <li>✨ 50 隻裡偷偷藏了 <b>5 隻隱藏款</b>，看不出來、手機也不會告訴你！系統會自動記下每隻隱藏款<b>第一位登記</b>的老師，<b>12:00 在大螢幕揭曉</b>。隱藏款不用帶走，照樣放回原位就好。</li>
       <li><b>13:00 結算</b>，找到最多隻的老師，教務處有加碼獎品！</li>
@@ -304,7 +304,7 @@ function openBox(num,j){
   const firstOne=j.count===1;
   const head=`<div class="bign">${num}</div><h2>${j.first?'🎉 你是第一個找到它的人！':'✅ 登記成功！'}</h2>`;
   const tail=firstOne
-    ?`<div class="note" style="background:#E3F4EC"><small>🎁 這是你找到的第 1 隻</small>請帶著它到<b>實習處科主任辦公室的交誼桌</b>換點心（前 25 位）${DEMO?'<br>（示範模式，當天才算喔）':''}</div>`
+    ?`<div class="note" style="background:#E3F4EC"><small>🎁 這是你找到的第 1 隻</small>請帶著它到<b>實習處科主任辦公室的交誼桌</b>換點心餐盒（前 25 位，餐盒 12:00 抵達，可以先來登記）${DEMO?'<br>（示範模式，當天才算喔）':''}</div>`
     :'<p class="hint" style="margin-top:12px;font-size:16px;font-weight:700">第 2 隻以後請放回原位，留給其他老師找喔</p>';
   $('ovc').innerHTML=head+noteHTML(j.msg)+tail+`<button class="btn" id="ovx" style="margin-top:12px;width:100%">好</button>`;
   $('ov').hidden=false;$('ovx').onclick=()=>$('ov').hidden=true;if(firstOne)confetti()}
