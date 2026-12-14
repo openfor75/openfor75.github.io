@@ -111,6 +111,16 @@ details.more summary{cursor:pointer;font-weight:900;font-size:18px;list-style:no
 details.more summary::-webkit-details-marker{display:none}
 details.more summary:after{content:' ▼';font-size:14px}
 details.more[open] summary:after{content:' ▲'}
+.btn2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.btn.ghost{background:#fff}
+.cmt{width:100%;font:inherit;font-size:16px;border:3px solid var(--dk);border-radius:12px;padding:8px 10px;min-height:64px;resize:vertical;margin-top:6px}
+.fbq{font-weight:900;margin:14px 0 6px;font-size:17px}
+.faces{display:flex;justify-content:space-between;gap:4px}
+.faces button{flex:1;font-size:30px;background:#fff;border:3px solid var(--dk);border-radius:14px;padding:6px 0;cursor:pointer}
+.faces button.on{background:var(--y);transform:scale(1.08)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:inherit;font-weight:700;font-size:15px;background:#fff;border:2px solid var(--dk);border-radius:99px;padding:6px 12px;cursor:pointer;color:var(--dk)}
+.opts button.on{background:var(--dk);color:var(--y)}
 </style>
 </head>
 <body>
@@ -159,6 +169,30 @@ details.more[open] summary:after{content:' ▲'}
     <button class="btn" id="findGo" style="margin-top:12px;width:100%">登記，看看是誰的小人</button>
     <p class="msg" id="msg"></p>
     <div id="myNums"></div>
+    <button class="link" id="stopGo" style="display:block;margin:14px auto 0">🙋 我不找了，填回饋單</button>
+  </div>
+
+  <div class="card" id="fbBox" hidden>
+    <div id="fbForm">
+      <h2>辛苦了！填個回饋吧 🙏</h2>
+      <p class="hint">大約 30 秒，你的回饋商二乙同學都會看到喔</p>
+      <p class="fbq">① 好玩嗎？</p>
+      <div class="faces" id="fbFun"><button data-v="1">😑</button><button data-v="2">🙂</button><button data-v="3">😊</button><button data-v="4">😆</button><button data-v="5">🤩</button></div>
+      <p class="fbq">② 最喜歡哪個部分？</p>
+      <div class="opts" id="fbFav"><button>找小人的過程</button><button>開箱看學生留言</button><button>拿到點心餐盒</button><button>跟老師們比排行</button><button>看大螢幕照片牆</button></div>
+      <p class="fbq">③ 想對商二乙同學說的話（選填）</p>
+      <textarea class="cmt" id="fbStu" maxlength="200" placeholder="例如：小人畫得好可愛！"></textarea>
+      <p class="fbq">④ 對這個活動的建議（選填）</p>
+      <textarea class="cmt" id="fbAdv" maxlength="200" placeholder="例如：下次可以藏在更多地方"></textarea>
+      <button class="btn" id="fbGo" style="margin-top:14px;width:100%">送出回饋</button>
+      <button class="link" id="fbBack" style="display:block;margin:12px auto 0">我還沒找完，回去繼續找</button>
+    </div>
+    <div id="fbDone" hidden style="text-align:center">
+      <div class="bign" style="font-size:64px">🙏</div>
+      <h2>收到了，謝謝老師！</h2>
+      <p>13:00 前想再找，隨時都可以回來</p>
+      <button class="btn" id="fbMore" style="margin-top:14px;width:100%">🔍 我還想繼續找</button>
+    </div>
   </div>
 
   <div class="card">
@@ -283,7 +317,8 @@ if(DEMO){
       D.photos.push({name:p.name,num:n,th:o.thumb||fakeThumb('#A3471B'),msg:D.msgs[n]||''});
       D.used=D.used||{3:1,8:1,30:1};const numUsed=!!D.used[n];let mealRank=0;if(!numUsed&&!D.order.includes(token)&&D.order.length<20){D.order.push(token);D.used[n]=1;mealRank=D.order.length}
       return{ok:true,dup:false,count:p.nums.length,mealRank,hasMeal:D.order.includes(token),mealsLeft:20-D.order.length,numUsed,first:!f,msg:D.msgs[n]||''}}
-    if(o.action==='hrate'){D.stars[o.num]=o.stars;return{ok:true}}
+    if(o.action==='hrate'){return{ok:true}}
+    if(o.action==='hfb'){if(!(o.fun>=1))throw new Error('請選好玩程度');return{ok:true}}
     throw new Error('示範模式不能用這個功能')};
 }
 
@@ -320,9 +355,17 @@ async function refresh(){
 }
 
 /* 老師手機 */
-function showMe(){const joined=!!myName;$('joinBox').hidden=joined;$('meBox').hidden=!joined;$('findBox').hidden=!joined;
+function showMe(){const joined=!!myName;$('joinBox').hidden=joined;$('meBox').hidden=!joined;$('findBox').hidden=!joined||fbMode;$('fbBox').hidden=!joined||!fbMode;
   if(joined){$('meName').textContent=myName;$('meN').textContent=myNums.length;$('myNums').innerHTML=(myMeal?mealHTML(myMeal):'')+(myItems.length?'<p class="hint">我登記過的（點一下看留言、改星星）：</p>'+myItems.slice().sort((a,b)=>a.num-b.num).map(x=>`<span class="chip ${x.msg?'has':''}" data-n="${x.num}" style="cursor:pointer">${x.num}${x.msg?' 💌':''}${x.stars?' '+x.stars+'⭐':''}</span>`).join(''):'')}}
-let cusMode=false;
+let cusMode=false,fbMode=false,fbFun=0,fbFav='';
+function openFb(){fbMode=true;$('ov').hidden=true;$('fbForm').hidden=false;$('fbDone').hidden=true;showMe();$('fbBox').scrollIntoView({behavior:'smooth',block:'start'})}
+function backToFind(){fbMode=false;showMe();$('findBox').scrollIntoView({behavior:'smooth',block:'start'})}
+$('stopGo').onclick=openFb;$('fbBack').onclick=backToFind;$('fbMore').onclick=backToFind;
+$('fbFun').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fbFun=+b.dataset.v;$('fbFun').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+$('fbFav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fbFav=b.textContent;$('fbFav').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+$('fbGo').onclick=async()=>{if(!fbFun){toast('先選一個表情：好玩嗎？');return}
+  $('fbGo').disabled=true;try{await call({action:'hfb',token,fun:fbFun,fav:fbFav,toStu:$('fbStu').value,advice:$('fbAdv').value});$('fbForm').hidden=true;$('fbDone').hidden=false;ls.set('fb','1');$('fbBox').scrollIntoView({behavior:'smooth',block:'start'})}
+  catch(e){toast(e.message)}$('fbGo').disabled=false};
 $('nmTog').onclick=()=>{cusMode=!cusMode;$('nmStd').hidden=cusMode;$('nmCus').hidden=!cusMode;$('nmTog').textContent=cusMode?'改回「教○○的○老師」':'想用自己取的名字？點這裡';(cusMode?$('custom'):$('subj')).focus()};
 $('joinGo').onclick=async()=>{const subj=$('subj').value.trim(),sur=$('sur').value.trim(),custom=cusMode?$('custom').value.trim():'';
   if(cusMode&&!custom){toast('名稱要填喔');return}if(!cusMode&&(!subj||!sur)){toast('科目和姓氏都要填喔');return}
@@ -335,13 +378,14 @@ $('pic').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('shotTxt').
   catch(err){toast(err.message);$('shotTxt').textContent='📷 點這裡拍小人'}};
 function confetti(){const cs=['#FFD45C','#FFA95E','#9ED9C8','#A3471B','#3E8E5A'];for(let i=0;i<70;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=cs[i%cs.length];d.style.animationDuration=(1.8+Math.random()*1.8)+'s';d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}}
 function noteHTML(msg){return msg?`<div class="note"><small>💌 做這隻小人的商二乙同學想對你說</small>${esc(msg)}</div>`:'<div class="note"><small>💌 開箱</small>這隻小人的主人害羞，沒有留話～</div>'}
-function starsHTML(num,cur){return `<p class="rate-t">幫這隻小人打個分數吧！</p><div class="stars" data-num="${num}">${[1,2,3,4,5].map(n=>`<button aria-label="${n} 顆星" data-s="${n}" class="${n<=cur?'on':''}">⭐</button>`).join('')}</div><p class="hint" id="rateMsg">${cur?`你給了 ${cur} 顆星（可以改）`:'點星星就會送出'}</p>`}
+function starsHTML(num,cur,cm){return `<p class="rate-t">幫這隻小人打個分數吧！</p><div class="stars" data-num="${num}">${[1,2,3,4,5].map(n=>`<button aria-label="${n} 顆星" data-s="${n}" class="${n<=cur?'on':''}">⭐</button>`).join('')}</div><p class="hint" id="rateMsg">${cur?`你給了 ${cur} 顆星（可以改）`:'點星星就會送出'}</p>
+  <p class="rate-t" style="margin-top:10px">想對作者說的話（選填）</p><textarea class="cmt" id="cmt" maxlength="100" placeholder="例如：顏色好特別！藏得超難找">${esc(cm||'')}</textarea><button class="btn sm" id="cmtGo" data-num="${num}" style="margin-top:6px">送出留言</button> <span class="hint" id="cmtMsg">${cm?'已送出（可以改）':''}</span>`}
 function mealHTML(rank){return rank?`<div class="win">🎁 恭喜！你是第 <b style="font-size:1.3em;color:var(--acc)">${rank}</b> 位完成登記的老師，獲得點心餐盒一份！<br>12:00 後到實習處科主任辦公室交誼桌，出示這個畫面領取${DEMO?'（示範模式，當天才算喔）':''}</div>`:''}
 function openBox(num,j){
   const head=`<div class="bign">${num}</div><h2>${j.first?'🎉 你是第一個找到它的人！':'✅ 登記成功！'}</h2>`;
   const tail=(j.mealRank||j.hasMeal?'':j.mealsLeft<=0?'<p class="hint" style="margin-top:10px;font-weight:700">餐盒名額已經滿了，但排行榜還在比，繼續找！</p>':j.numUsed?`<div class="win" style="background:#FFF7D6">這隻小人已經幫別的老師換過餐盒囉！每隻小人只能換一盒，再找找其他小人（還剩 ${j.mealsLeft} 個名額）</div>`:'')+'<p class="hint" style="margin-top:10px;font-size:16px;font-weight:700">拍完照請放回原位，留給其他老師找喔</p>';
-  $('ovc').innerHTML=head+mealHTML(j.mealRank)+noteHTML(j.msg)+starsHTML(num,0)+tail+`<button class="btn" id="ovx" style="margin-top:12px;width:100%">好</button>`;
-  $('ov').hidden=false;$('ov').scrollTop=0;$('ovx').onclick=()=>$('ov').hidden=true;if(j.mealRank){myMeal=j.mealRank;showMe();confetti()}}
+  $('ovc').innerHTML=head+mealHTML(j.mealRank)+noteHTML(j.msg)+starsHTML(num,0,'')+tail+`<div class="btn2"><button class="btn" id="ovx">🔍 繼續找</button><button class="btn ghost" id="ovStop">🙋 不找了</button></div>`;
+  $('ov').hidden=false;$('ov').scrollTop=0;$('ovx').onclick=()=>$('ov').hidden=true;$('ovStop').onclick=openFb;if(j.mealRank){myMeal=j.mealRank;showMe();confetti()}}
 $('findGo').onclick=async()=>{const v=$('num').value.trim();const m=$('msg');
   if(!pic&&!DEMO){m.textContent='先拍一張小人的照片';m.className='msg bad';return}
   if(!v){m.textContent='再輸入底部的編號';m.className='msg bad';return}
@@ -354,12 +398,14 @@ $('findGo').onclick=async()=>{const v=$('num').value.trim();const m=$('msg');
     $('num').value='';$('pic').value='';showMe();refresh()}
   catch(e){m.textContent=e.message;m.className='msg bad'}
   $('findGo').disabled=false};
-$('ovc').addEventListener('click',async e=>{const b=e.target.closest('.stars button');if(!b)return;const box=b.parentNode,num=+box.dataset.num,n=+b.dataset.s;
+$('ovc').addEventListener('click',async e=>{const cb=e.target.closest('#cmtGo');if(cb){const num=+cb.dataset.num,c=$('cmt').value.trim();cb.disabled=true;$('cmtMsg').textContent='送出中…';
+    try{await call({action:'hrate',token,num,comment:c});$('cmtMsg').textContent=c?'謝謝！已送出（可以改）':'已清除';const it=myItems.find(x=>x.num===num);if(it)it.comment=c}catch(err){$('cmtMsg').textContent=err.message}cb.disabled=false;return}
+  const b=e.target.closest('.stars button');if(!b)return;const box=b.parentNode,num=+box.dataset.num,n=+b.dataset.s;
   box.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.s<=n));$('rateMsg').textContent='送出中…';
   try{await call({action:'hrate',token,num,stars:n});$('rateMsg').textContent=`謝謝！你給了 ${n} 顆星（可以改）`;const it=myItems.find(x=>x.num===num);if(it)it.stars=n}
   catch(err){$('rateMsg').textContent=err.message}});
 $('myNums').addEventListener('click',e=>{const c=e.target.closest('[data-n]');if(!c)return;const it=myItems.find(x=>x.num===+c.dataset.n);if(!it)return;
-  $('ovc').innerHTML=`<div class="bign">${it.num}</div>`+noteHTML(it.msg)+starsHTML(it.num,it.stars||0)+`<button class="btn" id="ovx" style="margin-top:12px;width:100%">好</button>`;$('ov').hidden=false;$('ov').scrollTop=0;$('ovx').onclick=()=>$('ov').hidden=true});
+  $('ovc').innerHTML=`<div class="bign">${it.num}</div>`+noteHTML(it.msg)+starsHTML(it.num,it.stars||0,it.comment||'')+`<div class="btn2"><button class="btn" id="ovx">🔍 繼續找</button><button class="btn ghost" id="ovStop">🙋 不找了</button></div>`;$('ov').hidden=false;$('ov').scrollTop=0;$('ovx').onclick=()=>$('ov').hidden=true;$('ovStop').onclick=openFb});
 $('num').addEventListener('keydown',e=>{if(e.key==='Enter')$('findGo').click()});
 async function loadMe(){try{const j=await get('action=hme&token='+token);if(j.ok){myNums=j.nums||[];myItems=j.items||myNums.map(n=>({num:n,msg:''}));myMeal=j.mealRank||0;if(j.name){myName=j.name;ls.set('name',myName)}showMe()}}catch(e){}}
 
@@ -375,7 +421,7 @@ function renderAdmin(){const q=$('q').value.trim();const list=B.list.filter(x=>!
   const ws=list.filter(x=>x.win).sort((a,b)=>a.win-b.win),rest=list.filter(x=>!x.win);
   $('adm').innerHTML=ws.map(x=>`<li><span>🎁 ${x.win}．${esc(x.name)}<br><span class="hint">找到 ${x.n} 隻</span></span>${x.meal?'<span class="chip">已領 ✓</span>':`<button class="btn sm" data-t="${x.t}">領取</button>`}</li>`).join('')+(rest.length&&q?rest.map(x=>`<li><span>${esc(x.name)}<br><span class="hint">不在前 20 位</span></span></li>`).join(''):'')||'<li>還沒有人登記</li>'}
 async function loadRates(){try{const j=await get('action=hrates&pin='+encodeURIComponent(adminPin));if(!j.ok){$('rates').innerHTML='<li>'+esc(j.error)+'</li>';return}
-  $('rates').innerHTML=j.list.map((x,i)=>`<li><span>${i+1}．${x.num} 號・${esc(x.who)}</span><span><b>${x.avg.toFixed(2)}</b> ⭐ <span class="hint">（${x.n} 人評）</span></span></li>`).join('')||'<li>還沒有評分</li>'}catch(e){}}
+  $('rates').innerHTML=j.list.map((x,i)=>`<li><span>${i+1}．${x.num} 號・${esc(x.who)}</span><span><b>${x.avg.toFixed(2)}</b> ⭐ <span class="hint">（${x.n} 人評）</span></span></li>${(x.comments||[]).map(c=>`<li class="hint" style="border-top:0;padding:0 0 6px 18px;display:block">💬 ${esc(c)}</li>`).join('')}`).join('')||'<li>還沒有評分</li>'}catch(e){}}
 $('pinGo').onclick=()=>{adminPin=$('pin').value.trim();$('admBox').hidden=!adminPin;$('rateBox').hidden=!adminPin;refresh();loadRates()};
 $('rateGo').onclick=loadRates;
 $('q').addEventListener('input',()=>B&&renderAdmin());
