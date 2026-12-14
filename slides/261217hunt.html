@@ -101,6 +101,16 @@ body.wall .eb{font-size:clamp(14px,2.2vmin,30px)}
 .ann{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(31,61,46,.8);z-index:40}
 .ann .card{text-align:center;padding:4vh 5vw}
 .ann h1{font-size:clamp(48px,7vw,120px)!important}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.steps3 div{background:#fff;border:3px solid var(--dk);border-radius:16px;padding:10px 4px;text-align:center;font-weight:900;font-size:16px;line-height:1.3}
+.steps3 i{display:block;font-style:normal;font-size:34px;line-height:1.1;margin-bottom:4px}
+.steps3 small{display:block;font-weight:700;font-size:12px;opacity:.75;margin-top:2px}
+.easy{background:var(--t)}
+.easy p.tip{font-weight:900;margin-top:10px;font-size:16px;text-align:center}
+details.more summary{cursor:pointer;font-weight:900;font-size:18px;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary:after{content:' ▼';font-size:14px}
+details.more[open] summary:after{content:' ▲'}
 </style>
 </head>
 <body>
@@ -113,6 +123,16 @@ body.wall .eb{font-size:clamp(14px,2.2vmin,30px)}
   <h1>躲貓貓小人<br>老師尋寶大作戰</h1>
   <p>校園裡藏了一群會變色的小人，你找得到幾隻？</p>
   <span class="status st-wait" id="st">讀取中…</span>
+
+  <div class="card easy">
+    <h2>只要 3 步 👇</h2>
+    <div class="steps3">
+      <div><i>📷</i>拍小人<small>找到就拍一張</small></div>
+      <div><i>🔢</i>打編號<small>看底部數字</small></div>
+      <div><i>🎁</i>看結果<small>手機會告訴你</small></div>
+    </div>
+    <p class="tip">拍完放回原位就好，有沒有拿到餐盒，手機會直接告訴你！</p>
+  </div>
 
   <div class="card" id="joinBox" hidden>
     <h2>先報上名號</h2>
@@ -142,7 +162,7 @@ body.wall .eb{font-size:clamp(14px,2.2vmin,30px)}
   </div>
 
   <div class="card">
-    <h2>怎麼玩</h2>
+    <details class="more"><summary>看完整規則（餐盒、隱藏款、獎品）</summary>
     <ol class="rules">
       <li>找到小人，<b>拍一張照</b>，再<b>翻過來看底部的編號</b>，在上面登記。</li>
       <li>登記完會<b>開箱</b>：看看做這隻小人的學生想對你說什麼。</li>
@@ -151,7 +171,7 @@ body.wall .eb{font-size:clamp(14px,2.2vmin,30px)}
       <li>小人<b>拍完照都放回原位</b>，不用帶走，留給其他老師找。同一隻只算一次。</li>
       <li>✨ 50 隻裡偷偷藏了 <b>5 隻隱藏款</b>，看不出來、手機也不會告訴你！系統會自動記下每隻隱藏款<b>第一位登記</b>的老師，<b>12:00 在大螢幕揭曉</b>。</li>
       <li><b>13:00 結算</b>，找到最多隻的老師，教務處有加碼獎品！</li>
-    </ol>
+    </ol></details>
   </div>
 
   <div class="card">
