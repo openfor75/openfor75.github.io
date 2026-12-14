@@ -147,7 +147,7 @@ body.wall .eb{font-size:clamp(14px,2.2vmin,30px)}
       <li>找到小人，<b>拍一張照</b>，再<b>翻過來看底部的編號</b>，在上面登記。</li>
       <li>登記完會<b>開箱</b>：看看做這隻小人的學生想對你說什麼。</li>
       <li>開箱後幫這隻小人打 <b>1～5 顆星</b> ⭐，最高分的小人作者會有獎品！</li>
-      <li>🎁 <b>最早完成第一次登記的前 20 位老師</b>，可得點心餐盒一份。<b>餐盒 12:00 抵達</b>，12:00 後到 <b id="office">實習處科主任辦公室的交誼桌</b>出示手機領取。</li>
+      <li>🎁 最早找到<b>「還沒有人找過」的小人</b>的<b>前 20 位老師</b>，可得點心餐盒一份（別人已經登記過的小人不算喔）。<b>餐盒 12:00 抵達</b>，12:00 後到 <b id="office">實習處科主任辦公室的交誼桌</b>出示手機領取。</li>
       <li>小人<b>拍完照都放回原位</b>，不用帶走，留給其他老師找。同一隻只算一次。</li>
       <li>✨ 50 隻裡偷偷藏了 <b>5 隻隱藏款</b>，看不出來、手機也不會告訴你！系統會自動記下每隻隱藏款<b>第一位登記</b>的老師，<b>12:00 在大螢幕揭曉</b>。</li>
       <li><b>13:00 結算</b>，找到最多隻的老師，教務處有加碼獎品！</li>
@@ -261,8 +261,8 @@ if(DEMO){
     if(o.action==='hfind'){const n=parseInt(o.num,10);if(!(n>=1&&n<=50))throw new Error('編號是 1～50，再看一次小人底部');const p=D.players.find(x=>x.t===token);if(!p)throw new Error('請先登記名字');
       if(p.nums.includes(n))return{ok:true,dup:true};const f=firstOf(n);p.nums.push(n);
       D.photos.push({name:p.name,num:n,th:o.thumb||fakeThumb('#A3471B'),msg:D.msgs[n]||''});
-      let mealRank=0;if(p.nums.length===1&&!D.order.includes(token)){D.order.push(token);mealRank=D.order.length}
-      return{ok:true,dup:false,count:p.nums.length,mealRank,first:!f,msg:D.msgs[n]||''}}
+      let mealRank=0;if(!f&&!D.order.includes(token)&&D.order.length<20){D.order.push(token);mealRank=D.order.length}
+      return{ok:true,dup:false,count:p.nums.length,mealRank,hasMeal:D.order.includes(token),mealsLeft:20-D.order.length,first:!f,msg:D.msgs[n]||''}}
     if(o.action==='hrate'){D.stars[o.num]=o.stars;return{ok:true}}
     throw new Error('示範模式不能用這個功能')};
 }
@@ -319,7 +319,7 @@ function starsHTML(num,cur){return `<p class="rate-t">幫這隻小人打個分�
 function mealHTML(rank){return rank?`<div class="win">🎁 恭喜！你是第 <b style="font-size:1.3em;color:var(--acc)">${rank}</b> 位完成登記的老師，獲得點心餐盒一份！<br>12:00 後到實習處科主任辦公室交誼桌，出示這個畫面領取${DEMO?'（示範模式，當天才算喔）':''}</div>`:''}
 function openBox(num,j){
   const head=`<div class="bign">${num}</div><h2>${j.first?'🎉 你是第一個找到它的人！':'✅ 登記成功！'}</h2>`;
-  const tail=(j.count===1&&!j.mealRank?'<p class="hint" style="margin-top:10px;font-weight:700">餐盒名額已經滿了，但排行榜還在比，繼續找！</p>':'')+'<p class="hint" style="margin-top:10px;font-size:16px;font-weight:700">拍完照請放回原位，留給其他老師找喔</p>';
+  const tail=(j.mealRank||j.hasMeal?'':j.mealsLeft<=0?'<p class="hint" style="margin-top:10px;font-weight:700">餐盒名額已經滿了，但排行榜還在比，繼續找！</p>':!j.first?`<div class="win" style="background:#FFF7D6">這隻已經有老師找過囉！再找到一隻<b>還沒人發現</b>的小人，就能拿餐盒（還剩 ${j.mealsLeft} 個名額）</div>`:'')+'<p class="hint" style="margin-top:10px;font-size:16px;font-weight:700">拍完照請放回原位，留給其他老師找喔</p>';
   $('ovc').innerHTML=head+mealHTML(j.mealRank)+noteHTML(j.msg)+starsHTML(num,0)+tail+`<button class="btn" id="ovx" style="margin-top:12px;width:100%">好</button>`;
   $('ov').hidden=false;$('ovx').onclick=()=>$('ov').hidden=true;if(j.mealRank){myMeal=j.mealRank;showMe();confetti()}}
 $('findGo').onclick=async()=>{const v=$('num').value.trim();const m=$('msg');
