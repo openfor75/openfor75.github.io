@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>躲貓貓小人｜給找到我的老師</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{--dk:#1F3D2E;--lt:#FFFDF5;--y:#FFD45C;--t:#9ED9C8;--acc:#A3471B;--ok:#3E8E5A}
+*{box-sizing:border-box}
+body{margin:0 auto;background:var(--y);font-family:'LINE Seed TW','Noto Sans TC',sans-serif;color:var(--dk);padding:18px 16px 120px;max-width:640px}
+h1{margin:6px 0 2px;font-size:30px;font-weight:900;line-height:1.2}
+h2{margin:0 0 8px;font-size:21px;font-weight:900}
+p{margin:0;font-size:16px;line-height:1.6}
+.eb{display:inline-block;background:var(--dk);color:var(--y);padding:4px 14px;border-radius:99px;font-weight:700;font-size:14px;transform:rotate(-2deg);letter-spacing:2px}
+.card{background:var(--lt);border:4px solid var(--dk);border-radius:20px;padding:16px;box-shadow:6px 6px 0 var(--dk);margin:16px 0}
+.btn{font:inherit;font-weight:900;border:3px solid var(--dk);border-radius:14px;padding:12px 16px;background:var(--y);box-shadow:4px 4px 0 var(--dk);cursor:pointer;font-size:18px;color:var(--dk)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--dk)}
+.btn[disabled]{opacity:.45}
+.btn.sm{font-size:14px;padding:6px 10px;box-shadow:2px 2px 0 var(--dk)}
+input,textarea{font:inherit;font-size:20px;border:3px solid var(--dk);border-radius:12px;padding:10px 12px;width:100%;background:#fff;color:var(--dk)}
+textarea{font-size:18px;min-height:84px;resize:vertical}
+.row{display:flex;gap:10px;align-items:center}
+.hint{font-size:14px;opacity:.8;margin-top:6px}
+.box{border:3px dashed var(--dk);border-radius:14px;padding:10px;margin-top:10px;background:#fff}
+.box p{font-weight:900;font-size:15px;margin-bottom:6px}
+.ex{display:block;width:100%;text-align:left;font:inherit;font-size:16px;font-weight:700;border:2px solid var(--dk);border-radius:10px;background:#FFF7D6;padding:8px 10px;margin:6px 0;cursor:pointer;color:var(--dk)}
+.cnt{text-align:right;font-size:14px;font-weight:700}
+ul.mine{list-style:none;padding:0;margin:6px 0 0}
+ul.mine li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;border-top:2px dashed #cfc8b0;padding:10px 0}
+ul.mine li:first-child{border-top:0}
+ul.mine b{font-size:22px;color:var(--acc);white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(160%);background:var(--dk);color:var(--lt);padding:12px 20px;border-radius:16px;font-weight:700;transition:transform .3s;z-index:9;max-width:90vw;text-align:center}
+.toast.up{transform:translateX(-50%) translateY(0)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<span class="eb">12/17 老師尋寶</span>
+<h1>給找到我的老師<br>留一句話 💌</h1>
+<p>老師登記到你的小人時，手機會「開箱」跳出你寫的話。<b>不會顯示你的名字</b>，只會寫「商二乙同學」。</p>
+
+<div class="card" id="login">
+  <h2>你是幾號？</h2>
+  <div class="row"><input type="number" id="seat" inputmode="numeric" placeholder="座號，例如 7" aria-label="座號"><button class="btn" id="seatGo">確定</button></div>
+  <p class="hint" id="seatMsg"></p>
+</div>
+
+<div id="main" hidden>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><p style="font-weight:900;font-size:20px" id="meTxt"></p><button class="btn sm" id="chg">換人</button></div>
+  </div>
+
+  <div class="card">
+    <h2>① 小人底部的編號</h2>
+    <input type="number" id="num" inputmode="numeric" placeholder="例如 23" aria-label="小人編號">
+    <h2 style="margin-top:14px">② 想對找到它的老師說的話</h2>
+    <textarea id="msg" maxlength="40" placeholder="40 個字以內" aria-label="留言"></textarea>
+    <div class="cnt"><span id="cnt">0</span>／40</div>
+    <div class="box">
+      <p>不知道寫什麼？點一句改一改：</p>
+      <button class="ex">被你發現了！我藏了好久耶 😆</button>
+      <button class="ex">老師好眼力！這個位置是我想了很久的</button>
+      <button class="ex">恭喜找到我！記得把我放回去，讓別的老師也找找看</button>
+      <button class="ex">老師辛苦了，找到我就去換個點心休息一下吧</button>
+      <button class="ex">我是用＿＿色畫的，因為＿＿＿＿</button>
+    </div>
+    <button class="btn" id="save" style="width:100%;margin-top:14px">送出</button>
+    <p class="hint">同一個編號再送一次會覆蓋。有兩隻小人就寫兩次。</p>
+  </div>
+
+  <div class="card">
+    <h2>我寫過的</h2>
+    <ul class="mine" id="mine"><li>讀取中…</li></ul>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+const GAS='https://script.google.com/macros/s/AKfycbxSgsObfp9mdF5WMQkRH1oYzsZtfVA5qhmnhaOmXzt--LHSauj80So41e5hT1mABG7q_w/exec';
+const GROUP={1:3,2:1,4:5,5:4,6:2,7:3,8:4,9:2,11:1,12:6,13:6,14:5,15:4,16:2,17:3,18:1,19:6,20:5,21:2,22:6,23:2,24:1,25:4,26:3,27:5,28:3,30:3,31:4,32:6,33:1,34:2,35:1,36:5};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ls={get:k=>{try{return localStorage.getItem('msg1217_'+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem('msg1217_'+k,v)}catch(e){}}};
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('up');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('up'),2600)}
+async function call(o){const r=await fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});const j=await r.json();if(!j.ok)throw new Error(j.error||'失敗了');return j}
+
+let seat=+ls.get('seat')||0;
+function render(list){$('mine').innerHTML=list.length?list.map(x=>`<li><span><b>${x.num} 號</b><br>${esc(x.msg)}</span><span style="display:flex;flex-direction:column;gap:6px"><button class="btn sm" data-e="${x.num}">修改</button><button class="btn sm" data-d="${x.num}">刪除</button></span></li>`).join(''):'<li>還沒寫，寫一句給老師吧！</li>';mine=list}
+let mine=[];
+async function load(){try{const r=await fetch(GAS+'?action=hmymsg&seat='+seat);const j=await r.json();if(j.ok)render(j.list)}catch(e){$('mine').innerHTML='<li>讀不到，等一下再重新整理</li>'}}
+function setMe(){const on=!!GROUP[seat];$('login').hidden=on;$('main').hidden=!on;if(on){$('meTxt').textContent=`第 ${GROUP[seat]} 組・${seat} 號`;load()}}
+$('seatGo').onclick=()=>{const v=parseInt($('seat').value,10);if(!GROUP[v]){$('seatMsg').textContent='找不到這個座號，再確認一次';return}seat=v;ls.set('seat',v);setMe()};
+$('seat').addEventListener('keydown',e=>{if(e.key==='Enter')$('seatGo').click()});
+$('chg').onclick=()=>{seat=0;ls.set('seat','');$('seat').value='';setMe()};
+$('msg').addEventListener('input',()=>$('cnt').textContent=$('msg').value.length);
+document.querySelectorAll('.ex').forEach(b=>b.onclick=()=>{$('msg').value=b.textContent;$('cnt').textContent=$('msg').value.length;$('msg').focus()});
+async function send(num,msg){const j=await call({action:'hmsg',seat,num,msg});render(j.list)}
+$('save').onclick=async()=>{const num=$('num').value.trim(),msg=$('msg').value.trim();
+  if(!num){toast('先輸入小人底部的編號');return}if(!msg){toast('寫一句話給老師吧');return}if(msg.includes('＿')){toast('底線的地方要換成你自己的話喔');return}
+  $('save').disabled=true;try{await send(num,msg);toast(num+' 號送出成功！');$('num').value='';$('msg').value='';$('cnt').textContent=0}catch(e){toast(e.message)}$('save').disabled=false};
+$('mine').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.e){const x=mine.find(m=>m.num===+b.dataset.e);$('num').value=x.num;$('msg').value=x.msg;$('cnt').textContent=x.msg.length;$('msg').focus();return}
+  if(b.dataset.d&&confirm(b.dataset.d+' 號的留言要刪掉嗎？')){b.disabled=true;try{await send(b.dataset.d,'');toast('刪掉了')}catch(err){toast(err.message);b.disabled=false}}});
+setMe();
+</script>
+</body>
+</html>
