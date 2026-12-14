@@ -84,8 +84,8 @@ body.wall .eb{font-size:clamp(14px,2.2vmin,30px)}
 .shot input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .chip.sec{background:var(--y);border-color:var(--acc)}
 .chip.has{background:var(--t)}
-.ov{position:fixed;inset:0;background:rgba(31,61,46,.72);display:flex;align-items:center;justify-content:center;z-index:20;padding:20px}
-.ov .card{max-width:520px;width:100%;text-align:center;margin:0}
+.ov{position:fixed;inset:0;background:rgba(31,61,46,.72);display:flex;align-items:flex-start;justify-content:center;z-index:20;padding:20px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ov .card{max-width:520px;width:100%;text-align:center;margin:auto 0}
 .ov .tag{display:inline-block;background:var(--acc);color:#fff;border-radius:99px;padding:4px 14px;font-weight:900;font-size:15px}
 .ov .bign{font-size:84px;font-weight:900;line-height:1;margin:8px 0;color:var(--acc)}
 .note{background:#FFF7D6;border:3px solid var(--dk);border-radius:16px;padding:14px;margin-top:14px;text-align:left;font-size:19px;font-weight:700;line-height:1.6;position:relative}
@@ -155,7 +155,7 @@ details.more[open] summary:after{content:' ▲'}
   <div class="card" id="findBox" hidden>
     <h2>找到了！拍照＋輸入編號</h2>
     <label class="shot" id="shot"><span id="shotTxt">📷 點這裡拍小人</span><input type="file" id="pic" accept="image/*" capture="environment" aria-label="拍小人的照片"></label>
-    <input class="num" id="num" type="number" inputmode="numeric" placeholder="編號，例如 23" aria-label="小人編號" style="margin-top:12px">
+    <input class="num" id="num" type="number" inputmode="numeric" placeholder="例如 23" aria-label="小人編號" style="margin-top:12px">
     <button class="btn" id="findGo" style="margin-top:12px;width:100%">登記，看看是誰的小人</button>
     <p class="msg" id="msg"></p>
     <div id="myNums"></div>
@@ -341,7 +341,7 @@ function openBox(num,j){
   const head=`<div class="bign">${num}</div><h2>${j.first?'🎉 你是第一個找到它的人！':'✅ 登記成功！'}</h2>`;
   const tail=(j.mealRank||j.hasMeal?'':j.mealsLeft<=0?'<p class="hint" style="margin-top:10px;font-weight:700">餐盒名額已經滿了，但排行榜還在比，繼續找！</p>':j.numUsed?`<div class="win" style="background:#FFF7D6">這隻小人已經幫別的老師換過餐盒囉！每隻小人只能換一盒，再找找其他小人（還剩 ${j.mealsLeft} 個名額）</div>`:'')+'<p class="hint" style="margin-top:10px;font-size:16px;font-weight:700">拍完照請放回原位，留給其他老師找喔</p>';
   $('ovc').innerHTML=head+mealHTML(j.mealRank)+noteHTML(j.msg)+starsHTML(num,0)+tail+`<button class="btn" id="ovx" style="margin-top:12px;width:100%">好</button>`;
-  $('ov').hidden=false;$('ovx').onclick=()=>$('ov').hidden=true;if(j.mealRank){myMeal=j.mealRank;showMe();confetti()}}
+  $('ov').hidden=false;$('ov').scrollTop=0;$('ovx').onclick=()=>$('ov').hidden=true;if(j.mealRank){myMeal=j.mealRank;showMe();confetti()}}
 $('findGo').onclick=async()=>{const v=$('num').value.trim();const m=$('msg');
   if(!pic&&!DEMO){m.textContent='先拍一張小人的照片';m.className='msg bad';return}
   if(!v){m.textContent='再輸入底部的編號';m.className='msg bad';return}
@@ -359,7 +359,7 @@ $('ovc').addEventListener('click',async e=>{const b=e.target.closest('.stars but
   try{await call({action:'hrate',token,num,stars:n});$('rateMsg').textContent=`謝謝！你給了 ${n} 顆星（可以改）`;const it=myItems.find(x=>x.num===num);if(it)it.stars=n}
   catch(err){$('rateMsg').textContent=err.message}});
 $('myNums').addEventListener('click',e=>{const c=e.target.closest('[data-n]');if(!c)return;const it=myItems.find(x=>x.num===+c.dataset.n);if(!it)return;
-  $('ovc').innerHTML=`<div class="bign">${it.num}</div>`+noteHTML(it.msg)+starsHTML(it.num,it.stars||0)+`<button class="btn" id="ovx" style="margin-top:12px;width:100%">好</button>`;$('ov').hidden=false;$('ovx').onclick=()=>$('ov').hidden=true});
+  $('ovc').innerHTML=`<div class="bign">${it.num}</div>`+noteHTML(it.msg)+starsHTML(it.num,it.stars||0)+`<button class="btn" id="ovx" style="margin-top:12px;width:100%">好</button>`;$('ov').hidden=false;$('ov').scrollTop=0;$('ovx').onclick=()=>$('ov').hidden=true});
 $('num').addEventListener('keydown',e=>{if(e.key==='Enter')$('findGo').click()});
 async function loadMe(){try{const j=await get('action=hme&token='+token);if(j.ok){myNums=j.nums||[];myItems=j.items||myNums.map(n=>({num:n,msg:''}));myMeal=j.mealRank||0;if(j.name){myName=j.name;ls.set('name',myName)}showMe()}}catch(e){}}
 
