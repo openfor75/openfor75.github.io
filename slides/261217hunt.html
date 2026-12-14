@@ -127,7 +127,7 @@ body.wall h1{font-size:clamp(36px,5vw,84px)}
   <div class="card" id="findBox" hidden>
     <h2>找到了！拍照＋輸入編號</h2>
     <label class="shot" id="shot"><span id="shotTxt">📷 點這裡拍小人</span><input type="file" id="pic" accept="image/*" capture="environment" aria-label="拍小人的照片"></label>
-    <input class="num" id="num" type="number" inputmode="numeric" placeholder="底部編號，例如 23" aria-label="小人編號" style="margin-top:12px">
+    <input class="num" id="num" type="number" inputmode="numeric" placeholder="編號，例如 23" aria-label="小人編號" style="margin-top:12px">
     <button class="btn" id="findGo" style="margin-top:12px;width:100%">登記，看看是誰的小人</button>
     <p class="msg" id="msg"></p>
     <div id="myNums"></div>
@@ -293,7 +293,7 @@ $('pic').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('shotTxt').
 function confetti(){const cs=['#FFD45C','#FFA95E','#9ED9C8','#A3471B','#3E8E5A'];for(let i=0;i<70;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=cs[i%cs.length];d.style.animationDuration=(1.8+Math.random()*1.8)+'s';d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}}
 function noteHTML(msg){return msg?`<div class="note"><small>💌 做這隻小人的商二乙同學想對你說</small>${esc(msg)}</div>`:'<div class="note"><small>💌 開箱</small>這隻小人的主人害羞，沒有留話～</div>'}
 function openBox(num,j){let head;
-  if(j.secret&&j.first)head=`<span class="tag">✨ 隱藏款 ✨</span><div class="bign sparkle">${num}</div><h2>恭喜！你是第一位找到這隻隱藏款的老師！</h2><p>請拍下這個畫面，到交誼桌領小驚喜 🎁</p>`;
+  if(j.secret&&j.first)head=`<span class="tag">✨ 隱藏款 ✨</span><div class="bign sparkle">${num}</div><h2>恭喜！你是第一位找到這隻隱藏款的老師！</h2><p>${DEMO?'（這是示範，12/17 當天找到才算喔）':'請拍下這個畫面，到交誼桌領小驚喜 🎁'}</p>`;
   else if(j.secret)head=`<span class="tag">✨ 隱藏款 ✨</span><div class="bign">${num}</div><h2>是隱藏款！</h2><p>可惜被「${esc(j.firstName||'別的老師')}」搶先一步了，但還是算 1 隻！</p>`;
   else head=`<div class="bign">${num}</div><h2>${j.first?'🎉 你是第一個找到它的人！':'✅ 登記成功！'}</h2>`;
   $('ovc').innerHTML=head+noteHTML(j.msg)+`<p class="hint" style="margin-top:12px">記得把小人放回原位，留給其他老師找喔</p><button class="btn" id="ovx" style="margin-top:12px;width:100%">好</button>`;
