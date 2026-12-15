@@ -1,0 +1,140 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>空腹快飛 ✦ 連線教室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#19162f;color:#fff5df;font:16px system-ui,sans-serif;background-image:radial-gradient(#514672 1px,transparent 1px),linear-gradient(165deg,#302554,#16152e);background-size:28px 28px,100% 100%;min-height:100vh}main{max-width:1410px;margin:auto;padding:16px 3%}button,input{cursor:pointer;color:inherit;font:inherit;font-weight:750;background:#453965;border:2px solid #17132c;box-shadow:inset 0 2px #ffffff30,0 3px #100d22;padding:8px 13px;border-radius:6px}button:hover{filter:brightness(1.18);transform:translateY(-1px)}button:active{transform:translateY(2px)}button:disabled{opacity:.5;transform:none}header,nav,footer,.line,#bar,.actions,.speech,.tabs{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,2.3vw,36px);text-shadow:3px 3px #8857cc;letter-spacing:3px}h1 span{color:#ffd377}small{font-size:14px;color:#c3b5de}header{margin-bottom:16px}header b,.mono{font:bold 13px monospace;letter-spacing:2px;color:#d3b2ff}.box,dialog{border:3px solid #100e23;outline:2px solid #8876b9;outline-offset:-5px;box-shadow:0 5px #100e23;background:#302950;border-radius:9px}#bar{background:#463569;padding:12px 17px;margin-bottom:14px}#bar b{color:#ffdf85}#bar span{flex:1;text-align:center}#world{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(335px,1fr);gap:14px}#scene{position:relative;overflow:hidden;padding:5px;background:#15102c}canvas{image-rendering:pixelated;display:block}#map{width:100%;height:100%;position:absolute;inset:0}#field{position:relative;aspect-ratio:360/204;height:100%;width:100%}.mark{position:absolute;transform:translate(-50%,-105%);font-weight:800;padding:3px 7px;background:#211e42ee;border:2px solid #fff1cd;border-radius:4px;font-size:clamp(11px,1.1vw,16px);white-space:nowrap}.mark.active{background:#ffdb70;color:#39274d;border-color:#35234c}.active:after{content:'▼';color:#ffda55;position:absolute;top:100%;left:43%;text-shadow:1px 2px #2d214c;animation:bob .7s infinite alternate}@keyframes bob{to{margin-top:4px}}#quest{background:#fff1ce;color:#392849;outline-color:#ba885e;padding:19px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}#quest small{color:#73536a}#quest .mono{color:#966049}.actions button{flex:1;color:#fff8dc;white-space:nowrap}.gold,#quest .gold{background:#ffcf64;color:#362045;box-shadow:inset 0 3px #ffeb99,0 3px #160e25}.actions .accept{background:#6744bc}.actions .ok{background:#177a69}.speech{justify-content:start;background:#f4dcae;padding:8px;gap:12px;border-radius:5px;flex-wrap:nowrap}.speech p{font-weight:600;font-size:15px;line-height:1.55}.speech canvas{width:64px;flex:none}.spec{display:flex;justify-content:space-evenly;text-align:center;border-block:2px dashed #cb9d7b;padding:9px 0}.spec b{display:block;font-size:21px}.pay{color:#9b451c;font-size:23px}.clock{font:bold 28px monospace;color:#a02d34}.tabs{margin:20px 0 9px}.tabs h3{font-size:16px}#teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}#teams button{padding:10px;text-align:left;background:#332c55;border:2px solid #6b5994}#teams .sel{border-color:#ffda78;background:#54407f}#teams canvas{width:42px}#teams strong{color:#ffdb7d}#teams small{font-size:13px}#teams i{display:block;height:6px;background:#17142e;margin:7px 0;border-radius:2px;overflow:hidden}#teams i span{display:block;background:#82e7c2;height:100%}#board{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}#board button{text-align:left;line-height:1.9}footer{margin-top:20px}dialog{max-width:min(96vw,710px);color:#fff5df;padding:24px}dialog::backdrop{background:#100d25b5}dialog p{line-height:1.65;margin:12px 0}input{width:74px;padding:6px}label{display:inline-block;margin:6px}th,td{text-align:left;padding:4px}form{overflow:auto}.row{display:flex;justify-content:space-between;gap:8px}.go{background:#7854b9}[hidden]{display:none!important}@media(max-width:930px){#world{grid-template-columns:1fr}#field{height:auto}#teams{grid-template-columns:repeat(3,1fr)}#bar span{order:3;flex-basis:100%;text-align:left}header button,nav button{font-size:14px;padding:6px 9px}}@media(max-width:540px){#teams{grid-template-columns:1fr 1fr}main{padding:12px}#quest{padding:14px}#bar{font-size:14px}#bar button{padding:6px}#quest h2{font-size:21px}.speech canvas{width:50px}.mark{padding:1px 3px}.actions button{padding:9px}header{gap:12px}}
+</style>
+<style>
+#world{grid-template-columns:1.05fr 1fr}#field{height:auto}#scene{align-self:center}#ctrl,.pane{padding:16px}#ctrl{display:flex;flex-direction:column;gap:14px}#ctrl p, .pane p{line-height:1.6}#top,#tools,#grid2,.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));margin:16px 0;gap:14px}article{padding:18px;display:grid;gap:12px}article h2{font-size:20px}article.order{background:#fff1ce;color:#392849;outline-color:#ba885e}article.order small{color:#69435f}article.order button:not(.gold){color:white}.ok{background:#236659}select{color:white;background:#463569;padding:9px;border-radius:6px;font:inherit}#code{width:165px;text-transform:uppercase}#net{color:#9df1d7}#warn{color:#ffdd94;margin:10px 0}#bar{margin-top:10px}#clock{font:bold 25px monospace;color:#ffdf85}a{color:#ffe19e}.bill{font:bold 26px monospace;color:#ffd46e}#ctrl h2{font-size:23px}.activeOrder{border-left:5px solid #ffda70;padding-left:12px}#stamp{color:#ace7cb}#roomLabel{letter-spacing:3px;color:#ffe182;font-size:24px}#feed{line-height:1.8}.r{justify-content:space-between}article small{font-size:15px}#mode{display:flex;flex-wrap:wrap;gap:6px}#about{max-width:630px}#about li{margin:12px 0}input{width:76px}#ctrl button{min-height:42px}#params{overflow:auto}#params input{width:62px;padding:5px}#params td{padding:3px}@media(max-width:930px){#world{grid-template-columns:1fr}#scene{max-width:550px;width:100%;margin:auto}}@media(max-width:600px){#params{font-size:13px}#params input{width:47px}#params td,#params th{padding:1px}#ctrl{padding:14px}#scene.small{display:none}#grid2{gap:10px}article{padding:14px;gap:8px}#world{gap:10px}}
+</style>
+<main><header><div><h1><span>✦</span> 空腹快飛</h1><b>SKY BENTO　/　星丘公會 ‧ 連線教室</b></div><nav><button id="music" onclick="sound()">♪ 音效關</button><button onclick="el('about').showModal()">遊戲說明</button><a href="./">單機版</a></nav></header>
+<div id="top" class="r"><div id="roomLabel"></div><div id="net"></div><div id="tools"></div></div><div id="warn" role="status"></div><div class="box" id="bar" hidden></div>
+<div id="world"><div id="scene" class="box"><div id="field"><canvas id="map" width="360" height="204"></canvas><div class="mark" style="left:18%;top:55%">A 福利社</div><div class="mark" style="left:49%;top:28%">B 圖書館</div><div class="mark" style="left:82%;top:45%">C 活動中心</div></div></div><div class="box" id="ctrl"></div></div><div id="grid2"></div><div id="feed"></div>
+<dialog id="about"><h2>星丘快遞員上線！</h2><ol>
+<li>六組各排一列，各組同時一位飛手。每人輸入房號選組，輪流接單、飛行、判定及交棒。</li><li>老師按開始，全班共用 15 分鐘倒數，可改 20 分鐘。每組同時收到三張不同航線的單。可推薦或等刷新，第一個確認的選擇生效。接單就扣出勤費並開始計時。</li><li>組內裁判確認整顆穿圈，按已送達。失敗或逾時只扣出勤費。每趟結束馬上出三張新單，安全降落交棒後再接。全場時間到即結算，未完成也扣出勤費，按老師指示降落。</li><li>天氣全班共用，刷新只換未接的單。送達 +30 XP，失敗 +10 XP，60 XP 升級。冠軍看收入減出勤費，平手並列。老師可暫停全班或提早結算。採組內誠信判定，請輪流擔任裁判。</li><li>連線用 EMQX 公共測試服務中繼加密訊息，免姓名，請勿輸入個資。房號限班內使用，網路須允許連線。教師頁請保持前景，關閉會結束連線，請先匯出紀錄。重新加入須選回原組。</li></ol><button class="gold" onclick="el('about').close()">懂了！</button></dialog></main>
+<script defer src="https://cdn.jsdelivr.net/npm/mqtt@5.10.3/dist/mqtt.min.js" integrity="sha384-2zQjVyInRn7TzkR04+eX+LIHdeOeDoi4HO1liY/ci1n9bXCb/nBziCckfkazOx6h" crossorigin="anonymous"></script>
+<script>
+let focusId=0,wide=false,ac,beeps=false,seed=7;
+const pal=['#ff916e','#72d6ed','#e79ddc','#ffcf5c','#8edaa1','#b49aff'],map=document.getElementById('map'),bg=document.createElement('canvas');bg.width=360;bg.height=204;
+let g=bg.getContext('2d'),ink='#392c55',cream='#fff0c6';
+function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)}
+function rnd(n){seed=seed*16807%2147483647;return Math.floor(seed/2147483647*n)}
+function oval(x,y,w,h,c){for(let j=-h;j<=h;j++){let r=Math.round(w*Math.sqrt(1-j*j/(h*h)));rect(x-r,y+j,2*r+1,1,c)}}
+function sprite(x,y,rows,colors){rows.forEach((r,j)=>[...r].forEach((v,i)=>{if(colors[v])rect(x+i,y+j,1,1,colors[v])}))}
+function kitty(x,y,col){sprite(x,y,['..##........##..','..#p##....##p#..','..#pp######pp#..','..#pppppppppp#..','.##pppppppppp##.','.#ppwwwwwwwwpp#.','.#pwwwwwwwwwwp#.','.#pww#wwww#wwp#.','.#wrw#wwww#wrw#.','..#wwwwrrwwww#..','...##wwwwww##...','..#pp######pp#..','..#pppoyyoppp#..','..#wwpoyyopww#..','...##########...','....##....##....'],{'#':ink,p:col,w:cream,r:'#ee8c75',o:'#bc622d',y:'#ffdb57'})}
+function trees(x,y,pink){let a=pink?['#a34d7d','#de6b94','#ff9eb3','#ffd3c4']:['#206461','#26846a','#59b568','#b6dc6b'];oval(x,y,9,3,'#528952');rect(x-2,y-11,5,12,ink);rect(x-1,y-10,2,10,'#bf7954');for(let [u,v,r] of [[0,-12,10],[-5,-14,6],[5,-14,6],[0,-20,7]]){oval(x+u,y+v,r,r-1,a[0]);oval(x+u,y+v-1,r-1,r-2,a[1]);oval(x+u-1,y+v-3,r-3,r-4,a[2]);rect(x+u-3,y+v-5,3,2,a[3])}}
+function house(x,y,w,h,roof,type){
+oval(x,y,w+5,5,'#59845b');rect(x-w,y-h,w*2,h,ink);rect(x-w+2,y-h,w*2-4,h-3,'#e5a577');rect(x-w+2,y-h+4,w*2-4,h-9,cream);
+for(let j=0;j<h-9;j+=11)for(let i=-w+5;i<w-7;i+=9){rect(x+i,y-h+5+j,6,7,ink);rect(x+i+1,y-h+6+j,4,4,'#65add1');rect(x+i+1,y-h+6+j,2,2,'#a4eff3')}
+rect(x-6,y-13,13,13,ink);rect(x-4,y-11,9,11,'#835260');rect(x,y-11,1,11,ink);rect(x-9,y,19,2,'#ffdda4');rect(x-11,y+2,23,2,'#bd8565');
+for(let j=0;j<13;j++){let l=w-7+j;rect(x-l,y-h-12+j,l*2,3,ink);rect(x-l+2,y-h-12+j,l*2-4,1,j%4===0?'#fff6ce':roof)}
+if(type===0){for(let i=-w;i<w;i+=5){rect(x+i,y-h+4,5,5,(i+w)%10?cream:'#f26256');rect(x+i,y-h+9,5,1,ink)}}
+if(type===1){rect(x-9,y-h-20,19,25,ink);rect(x-7,y-h-19,15,23,'#f3b882');oval(x,y-h-10,6,6,ink);oval(x,y-h-10,5,5,cream);rect(x,y-h-14,1,5,ink);rect(x,y-h-10,4,1,ink);for(let j=0;j<10;j++)rect(x-j,y-h-29+j,j*2+1,1,'#714289')}
+if(type===2){rect(x-1,y-h-28,2,16,ink);rect(x+1,y-h-28,12,7,'#ff6170');rect(x+2,y-h-26,4,2,cream)}
+}
+function landscape(){
+seed=9;g=bg.getContext('2d');rect(0,0,360,204,'#88dcf4');
+for(let i=0;i<19;i++){let x=rnd(360),y=rnd(28);oval(x,y,16,3,'#fff7d8');oval(x+3,y-3,8,5,'#fff7d8')}
+for(let i=0;i<360;i++){let y=23+Math.round(6*Math.sin(i*.07)+4*Math.cos(i*.19));rect(i,y,1,45,'#9990d6');rect(i,y+9+rnd(4),1,40,'#6089b4')}
+rect(0,46,360,160,'#98ce70');
+for(let j=0;j<2400;j++){let x=rnd(360),y=47+rnd(158);rect(x,y,2+rnd(3),1,['#b5dc74','#7fc167','#d7e98b'][rnd(3)])}
+for(let y=40;y<204;y++){let x=230+Math.round(13*Math.sin(y/20));rect(x-13,y,27,1,'#5b955c');rect(x-11,y,23,1,'#ffe7a6');rect(x-9,y,19,1,'#51bada');rect(x-8+rnd(14),y,4,1,y%3?'#7ce7eb':'#c6f8ec')}
+for(let [x,y,w,h] of [[56,137,246,14],[57,108,15,40],[169,68,15,112],[287,84,16,60],[0,177,181,13]]){rect(x,y,w,h,'#ddae70');rect(x+1,y+1,w-2,h-2,'#ffe09a');for(let i=0;i<w*h/30;i++)rect(x+rnd(w-3),y+rnd(h),3,1,'#f4c67e')}
+for(let i=215;i<=253;i+=4){rect(i,134,4,20,'#85465a');rect(i,136,3,15,'#d4885e');rect(i,138,3,2,cream)}
+for(let i=0;i<380;i+=12)trees(i,50+rnd(9),rnd(5)===0);
+for(let [l,r,y] of [[0,34,90],[88,124,91],[251,337,73],[0,32,159],[92,141,172],[266,360,179],[0,128,207],[260,365,210]])for(let x=l;x<r;x+=14)trees(x,y+rnd(10),rnd(3)===0);
+for(let i=0;i<58;i++){let x=rnd(345),y=65+rnd(129);if(x>206&&x<260||y>128&&y<158||x<130&&y>174)continue;rect(x,y,1,3,'#328359');rect(x-1,y,3,1,rnd(2)?'#fffbd0':'#ff83aa')}
+house(64,126,24,20,'#e95357',0);house(176,89,36,31,'#835fc1',1);house(295,112,33,24,'#3f8ea6',2);
+for(let x of [125,195,273,325,15,88,203,343])trees(x,120+rnd(13),x%2);
+for(let [x,y] of [[84,151],[193,97],[275,125],[151,186]]){rect(x,y,2,10,ink);rect(x-4,y,10,5,ink);rect(x-3,y+1,8,3,'#edaf63')}
+oval(176,178,23,11,ink);oval(176,177,21,10,'#8971bc');oval(176,177,17,8,cream);oval(176,177,14,6,'#806bb1');rect(171,174,2,7,cream);rect(179,174,2,7,cream);rect(172,177,8,1,cream);
+}
+landscape()
+function frame(ms){g=map.getContext('2d');g.drawImage(bg,0,0);let a=s.cards[focusId],k=a.k,pt=[[64,132],[176,99],[295,120]][k],start=[176,175],via=[176,144],v=[start,via,[pt[0],144],pt],u=a.mode==='fly'?Math.min(.93,(Date.now()-a.at)/1000/s.paths[k][2]):a.result==='送達'?1:0;
+function pos(t){let i=Math.min(2,Math.floor(3*t));return v[i].map((n,j)=>n+(v[i+1][j]-n)*(3*t-i))}
+for(let j=0;j<=30;j++){let [x,y]=pos(j/30);rect(x-1,y-1,3,3,ink);rect(x,y,2,2,j<=u*30?'#72ffff':'#ffdf51')}
+for(let k=0;k<3;k++){let [x,y]=[[64,132],[176,99],[295,120]][k];oval(x,y,7,3,ink);oval(x,y,5,2,'#ffce62');oval(x,y,3,1,ink)}
+let [x,y]=pos(u);oval(x,y,11,3,'#392c5588');y-=15+Math.sin(ms/370)*1.4;kitty(x-8,y-9,pal[focusId%6]);for(let i of [-11,11]){rect(x+i-2,y,5,5,ink);rect(x+i-4,y-2,9,1,'#fff');rect(x+i-5,y-1,11,1,ink)}
+if(s.w===1){rect(0,0,360,204,'#39348144');for(let i=0;i<94;i++){let x=(i*71+360-Math.floor(ms/39)%360)%360,y=(i*31+Math.floor(ms/12))%204;rect(x,y,1,3,'#d0ecff');rect(x-1,y+3,1,2,'#d0ecff')}}requestAnimationFrame(frame)}
+function sound(){beeps=!beeps;el('music').textContent=beeps?'♪ 音效開':'♪ 音效關';tone(540)}
+function tone(hz){if(!beeps)return;try{ac??=new AudioContext;let o=ac.createOscillator(),v=ac.createGain();o.type='square';o.frequency.value=hz;v.gain.value=.03;v.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.18);o.connect(v).connect(ac.destination);o.start();o.stop(ac.currentTime+.19)}catch{}}
+const el=id=>document.getElementById(id),food=['珍珠奶茶','雞腿便當','草莓蛋糕','烤飯糰','牛肉麵','雙拼披薩'],dest=['福利社','圖書館','活動中心'],sky=['☀ 晴天','☂ 雨天 ×1.5','♨ 便當 +80'],letter=i=>String.fromCharCode(65+i),team=i=>letter(i)+' 組',money=x=>(x<0?'−':'')+'$'+Math.abs(x),defaults=[[1.5,80,45,80,10],[2.5,60,35,140,25],[4,40,25,240,50]],s={w:0,paths:defaults,cards:[{k:0}]};
+let S,role='',room='',idx=0,peer,conn,clients=new Map(),demo=false,view=false,offset=0,last=0,logs=[],serial=0,mine=-1,prevWave=0;
+function warn(t=''){el('warn').textContent=t}
+function info(t){el('net').textContent=t}
+const B=(label,fn,cl='')=>'<button class="'+cl+'" onclick="'+fn+'">'+label+'</button>',box=(id,title,num,a,b,step=1)=>'<label>'+title+' <input id="'+id+'" type="number" required min="'+a+'" max="'+b+'" step="'+step+'" value="'+num+'"></label>';
+function home(){el('ctrl').innerHTML='<h2>今天，哪一單最值得飛？</h2><p>三張委託・一架球・一個決定<br><small>六組接力賽，限時比淨利。老師按開始，全班同步出發。</small></p><div class="r">'+B('老師開房','config()','gold')+B('手機試玩一組','config(true)')+'</div><div class="r"><input id="code" maxlength="10" autocomplete="off" placeholder="10 位房號"><select id="group">'+Array.from({length:12},(_,i)=>'<option value="'+i+'">'+team(i)+'</option>').join('')+'</select>'+B('學生加入','join()','go')+'</div><small>老師開房後請勿關閉分頁。試玩可在同台裝置切換師生視角。</small>';let code=location.hash.slice(1);if(/^[A-Z0-9]{10}$/.test(code))el('code').value=code}
+function config(test=false){demo=test;warn();el('ctrl').innerHTML='<h2>'+(test?'單機試玩':'設立外送分會')+'</h2><form id="params">'+(test?'':box('num','組數',6,1,12))+box('mins','營業分鐘',test?2:15,1,90)+box('gap','未接單刷新秒數',30,10,180)+'<details><summary>調整天氣、場地和定價</summary>'+box('rain','雨天 %',30,0,100)+box('noon','午休 %',20,0,100)+'<table><tr><th>線</th><th>公尺</th><th>圈徑 cm</th><th>秒</th><th>原價</th><th>出勤費</th></tr>'+defaults.map((p,k)=>'<tr><td>'+letter(k)+'</td>'+p.map((v,j)=>'<td>'+box('p'+k+j,'',v,[.1,1,1,1,0][j],[100,500,600,9999,9999][j],j?1:.1)+'</td>').join('')+'</tr>').join('')+'</table></details><p><small>場地數值為範例，請先實測。學生共用各組一個名額。</small></p><div class="r"><button type="button" onclick="home()">返回</button><button class="gold">'+(test?'進入試玩':'建立房間')+'</button></div></form>';el('params').onsubmit=e=>{e.preventDefault();let val=id=>+el(id).value;if(val('rain')+val('noon')>100)return warn('事件合計最多 100%');host(test?1:val('num'),val('mins'),val('gap'),val('rain'),val('noon'),defaults.map((p,k)=>p.map((_,j)=>val('p'+k+j))))}}
+function host(n,min,gap,rain,noon,paths){
+if(!demo&&typeof mqtt==='undefined')return warn('連線元件尚未載入，請稍後重試或先試玩。');
+role='teacher';room=demo?'DEMO':Array.from(crypto.getRandomValues(new Uint8Array(10)),v=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[v%32]).join('');
+S={duration:min*60000,gap:gap*1000,rain,noon,paths,phase:'wait',wave:0,w:0,elapsed:0,offers:[],teams:Array.from({length:n},()=>({net:0,num:0,win:0,income:0,expense:0,id:0,orders:[],xp:0,current:null,last:'',votes:{},online:demo?1:0}))};warn();if(demo){info('單機試玩');return render()}
+info('正在開房…');el('ctrl').innerHTML='連線中，請稍候…';link()}
+function join(){if(typeof mqtt==='undefined')return warn('連線元件還在載入，請稍後重試。');room=el('code').value.trim().toUpperCase();if(!/^[A-Z0-9]{10}$/.test(room))return warn('請輸入十位房號');idx=+el('group').value;role='student';warn();info('連線中…');el('ctrl').innerHTML='正在加入 '+team(idx)+'…';link()}
+let rev=0,seq=0,received=0,pipe=Promise.resolve(),inbox=Promise.resolve(),channel,secret,uid=Array.from(crypto.getRandomValues(new Uint32Array(2))).join(''),ready=false;
+const enc=new TextEncoder(),dec=new TextDecoder();
+async function link(){
+let isHost=role==='teacher';
+let hash=async str=>new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(str)));
+channel='skybae3/'+Array.from((await hash('channel'+room)).slice(0,16),x=>x.toString(16).padStart(2,'0')).join('');
+secret=await crypto.subtle.importKey('raw',await hash('session'+room),'AES-GCM',false,['encrypt','decrypt']);
+conn=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{connectTimeout:11000,reconnectPeriod:3000,keepalive:30});
+conn.on('error',()=>info('連線異常，嘗試重連'));conn.on('offline',()=>{ready=false;info('中斷，嘗試重連')});
+conn.on('connect',()=>conn.subscribe(channel+(isHost?'/in':'/out'),{qos:1},(err,ack)=>{if(err||ack?.[0]?.qos===128)return warn('無法訂閱，請重新連線');ready=true;warn();if(isHost){info('房間已開放');sync()}else hello()}));
+conn.on('message',(_,buf)=>{if(buf.length>22000)return;inbox=inbox.then(async()=>{
+let packet=new Uint8Array(buf),bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:packet.slice(0,12)},secret,packet.slice(12)),d=JSON.parse(dec.decode(bytes));
+if(!isHost){
+if(!Number.isSafeInteger(d.seq)||d.seq<=received||!d.state||!Number.isSafeInteger(d.now)||!Number.isSafeInteger(d.rev))return;
+if(/[<>&"']/.test(JSON.stringify(d.state).replaceAll('"',''))||JSON.stringify(d.state).includes('\\"'))return;
+received=d.seq;if(!d.state.teams[idx]){warn('沒有這一組，請重新整理選組');return}
+if(!d.state.members.includes(uid)){hello();return}
+mine=uid;last=Date.now();offset=d.now-last;S=d.state;info(team(idx)+' · 已同步');warn();if(d.rev!==rev){rev=d.rev;render()}else tick();return}
+if(typeof d.uid!=='string'||!/^\d{2,24}$/.test(d.uid)||!Number.isInteger(d.i)||!S.teams[d.i])return;
+let m=clients.get(d.uid);if(!m){if(clients.size>=60||d.op!=='hello')return;clients.set(d.uid,{i:d.i,last:Date.now()});S.teams[d.i].online++;sync();return}
+if(m.i!==d.i)return;m.last=Date.now();if(d.op!=='hello')action(m.i,d.uid,d)
+}).catch(()=>{})});
+setTimeout(()=>{if(!ready||!isHost&&!S){warn('尚未連線。請核對房號及校園網路是否允許 WSS 8084。');if(!S||!S.wave)el('ctrl').innerHTML=B('返回入口','location.reload()')}},14000)}
+function send(d){if(!ready||!conn?.connected)return;let bytes=enc.encode(JSON.stringify(d));pipe=pipe.then(async()=>{let iv=crypto.getRandomValues(new Uint8Array(12)),data=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},secret,bytes)),packet=new Uint8Array(12+data.length);packet.set(iv);packet.set(data,12);if(conn.connected)conn.publish(channel+(role==='teacher'?'/out':'/in'),packet,{qos:0,retain:false})}).catch(()=>warn('傳送失敗，請重試'))}
+function hello(){send({op:'hello',uid,i:idx})}
+setInterval(()=>{if(demo)return;if(role==='student')hello();if(role==='teacher'){let dirty=false;for(let [id,m] of clients)if(Date.now()-m.last>18000){clients.delete(id);S.teams[m.i].online--;delete S.teams[m.i].votes[id];dirty=true}if(dirty)sync()}},4800)
+function sync(){rev++;render();broadcast()}
+function broadcast(){if(!demo)send({state:{...S,members:[...clients.keys()]},id:uid,rev,seq:++seq,now:Date.now()})}
+function elapsed(){return S.elapsed+(S.phase==='run'?Math.max(0,Date.now()+offset-S.since):0)}
+function deal(t){
+t.id++;t.votes={};let deck=[0,1,2,3,4,5],menu=[0,1,2].map(()=>deck.splice(Math.floor(Math.random()*deck.length),1)[0]);if(S.w===2&&!menu.includes(1))menu[Math.floor(Math.random()*3)]=1;
+t.orders=menu.map((f,k)=>{let [d,c,t,v,cost]=S.paths[k],tip=Math.floor(Math.random()*5)*10;return {k,f,d,c,t,cost,tip,w:S.w,wave:S.wave,pay:Math.round(v*(S.w===1?1.5:1))+(S.w===2&&f===1?80:0)+tip}})}
+function wave(){let x=Math.random()*100;S.wave=Math.floor(elapsed()/S.gap)+1;S.w=x<S.rain?1:x<S.rain+S.noon?2:0;S.teams.forEach(t=>{if(!t.current)deal(t)})}
+function begin(){if(S.phase==='run'||S.phase==='end')return;if(!S.wave)wave();S.phase='run';S.since=Date.now();if(demo)view=true;sync()}
+function pause(){if(S.phase!=='run')return;S.elapsed=elapsed();S.phase='hold';sync()}
+function closeShop(){S.elapsed=Math.min(elapsed(),S.duration);S.phase='end';S.teams.forEach((t,i)=>{if(t.current)finish(i,'收店未送達')});sync()}
+function update(){if(S.phase!=='run')return;if(elapsed()>=S.duration)return closeShop();let changed=false;if(elapsed()>=S.gap*S.wave){wave();changed=true}
+S.teams.forEach((t,i)=>{if(t.current&&flightLeft(t.current)<=0){finish(i,'逾時');changed=true}});if(changed)sync()}
+function action(i,id,d){update();let t=S.teams[i];if(S.phase!=='run'||!t||t.id!==d.id)return;
+if(t.current){if(!['yes','no'].includes(d.op))return;finish(i,d.op==='yes'?'送達':'未送達')}
+else{if(!Number.isInteger(d.k)||!t.orders[d.k])return;if(d.op==='vote')t.votes[id]=d.k;else if(d.op==='take'){t.current={...t.orders[d.k],mode:'fly',at:elapsed()};t.net-=t.current.cost;t.last='';t.votes={};t.id++}else return}sync()}
+function choose(op,k){let d={op,k,id:S.teams[idx].id};if(demo)action(0,-1,d);else if(conn?.connected&&Date.now()-last<7000)send({...d,uid,i:idx});else warn('已離線，請重新加入');tone(620)}
+function flightLeft(a){return Math.min(a.t*1000+a.at,S.duration)-elapsed()}
+function finish(i,result){let t=S.teams[i],a=t.current,ok=result==='送達',rev=ok?a.pay:0;t.net+=rev;t.income+=rev;t.expense+=a.cost;t.num++;t.win+=Number(ok);t.xp+=ok?30:10;t.last=food[a.f]+' '+result+'　'+money(rev-a.cost);logs.push([team(i),t.num,sky[a.w],food[a.f],dest[a.k],a.pay,result,rev,a.cost,t.net,Math.max(0,elapsed()-a.at)/1000]);t.current=null;if(S.phase==='run')deal(t)}
+function csv(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff組別,第幾單,天氣,餐點,目的地,報價,結果,收入,成本,累計淨利,耗秒\r\n'+logs.map(x=>x.join(',')).join('\r\n')]));a.download='星丘公會-'+room+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function offer(a){return '<div class="r"><h2>'+letter(a.k)+' · '+food[a.f]+'</h2><b class="pay">'+money(a.pay)+'</b></div><b>→ '+dest[a.k]+'　小費 '+money(a.tip)+' 已含</b><div class="spec"><small>距離<b>'+a.d+' m</b></small><small>圈徑<b>'+a.c+' cm</b></small><small>限時<b>'+a.t+' 秒</b></small></div><div class="r"><b>成功 +'+(a.pay-a.cost)+'</b><b>失敗 −'+a.cost+'</b></div>'}
+function mark(k){s.cards[0].k=k;document.querySelectorAll('.mark').forEach((x,j)=>x.classList.toggle('active',j===k))}
+function render(){
+let student=role==='student'||view,t=S.teams[idx],a=t.current,run=S.phase==='run',hold=S.phase==='hold',end=S.phase==='end',wait=S.phase==='wait',rank=S.teams.map((t,i)=>[t.net,i]).sort((a,b)=>b[0]-a[0]);
+if(prevWave!==S.wave){prevWave=S.wave;tone(800)}
+el('roomLabel').textContent='房號 '+room;el('tools').innerHTML=(demo?B(view?'老師視角':'學生視角','view=!view;render()','gold'):'')+(!student?B('下載帳本','csv()'):'')+B('離開','if(confirm(&quot;離開此頁？老師離開會結束連線。&quot;))location.reload()');
+el('bar').hidden=false;el('bar').innerHTML='<b>'+({wait:'尚未開始',run:'營業中',hold:'暫停中',end:'今日結算'})[S.phase]+'</b><strong id="clock"></strong><span>'+(wait?'等待老師開場':end?'時間到，全體停止計分':sky[S.w]+'　已接單不改價')+'</span><b id="refresh"></b>';
+s.w=S.w;s.paths=S.paths;s.cards=[{k:0}];mark(a?.k??t.votes[mine]??0);el('scene').classList.toggle('small',!wait);
+let desc=wait?'先排好隊，老師開始後會同時來三張單。':hold?'暫停中，所有倒數已凍結。':'輪到第 '+(t.num+1)+' 趟！接單即計時，確認飛手就緒再按。';
+if(end){
+el('ctrl').innerHTML='<h2>♛ 今日冠軍　'+rank.filter(r=>r[0]===rank[0][0]).map(r=>team(r[1])).join('、')+'</h2><b class="bill">'+money(rank[0][0])+'</b><p>送最多的組別也賺最多嗎？看一下每趟平均淨利，哪張單會讓你改變策略？</p><small>未完成訂單只計出勤費。請依教師指示安全降落。</small>';
+el('grid2').innerHTML=rank.map(([net,j])=>{let x=S.teams[j];return '<article class="box"><div class="r"><h2>#'+(1+rank.findIndex(r=>r[0]===net))+' '+team(j)+'</h2><b class="bill">'+money(net)+'</b></div><p>接單 '+x.num+'　送達 '+x.win+'　失敗 '+(x.num-x.win)+'</p><p>收入 '+money(x.income)+'　成本 '+money(x.expense)+'</p><small>每趟平均淨利 '+(x.num?money((net/x.num).toFixed(1)):'—')+'　送達率 '+(x.num?Math.round(100*x.win/x.num)+'%':'—')+'</small></article>'}).join('')
+}else if(student){
+el('ctrl').innerHTML='<div class="r"><h2>'+team(idx)+'　Lv.'+(1+Math.floor(t.xp/60))+'</h2><b class="bill">'+money(t.net)+'</b></div><small>'+t.online+' 台在線　送達 '+t.win+' 單　已結算 '+t.num+' 趟　'+t.xp+' XP</small>'+(a?'<div class="activeOrder"><h3>'+food[a.f]+' → '+dest[a.k]+'</h3><p>'+a.d+' m　圈徑 '+a.c+' cm　報酬 '+money(a.pay)+'</p><h2>'+(hold?'暫停中':'配送中 <span data-time="'+idx+'"></span>')+'</h2></div>'+(run?'<div class="r">'+B('✓ 已送達','choose(&quot;yes&quot;)','gold')+B('未送達','choose(&quot;no&quot;)')+'</div><small>裁判確認穿圈才能按送達。結算後交棒。</small>':''):'<p>'+desc+'</p>')+'<b id="stamp">'+t.last+'</b>';
+el('grid2').innerHTML=run&&!a?t.orders.map(o=>'<article class="box order" onmouseenter="mark('+o.k+')">'+offer(o)+'<div class="r">'+B((t.votes[mine]===o.k?'✓ 已投':'推薦')+' · '+Object.values(t.votes).filter(k=>k===o.k).length+' 票',"choose(&quot;vote&quot;,"+o.k+")")+B('接單出發',"choose(&quot;take&quot;,"+o.k+")",'gold')+'</div></article>').join(''):'';
+}else{
+el('ctrl').innerHTML='<h2>外送總部　'+S.teams.reduce((n,t)=>n+t.online,0)+' 台在線</h2><p>'+(wait?'各組排成一列，輸入房號、選組。六組可同步出發。':hold?'暫停派單與飛行計時。':'各組自行接單、確認送達後交棒，不必等其他組。')+'</p><div class="r">'+(run?B('暫停','pause()'):B(wait?'▶ 遊戲開始':'繼續','begin()','gold'))+(!wait?B('提早收店','if(confirm(&quot;立即結算？未送達只扣出勤費。&quot;))closeShop()'):'')+'</div><small>'+S.duration/60000+' 分鐘　每 '+S.gap/1000+' 秒刷新未接單　'+S.teams.length+' 組</small>';
+el('grid2').innerHTML=S.teams.map((t,j)=>{let a=t.current;return '<article class="box"><div class="r"><h2>'+team(j)+'　<small>'+t.online+' 台在線</small></h2><b class="bill">'+money(t.net)+'</b></div><small>送達 '+t.win+'　失敗 '+(t.num-t.win)+'　成本 '+money(t.expense)+'</small>'+(a?'<b>'+letter(a.k)+' · '+food[a.f]+' → '+dest[a.k]+'　<span data-time="'+j+'"></span></b>':'<p>'+(wait?'準備中':'選單中　'+Object.keys(t.votes).length+' 票')+'</p><small>'+t.last+'</small>')+'</article>'}).join('')}
+el('feed').textContent='♛ 淨利榜　'+rank.map(([v,j])=>team(j)+' '+money(v)).join('　');tick()}
+function tick(){if(!S||!el('clock'))return;let left=Math.max(0,Math.ceil((S.duration-elapsed())/1000));el('clock').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');el('refresh').textContent=S.phase==='run'&&!S.teams[idx].current?'刷新 '+Math.max(0,Math.min(left,Math.ceil((S.wave*S.gap-elapsed())/1000)))+' 秒':'';document.querySelectorAll('[data-time]').forEach(n=>{let a=S.teams[n.dataset.time].current;if(a)n.textContent=(Math.max(0,flightLeft(a))/1000).toFixed(1)+'s'});let a=S.teams[idx].current;if(a?.mode==='fly'){s.cards[0].mode='fly';s.cards[0].at=Date.now()-a.t*1000+flightLeft(a)}
+if(role==='student'&&Date.now()-last>6000){warn('連線中斷，請重新整理再選回原組。');el('grid2').innerHTML='';rev=-1}}
+setInterval(()=>{if(role==='teacher'&&S)update();tick()},150);setInterval(()=>{if(role==='teacher'&&S)broadcast()},1700);
+home();requestAnimationFrame(frame)
+</script></html>
