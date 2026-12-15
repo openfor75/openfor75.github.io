@@ -1,0 +1,99 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>空腹快飛 ✦ 星丘外送公會</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#19162f;color:#fff5df;font:16px system-ui,sans-serif;background-image:radial-gradient(#514672 1px,transparent 1px),linear-gradient(165deg,#302554,#16152e);background-size:28px 28px,100% 100%;min-height:100vh}main{max-width:1410px;margin:auto;padding:16px 3%}button,input{cursor:pointer;color:inherit;font:inherit;font-weight:750;background:#453965;border:2px solid #17132c;box-shadow:inset 0 2px #ffffff30,0 3px #100d22;padding:8px 13px;border-radius:6px}button:hover{filter:brightness(1.18);transform:translateY(-1px)}button:active{transform:translateY(2px)}button:disabled{opacity:.5;transform:none}header,nav,footer,.line,#bar,.actions,.speech,.tabs{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,2.3vw,36px);text-shadow:3px 3px #8857cc;letter-spacing:3px}h1 span{color:#ffd377}small{font-size:14px;color:#c3b5de}header{margin-bottom:16px}header b,.mono{font:bold 13px monospace;letter-spacing:2px;color:#d3b2ff}.box,dialog{border:3px solid #100e23;outline:2px solid #8876b9;outline-offset:-5px;box-shadow:0 5px #100e23;background:#302950;border-radius:9px}#bar{background:#463569;padding:12px 17px;margin-bottom:14px}#bar b{color:#ffdf85}#bar span{flex:1;text-align:center}#world{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(335px,1fr);gap:14px}#scene{position:relative;overflow:hidden;padding:5px;background:#15102c}canvas{image-rendering:pixelated;display:block}#map{width:100%;height:100%;position:absolute;inset:0}#field{position:relative;aspect-ratio:360/204;height:100%;width:100%}.mark{position:absolute;transform:translate(-50%,-105%);font-weight:800;padding:3px 7px;background:#211e42ee;border:2px solid #fff1cd;border-radius:4px;font-size:clamp(11px,1.1vw,16px);white-space:nowrap}.mark.active{background:#ffdb70;color:#39274d;border-color:#35234c}.active:after{content:'▼';color:#ffda55;position:absolute;top:100%;left:43%;text-shadow:1px 2px #2d214c;animation:bob .7s infinite alternate}@keyframes bob{to{margin-top:4px}}#quest{background:#fff1ce;color:#392849;outline-color:#ba885e;padding:19px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}#quest small{color:#73536a}#quest .mono{color:#966049}.actions button{flex:1;color:#fff8dc;white-space:nowrap}.gold,#quest .gold{background:#ffcf64;color:#362045;box-shadow:inset 0 3px #ffeb99,0 3px #160e25}.actions .accept{background:#6744bc}.actions .ok{background:#177a69}.speech{justify-content:start;background:#f4dcae;padding:8px;gap:12px;border-radius:5px;flex-wrap:nowrap}.speech p{font-weight:600;font-size:15px;line-height:1.55}.speech canvas{width:64px;flex:none}.spec{display:flex;justify-content:space-evenly;text-align:center;border-block:2px dashed #cb9d7b;padding:9px 0}.spec b{display:block;font-size:21px}.pay{color:#9b451c;font-size:23px}.clock{font:bold 28px monospace;color:#a02d34}.tabs{margin:20px 0 9px}.tabs h3{font-size:16px}#teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}#teams button{padding:10px;text-align:left;background:#332c55;border:2px solid #6b5994}#teams .sel{border-color:#ffda78;background:#54407f}#teams canvas{width:42px}#teams strong{color:#ffdb7d}#teams small{font-size:13px}#teams i{display:block;height:6px;background:#17142e;margin:7px 0;border-radius:2px;overflow:hidden}#teams i span{display:block;background:#82e7c2;height:100%}#board{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}#board button{text-align:left;line-height:1.9}footer{margin-top:20px}dialog{max-width:min(96vw,710px);color:#fff5df;padding:24px}dialog::backdrop{background:#100d25b5}dialog p{line-height:1.65;margin:12px 0}input{width:74px;padding:6px}label{display:inline-block;margin:6px}th,td{text-align:left;padding:4px}form{overflow:auto}.row{display:flex;justify-content:space-between;gap:8px}.go{background:#7854b9}[hidden]{display:none!important}@media(max-width:930px){#world{grid-template-columns:1fr}#field{height:auto}#teams{grid-template-columns:repeat(3,1fr)}#bar span{order:3;flex-basis:100%;text-align:left}header button,nav button{font-size:14px;padding:6px 9px}}@media(max-width:540px){#teams{grid-template-columns:1fr 1fr}main{padding:12px}#quest{padding:14px}#bar{font-size:14px}#bar button{padding:6px}#quest h2{font-size:21px}.speech canvas{width:50px}.mark{padding:1px 3px}.actions button{padding:9px}header{gap:12px}}
+</style>
+<main><header><div><h1><span>✦</span> 空腹快飛</h1><b>SKY BENTO　/　星丘外送公會</b></div><nav><button onclick="sound()" id="music">♪ 音效關</button><button onclick="el('help').showModal()">冒險手冊</button><button onclick="setup()">場地與機率</button><button id="undo" onclick="undo()">↶ 上一步</button></nav></header>
+<div id="bar" class="box"></div><div id="world"><div id="scene" class="box"><div id="field"><canvas id="map" width="360" height="204"></canvas><div class="mark" style="left:18%;top:55%">A 福利社</div><div class="mark" style="left:49%;top:28%">B 圖書館</div><div class="mark" style="left:82%;top:45%">C 活動中心</div></div></div><div id="quest" class="box"></div></div>
+<div id="board" hidden></div>
+<div class="tabs"><h3>◆ 選擇冒險小隊　<small>每輪換一位飛手</small></h3><button id="toggle" onclick="wide=!wide;draw()">全班委託牆 ▦</button></div>
+<div id="teams"></div><footer><b id="rank"></b><button onclick="report()">下載營運紀錄 ↓</button></footer><small id="save">進度保存在本機瀏覽器　·　航線為遊戲示意，實際穿圈由裁判判定</small></main>
+<dialog id="help"><h2>星丘公會 ✦ 冒險手冊</h2><p>點選下方小隊切換委託。「全班委託牆」可同時看所有訂單。送達 +30 XP，其他出勤或練飛 +10 XP。每 60 XP 升級，送達不同地點可蓋章。等級不影響淨利排名。</p><p>① 老師投影這一頁。各組先看天氣、航線和報價，同時舉手勢決定接單或換單，由老師或值日生代按。每組可換一次，原單不保留。第二張仍可放棄，改練飛。</p><p>② 用 A、B、C 標示三條路線。從起點飛到指定圈，整顆穿過就算送達。距離為起點到圈的單程距離。先確認防護、監督與設備就緒，老師同意才開始。可分批飛，不必同時出發。</p><p>③ 接單先扣出勤費。按「起飛」後獨立計時，裁判確認穿圈按「送達」。逾時只結束計分，依老師指示安全降落。設備異常可按「重飛」取消該次計時。練飛不計收支。</p><p>④ 每輪全班共用天氣。晴天原價，雨天全部加價 50%，午休尖峰只有便當加 $80。每組航線與餐點獨立隨機。最後比累計淨利，同分並列。請每輪換飛手，回顧哪一種單最賺。</p><button class="go" onclick="document.getElementById('help').close()">了解，來接單！</button></dialog>
+<dialog id="cfg"><form id="settings"></form></dialog>
+<script>
+let focusId=0,wide=false,ac,beeps=false,seed=7;
+const pal=['#ff916e','#72d6ed','#e79ddc','#ffcf5c','#8edaa1','#b49aff'],map=document.getElementById('map'),bg=document.createElement('canvas');bg.width=360;bg.height=204;
+let g=bg.getContext('2d'),ink='#392c55',cream='#fff0c6';
+function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)}
+function rnd(n){seed=seed*16807%2147483647;return Math.floor(seed/2147483647*n)}
+function oval(x,y,w,h,c){for(let j=-h;j<=h;j++){let r=Math.round(w*Math.sqrt(1-j*j/(h*h)));rect(x-r,y+j,2*r+1,1,c)}}
+function sprite(x,y,rows,colors){rows.forEach((r,j)=>[...r].forEach((v,i)=>{if(colors[v])rect(x+i,y+j,1,1,colors[v])}))}
+function kitty(x,y,col){sprite(x,y,['..##........##..','..#p##....##p#..','..#pp######pp#..','..#pppppppppp#..','.##pppppppppp##.','.#ppwwwwwwwwpp#.','.#pwwwwwwwwwwp#.','.#pww#wwww#wwp#.','.#wrw#wwww#wrw#.','..#wwwwrrwwww#..','...##wwwwww##...','..#pp######pp#..','..#pppoyyoppp#..','..#wwpoyyopww#..','...##########...','....##....##....'],{'#':ink,p:col,w:cream,r:'#ee8c75',o:'#bc622d',y:'#ffdb57'})}
+function trees(x,y,pink){let a=pink?['#a34d7d','#de6b94','#ff9eb3','#ffd3c4']:['#206461','#26846a','#59b568','#b6dc6b'];oval(x,y,9,3,'#528952');rect(x-2,y-11,5,12,ink);rect(x-1,y-10,2,10,'#bf7954');for(let [u,v,r] of [[0,-12,10],[-5,-14,6],[5,-14,6],[0,-20,7]]){oval(x+u,y+v,r,r-1,a[0]);oval(x+u,y+v-1,r-1,r-2,a[1]);oval(x+u-1,y+v-3,r-3,r-4,a[2]);rect(x+u-3,y+v-5,3,2,a[3])}}
+function house(x,y,w,h,roof,type){
+oval(x,y,w+5,5,'#59845b');rect(x-w,y-h,w*2,h,ink);rect(x-w+2,y-h,w*2-4,h-3,'#e5a577');rect(x-w+2,y-h+4,w*2-4,h-9,cream);
+for(let j=0;j<h-9;j+=11)for(let i=-w+5;i<w-7;i+=9){rect(x+i,y-h+5+j,6,7,ink);rect(x+i+1,y-h+6+j,4,4,'#65add1');rect(x+i+1,y-h+6+j,2,2,'#a4eff3')}
+rect(x-6,y-13,13,13,ink);rect(x-4,y-11,9,11,'#835260');rect(x,y-11,1,11,ink);rect(x-9,y,19,2,'#ffdda4');rect(x-11,y+2,23,2,'#bd8565');
+for(let j=0;j<13;j++){let l=w-7+j;rect(x-l,y-h-12+j,l*2,3,ink);rect(x-l+2,y-h-12+j,l*2-4,1,j%4===0?'#fff6ce':roof)}
+if(type===0){for(let i=-w;i<w;i+=5){rect(x+i,y-h+4,5,5,(i+w)%10?cream:'#f26256');rect(x+i,y-h+9,5,1,ink)}}
+if(type===1){rect(x-9,y-h-20,19,25,ink);rect(x-7,y-h-19,15,23,'#f3b882');oval(x,y-h-10,6,6,ink);oval(x,y-h-10,5,5,cream);rect(x,y-h-14,1,5,ink);rect(x,y-h-10,4,1,ink);for(let j=0;j<10;j++)rect(x-j,y-h-29+j,j*2+1,1,'#714289')}
+if(type===2){rect(x-1,y-h-28,2,16,ink);rect(x+1,y-h-28,12,7,'#ff6170');rect(x+2,y-h-26,4,2,cream)}
+}
+function landscape(){
+seed=9;g=bg.getContext('2d');rect(0,0,360,204,'#88dcf4');
+for(let i=0;i<19;i++){let x=rnd(360),y=rnd(28);oval(x,y,16,3,'#fff7d8');oval(x+3,y-3,8,5,'#fff7d8')}
+for(let i=0;i<360;i++){let y=23+Math.round(6*Math.sin(i*.07)+4*Math.cos(i*.19));rect(i,y,1,45,'#9990d6');rect(i,y+9+rnd(4),1,40,'#6089b4')}
+rect(0,46,360,160,'#98ce70');
+for(let j=0;j<2400;j++){let x=rnd(360),y=47+rnd(158);rect(x,y,2+rnd(3),1,['#b5dc74','#7fc167','#d7e98b'][rnd(3)])}
+for(let y=40;y<204;y++){let x=230+Math.round(13*Math.sin(y/20));rect(x-13,y,27,1,'#5b955c');rect(x-11,y,23,1,'#ffe7a6');rect(x-9,y,19,1,'#51bada');rect(x-8+rnd(14),y,4,1,y%3?'#7ce7eb':'#c6f8ec')}
+for(let [x,y,w,h] of [[56,137,246,14],[57,108,15,40],[169,68,15,112],[287,84,16,60],[0,177,181,13]]){rect(x,y,w,h,'#ddae70');rect(x+1,y+1,w-2,h-2,'#ffe09a');for(let i=0;i<w*h/30;i++)rect(x+rnd(w-3),y+rnd(h),3,1,'#f4c67e')}
+for(let i=215;i<=253;i+=4){rect(i,134,4,20,'#85465a');rect(i,136,3,15,'#d4885e');rect(i,138,3,2,cream)}
+for(let i=0;i<380;i+=12)trees(i,50+rnd(9),rnd(5)===0);
+for(let [l,r,y] of [[0,34,90],[88,124,91],[251,337,73],[0,32,159],[92,141,172],[266,360,179],[0,128,207],[260,365,210]])for(let x=l;x<r;x+=14)trees(x,y+rnd(10),rnd(3)===0);
+for(let i=0;i<58;i++){let x=rnd(345),y=65+rnd(129);if(x>206&&x<260||y>128&&y<158||x<130&&y>174)continue;rect(x,y,1,3,'#328359');rect(x-1,y,3,1,rnd(2)?'#fffbd0':'#ff83aa')}
+house(64,126,24,20,'#e95357',0);house(176,89,36,31,'#835fc1',1);house(295,112,33,24,'#3f8ea6',2);
+for(let x of [125,195,273,325,15,88,203,343])trees(x,120+rnd(13),x%2);
+for(let [x,y] of [[84,151],[193,97],[275,125],[151,186]]){rect(x,y,2,10,ink);rect(x-4,y,10,5,ink);rect(x-3,y+1,8,3,'#edaf63')}
+oval(176,178,23,11,ink);oval(176,177,21,10,'#8971bc');oval(176,177,17,8,cream);oval(176,177,14,6,'#806bb1');rect(171,174,2,7,cream);rect(179,174,2,7,cream);rect(172,177,8,1,cream);
+}
+landscape()
+function frame(ms){g=map.getContext('2d');g.drawImage(bg,0,0);let a=s.cards[focusId],k=a.k,pt=[[64,132],[176,99],[295,120]][k],start=[176,175],via=[176,144],v=[start,via,[pt[0],144],pt],u=a.mode==='fly'?Math.min(.93,(Date.now()-a.at)/1000/s.paths[k][2]):a.result==='送達'?1:0;
+function pos(t){let i=Math.min(2,Math.floor(3*t));return v[i].map((n,j)=>n+(v[i+1][j]-n)*(3*t-i))}
+for(let j=0;j<=30;j++){let [x,y]=pos(j/30);rect(x-1,y-1,3,3,ink);rect(x,y,2,2,j<=u*30?'#72ffff':'#ffdf51')}
+for(let k=0;k<3;k++){let [x,y]=[[64,132],[176,99],[295,120]][k];oval(x,y,7,3,ink);oval(x,y,5,2,'#ffce62');oval(x,y,3,1,ink)}
+let [x,y]=pos(u);oval(x,y,11,3,'#392c5588');y-=15+Math.sin(ms/370)*1.4;kitty(x-8,y-9,pal[focusId%6]);for(let i of [-11,11]){rect(x+i-2,y,5,5,ink);rect(x+i-4,y-2,9,1,'#fff');rect(x+i-5,y-1,11,1,ink)}
+if(s.w===1){rect(0,0,360,204,'#39348144');for(let i=0;i<94;i++){let x=(i*71+360-Math.floor(ms/39)%360)%360,y=(i*31+Math.floor(ms/12))%204;rect(x,y,1,3,'#d0ecff');rect(x-1,y+3,1,2,'#d0ecff')}}requestAnimationFrame(frame)}
+function sound(){beeps=!beeps;el('music').textContent=beeps?'♪ 音效開':'♪ 音效關';tone(540)}
+function tone(hz){if(!beeps)return;try{ac??=new AudioContext;let o=ac.createOscillator(),v=ac.createGain();o.type='square';o.frequency.value=hz;v.gain.value=.03;v.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.18);o.connect(v).connect(ac.destination);o.start();o.stop(ac.currentTime+.19)}catch{}}
+const el=id=>document.getElementById(id),foods=['🧋 珍珠奶茶','🍱 雞腿便當','🍩 甜甜圈','🍕 雙拼披薩','🍰 草莓蛋糕','🍜 牛肉麵'],names=['福利社','圖書館','活動中心'],colors=['#ddf7e6','#fff0c8','#f0e3ff'],key='skyquest_v2';
+let s,prev;
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{el('save').textContent='無法自動儲存，請勿重整，結束前下載紀錄。'}}
+function order(last){let a;do{a={k:Math.floor(Math.random()*3),f:Math.floor(Math.random()*foods.length),mode:'offer',swap:!!last}}while(last&&a.k===last.k&&a.f===last.f);return a}
+function round(){s.r++;let x=Math.random()*100;s.w=x<s.rain?1:x<s.rain+s.lunch?2:0;s.cards=s.cash.map(()=>order());draw()}
+function start(n=6,max=6,rain=30,lunch=20,paths=[[1.5,80,45,80,10],[2.5,60,35,140,25],[4,40,25,240,50]]){prev=null;focusId=0;wide=false;s={r:0,max,rain,lunch,paths,cash:Array(n).fill(0),log:[]};round()}
+function price(a){let v=s.paths[a.k][3];return s.w===1?Math.round(v*1.5):v+(s.w===2&&a.f===1?80:0)}
+const weather=['☀️ 晴天','🌧️ 午後雷雨','🔥 午休尖峰'],money=n=>(n<0?'−':'')+'$'+Math.abs(n),team=i=>String.fromCharCode(65+i)+' 組';
+function snapshot(){prev=JSON.stringify(s)}
+function undo(){if(prev){s=JSON.parse(prev);prev=null;draw()}}
+function next(){if(s.cards.every(a=>a.mode==='done')&&s.r<s.max){snapshot();round()}}
+function doIt(i,m){let a=s.cards[i],p=s.paths[a.k];snapshot();
+if(m==='swap'){let b=order(a);b.old=foods[a.f]+' '+names[a.k]+' '+money(price(a));s.cards[i]=b}
+if(m==='accept'){a.mode='ready';s.cash[i]-=p[4]}
+if(m==='practice'){a.mode='ready';a.free=true}
+if(m==='fly'){a.mode='fly';a.at=Date.now()}
+if(m==='reset')a.mode='ready';
+if(['yes','no','late'].includes(m)){let t=Math.max(0,(Date.now()-a.at)/1000);if(t>p[2])m='late';let rev=m==='yes'&&!a.free?price(a):0,cost=a.free?0:p[4];s.cash[i]+=rev;a.mode='done';a.result=(a.free?'練飛 · ':'')+({yes:'送達',no:'未送達',late:'逾時'})[m];a.diff=rev-cost;s.log.push([s.r,team(i),weather[s.w],a.old||'未換單',foods[a.f],names[a.k],...p.slice(0,3),price(a),a.result,Math.min(t,p[2]).toFixed(2),rev,cost,a.diff,s.cash[i]])}
+draw()}
+function selectTeam(i){focusId=i;wide=false;tone(480);draw();if(innerWidth<930)el('world').scrollIntoView({block:'start'})}
+function draw(){
+save();if(!s.cards[focusId])focusId=0;el('undo').disabled=!prev;
+let count=s.cards.filter(a=>a.mode==='done').length,all=count===s.cash.length,end=all&&s.r===s.max,rank=s.cash.map((c,i)=>[c,i]).sort((a,b)=>b[0]-a[0]);
+el('rank').textContent='♛ 淨利榜　'+rank.map(([c,i])=>team(i)+' '+money(c)).join('　');
+el('bar').innerHTML='<b>DAY '+s.r+' / '+s.max+'　'+weather[s.w]+'</b><span>'+(end?'♛ 冠軍　'+rank.filter(r=>r[0]===rank[0][0]).map(r=>team(r[1])).join('、'):['晴空萬里，今天要挑戰哪條航線？','雨天全單 × 1.5，已含加價。','午休便當 +$80，已含加價。'][s.w])+'</span>完成 '+count+' / '+s.cash.length+(end?'<button class="gold" onclick="setup()">新冒險</button>':'<button class="gold" onclick="next()" '+(all?'':'disabled')+'>下一輪 →</button>');
+el('world').hidden=wide;el('board').hidden=!wide;el('toggle').textContent=wide?'返回地圖 ◀':'全班委託牆 ▦';
+let i=focusId,a=s.cards[i],k=a.k,[d,c,t,v,cost]=s.paths[k],title=foods[a.f].split(' ')[1],success=a.result==='送達',done=a.mode==='done';
+let btn=(m,l,b='')=>'<button class="'+b+'" onclick="tone('+(m==='yes'?880:420)+');doIt('+i+',\''+m+'\')">'+l+'</button>';
+let msg=a.free?'今天練習，不扣出勤費。穩穩飛，先對準再穿圈。':done?(success?['全班都看到你飛過來了！這趟五星！','剛好趕上讀書會，謝謝你！','練球結束剛好開飯，太神啦！'][k]:a.f===0?'我的珍奶繞了三圈，請問是在退冰嗎？':'我還在門口等，下一趟記得先對準圈心！'):['下課只剩幾分鐘，我的'+title+'就拜託你了！','噓，請把'+title+'送到圖書館門口，別吵醒值班貓。','我們剛打完決賽，全隊都在等這份'+title+'！'][k];
+document.querySelectorAll('.mark').forEach((n,j)=>n.classList.toggle('active',j===k));
+el('quest').innerHTML='<div class="line"><b class="mono">QUEST '+String(s.r).padStart(2,'0')+' / '+team(i)+'</b><small>'+['★☆☆','★★☆','★★★'][k]+'　'+(a.swap?'已換單':'首次委託')+'</small></div><h2>'+title+' → '+names[k]+'</h2><div class="speech"><canvas width="16" height="16" data-cat="'+(k+2)+'"></canvas><p><small>'+['班長‧小橘','館員‧阿紫','隊長‧小松'][k]+'</small><br>'+msg+'</p></div><div class="spec"><small>距離<b>'+d+' m</b></small><small>圈內徑<b>'+c+' cm</b></small><small>限時<b>'+t+' 秒</b></small></div><div class="line">'+(done?'<b>'+a.result+'　+'+(success?30:10)+' XP</b><b class="pay">'+money(a.diff)+'</b>':a.free?'練飛　+10 XP': '<small>出勤費 '+money(cost)+' · 送達賺 '+money(price(a)-cost)+'</small><b class="pay">'+money(price(a))+'</b>')+'</div><div class="actions">'+(a.mode==='offer'?btn('accept','▶ 接下委託','accept')+(a.swap?btn('practice','放棄改練飛'):btn('swap','拒絕換單')):a.mode==='ready'?btn('fly','▶ 起飛計時','accept'):a.mode==='fly'?'<span class="clock" data-clock="'+i+'">'+t+'</span>'+btn('yes','送達','ok')+btn('no','失敗')+btn('reset','重飛'):all?'<button class="accept" onclick="'+(end?'report()':'next()')+'">'+(end?'下載公會帳本':'下一輪派單')+'</button>':'<button class="accept" onclick="selectTeam(s.cards.findIndex(x=>x.mode!==\'done\'))">下一支小隊 →</button>')+'</div>';
+function status(o,j){return o.mode==='fly'?'<span data-clock="'+j+'">飛行中</span>':o.mode==='done'?o.result:o.mode==='ready'?'待起飛':'待接單'}
+el('teams').innerHTML=s.cards.map((o,j)=>{let list=s.log.filter(x=>x[1]===team(j)),xp=list.reduce((n,x)=>n+(x[10]==='送達'?30:10),0),lv=1+Math.floor(xp/60),seals=names.map((v,z)=>list.some(x=>x[5]===v&&x[10]==='送達')?'ABC'[z]:'·').join(' ');return '<button class="'+(i===j?'sel':'')+'" onclick="selectTeam('+j+')"><div class="line"><canvas width="16" height="16" data-cat="'+j+'"></canvas><b>'+team(j)+' <small>Lv.'+lv+'</small></b></div><div class="line"><small>'+status(o,j)+'</small><strong>'+money(s.cash[j])+'</strong></div><i><span style="width:'+xp%60/60*100+'%"></span></i><small>XP '+xp%60+'/60　'+seals+'</small></button>'}).join('');
+el('board').innerHTML=wide?s.cards.map((o,j)=>{let [d,c,t,v,cost]=s.paths[o.k];return '<button onclick="selectTeam('+j+')"><div class="line">'+team(j)+'　'+status(o,j)+'<strong>'+money(price(o))+'</strong></div>'+foods[o.f]+' → '+names[o.k]+'<br>'+d+' m　'+c+' cm　'+t+' 秒<br><small>出勤費 '+money(cost)+'　送達淨賺 '+money(price(o)-cost)+'</small></button>'}).join(''):'';
+document.querySelectorAll('[data-cat]').forEach(n=>{g=n.getContext('2d');kitty(0,0,pal[n.dataset.cat%6])})
+}
+setInterval(()=>s.cards.forEach((a,i)=>{if(a.mode!=='fly')return;let left=s.paths[a.k][2]-(Date.now()-a.at)/1000;if(left<=0)doIt(i,'late');else document.querySelectorAll('[data-clock="'+i+'"]').forEach(n=>n.textContent=left.toFixed(1)+'s')}),100);
+function setup(){let box=(v,min,max,step=1)=>'<input type="number" required value="'+v+'" min="'+min+'" max="'+max+'" step="'+step+'">';el('settings').innerHTML='<h2>開新場</h2><p>先量場地，試飛後再設定。只有一個圈，也可以填相同內徑，改用不同起點。</p><label>組數 '+box(s.cash.length,1,12)+'</label><label>輪數 '+box(s.max,1,30)+'</label><br><label>下雨 % '+box(s.rain,0,100)+'</label><label>午休 % '+box(s.lunch,0,100)+'</label> 其餘為晴天<table><tr><th>路線</th><th>公尺</th><th>圈徑 cm</th><th>秒</th><th>原價</th><th>出勤費</th></tr>'+s.paths.map((r,i)=>'<tr><td>'+'ABC'[i]+'</td>'+r.map((x,j)=>'<td>'+box(x,[.1,1,1,1,0][j],[100,500,600,9999,9999][j],j===0?.1:1)+'</td>').join('')+'</tr>').join('')+'</table><p>每輪各組獨立派單，三條路線等機率。新場會清除目前紀錄，請先下載。</p><div class="row"><button type="button" onclick="el(\'cfg\').close()">取消</button><button class="go">重新派單</button></div>';el('cfg').showModal()}
+el('settings').onsubmit=e=>{e.preventDefault();let [n,r,w,l,...p]=Array.from(e.target.querySelectorAll('input'),x=>+x.value);if(w+l>100)return alert('機率合計不可超過 100%');if(!confirm('清除本場紀錄並重新開始？'))return;start(n,r,w,l,[p.slice(0,5),p.slice(5,10),p.slice(10)]);el('cfg').close()}
+function report(){let a=document.createElement('a');a.download='外送聯盟_第'+s.r+'輪.csv';a.href=URL.createObjectURL(new Blob(['\ufeff輪次,組別,事件,換掉的單,商品,目的地,公尺,圈徑公分,限秒,報價,結果,耗秒,收入,出勤費,淨利,累計淨利\r\n'+s.log.map(x=>x.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+try{s=JSON.parse(localStorage.getItem(key))}catch{}if(s)draw();else start()
+
+requestAnimationFrame(frame)</script></html>
