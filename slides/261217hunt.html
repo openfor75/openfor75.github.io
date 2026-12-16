@@ -449,9 +449,10 @@ if(MODE==='board'){document.body.classList.add('board');$('vPlay').hidden=true;$
   const u=location.origin+location.pathname;try{const q=qrcode(0,'M');q.addData(u);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){}}
 else if(MODE==='wall'){document.body.classList.add('wall');$('vPlay').hidden=true;$('vWall').hidden=false;loadWall();setInterval(loadWall,20000)}
 else if(MODE==='admin'){$('vPlay').hidden=true;$('vAdmin').hidden=false}
-else{showMe();loadMe();setInterval(()=>{if(!DEMO&&myName&&myMeal&&!myTaken)loadMe()},20000)}
+else{showMe();loadMe();setInterval(()=>{if(!DEMO&&myName&&myMeal&&!myTaken&&!document.hidden)loadMe()},25000)}
 if(DEMO){$('demoBar').hidden=false;if(MODE!=='board'&&MODE!=='wall')$('shotTxt').textContent='📷 點這裡拍小人（示範模式可略過）'}
-refresh();setInterval(refresh,MODE==='board'?10000:20000);
+refresh();setInterval(()=>{if(MODE!==''||!document.hidden)refresh()},MODE==='board'?10000:20000+Math.random()*5000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&MODE==='')refresh()});
 </script>
 </body>
 </html>
