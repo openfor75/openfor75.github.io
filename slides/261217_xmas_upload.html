@@ -36,10 +36,9 @@ p{margin:6px 0}
 .warn{background:#F3E7C8;border-radius:12px;padding:12px 16px;margin-top:12px;font-size:16px}
 .types{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
 @media(max-width:640px){.types{grid-template-columns:1fr}}
-.type{border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.type{border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px;text-align:left}
 .type b{display:block;font-size:19px}
 .type span{font-size:14px;color:var(--soft)}
-.type[aria-pressed="true"]{border-color:var(--r);box-shadow:0 0 0 3px #B42F2B33}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .fields .full{grid-column:1/-1}
 label.f{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15px}
@@ -80,10 +79,10 @@ footer{margin-top:30px;text-align:center;color:var(--soft);font-size:14px}
 
 <section class="step">
 <h2><span class="n">2</span>做完之後：存檔＋匯出 PNG</h2>
-<p>每次上傳都要交 <b>2 個檔案</b>：整份 PowerPoint 檔，加上「那一頁」匯出的 PNG 圖片。</p>
+<p>只要上傳一次，交 <b>2 個檔案</b>：整份練習本的 PowerPoint 檔（當天作業、闖關、明信片都在裡面），加上「明信片頁」匯出的 PNG 圖片。</p>
 <div class="tabs" role="tablist">
 <button role="tab" aria-selected="true" aria-controls="howPptx" id="tPptx">① 存成 PowerPoint 檔（.pptx）</button>
-<button role="tab" aria-selected="false" aria-controls="howPng" id="tPng">② 把一頁匯出成 PNG</button>
+<button role="tab" aria-selected="false" aria-controls="howPng" id="tPng">② 把明信片匯出成 PNG</button>
 </div>
 <div class="how" id="howPptx" role="tabpanel">
 <ol>
@@ -95,8 +94,7 @@ footer{margin-top:30px;text-align:center;color:var(--soft);font-size:14px}
 </div>
 <div class="how" id="howPng" role="tabpanel" hidden>
 <ol>
-<li>在左邊的投影片縮圖，<b>先點到要交的那一頁</b>：
-  <br>當天作業 → 「當天作業成果頁」｜闖關 → 「闖關成果頁」｜聖誕明信片 → 「明信片頁」</li>
+<li>在左邊的投影片縮圖，<b>先點到「明信片頁」</b>（你做明信片的那一頁）。</li>
 <li>按 <span class="k">檔案</span> → <span class="k">另存新檔</span> → <span class="k">瀏覽</span>。</li>
 <li>「存檔類型」拉下來，選 <span class="k">PNG 可攜式網路圖形格式 (*.png)</span>，按 <span class="k">儲存</span>。</li>
 <li>跳出視窗問要匯出哪些投影片時，選 <span class="k r">只有這一張</span> 的那個按鈕。<b>不要選「所有投影片」</b>，不然會變成一整個資料夾的圖片。</li>
@@ -107,22 +105,23 @@ footer{margin-top:30px;text-align:center;color:var(--soft);font-size:14px}
 
 <section class="step">
 <h2><span class="n">3</span>上傳</h2>
-<p class="muted">分 3 次上傳，每次選一種作業。上傳錯了沒關係，重新上傳一次就好，老師會看最新的。</p>
-<div class="types" role="group" aria-label="作業類型">
-<button type="button" class="type" data-type="daily" aria-pressed="true"><b>🎄 當天作業</b><span>雪人、彎月、花圈、冬青葉、鏤空星星、聖誕球</span></button>
-<button type="button" class="type" data-type="challenge" aria-pressed="false"><b>⭐ 闖關</b><span>聖誕樹、聖誕襪、薑餅人</span></button>
-<button type="button" class="type" data-type="card" aria-pressed="false"><b>💌 聖誕明信片</b><span>送給你抽到的小主人</span></button>
+<p class="muted">全部做完再上傳一次就好。上傳錯了沒關係，重新上傳，老師會看最新的。</p>
+<div class="types">
+<div class="type"><b>🎄 當天作業</b><span>雪人、彎月、花圈、冬青葉、鏤空星星、聖誕球</span></div>
+<div class="type"><b>⭐ 闖關</b><span>聖誕樹、聖誕襪、薑餅人</span></div>
+<div class="type"><b>💌 聖誕明信片</b><span>送給你抽到的小主人</span></div>
 </div>
+<p class="muted" style="margin-top:8px">↑ 這三樣都在練習本裡，上傳前確認都做好了。</p>
 
 <div class="fields">
 <label class="f">你的座號<input type="number" id="seat" min="1" max="50" inputmode="numeric" placeholder="例：17"></label>
 <label class="f">你的姓名<input type="text" id="name" maxlength="12" placeholder="例：王小明"></label>
-<label class="f full" id="masterBox" hidden>小主人的座號（抽籤單上的號碼）<input type="number" id="master" min="1" max="50" inputmode="numeric" placeholder="例：8"><span class="muted" style="font-weight:400">只有老師看得到，不會給小主人知道是誰做的。</span></label>
+<label class="f full" id="masterBox">小主人的座號（抽籤單上的號碼）<input type="number" id="master" min="1" max="50" inputmode="numeric" placeholder="例：8"><span class="muted" style="font-weight:400">只有老師看得到，不會給小主人知道是誰做的。</span></label>
 </div>
 
 <div class="files">
-<label class="drop" id="dPptx"><input type="file" id="fPptx" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation"><b>📎 PowerPoint 檔（.pptx）</b><span class="fn">點這裡選檔案，或把檔案拖進來</span></label>
-<label class="drop" id="dPng"><input type="file" id="fPng" accept=".png,image/png"><b>🖼 PNG 圖片（.png）</b><span class="fn" id="pngHint">當天作業成果頁</span></label>
+<label class="drop" id="dPptx"><input type="file" id="fPptx" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation"><b>📎 練習本（.pptx）</b><span class="fn">點這裡選檔案，或把檔案拖進來</span></label>
+<label class="drop" id="dPng"><input type="file" id="fPng" accept=".png,image/png"><b>🖼 明信片（.png）</b><span class="fn" id="pngHint">明信片頁匯出的圖片</span></label>
 </div>
 
 <p style="margin-top:18px"><button class="btn red" id="send">送出作業</button></p>
@@ -137,30 +136,17 @@ footer{margin-top:30px;text-align:center;color:var(--soft);font-size:14px}
 // 部署好 Apps Script 後，把網址貼在這裡
 const GAS = '';
 const LIMIT = { pptx: 20 * 1024 * 1024, png: 10 * 1024 * 1024 };
-const PNG_PAGE = { daily: '當天作業成果頁', challenge: '闖關成果頁', card: '明信片頁' };
-const NAMES = { daily: '當天作業', challenge: '闖關', card: '聖誕明信片' };
 const $ = id => document.getElementById(id);
-let type = 'daily';
 
 // 教學分頁
 const tabs = [['tPptx', 'howPptx'], ['tPng', 'howPng']];
 tabs.forEach(([t]) => $(t).addEventListener('click', () => tabs.forEach(([b, p]) => { const on = b === t; $(b).setAttribute('aria-selected', on); $(p).hidden = !on; })));
 
-// 作業類型
-document.querySelectorAll('.type').forEach(b => b.addEventListener('click', () => {
-  type = b.dataset.type;
-  document.querySelectorAll('.type').forEach(x => x.setAttribute('aria-pressed', x === b));
-  $('masterBox').hidden = type !== 'card';
-  $('pngHint').textContent = PNG_PAGE[type];
-  if (!$('fPng').files[0]) setDrop('Png', null);
-  msg('');
-}));
-
 // 檔案選擇
 function setDrop(kind, file) {
   const d = $('d' + kind), fn = d.querySelector('.fn'), old = d.querySelector('img');
   if (old) old.remove();
-  if (!file) { d.classList.remove('has'); fn.textContent = kind === 'Png' ? PNG_PAGE[type] : '點這裡選檔案，或把檔案拖進來'; return; }
+  if (!file) { d.classList.remove('has'); fn.textContent = kind === 'Png' ? '明信片頁匯出的圖片' : '點這裡選檔案，或把檔案拖進來'; return; }
   d.classList.add('has');
   fn.textContent = '✓ ' + file.name + '（' + (file.size / 1024 / 1024).toFixed(1) + ' MB）';
   if (kind === 'Png') { const im = document.createElement('img'); im.alt = '預覽'; im.src = URL.createObjectURL(file); d.appendChild(im); }
@@ -184,13 +170,11 @@ $('send').addEventListener('click', async () => {
   if (!GAS) return msg('上傳功能還在設定中，請等老師通知。', 'err');
   if (!(seat >= 1 && seat <= 50)) return msg('請填你的座號。', 'err');
   if (!name) return msg('請填你的姓名。', 'err');
-  if (type === 'card') {
-    if (!(master >= 1 && master <= 50)) return msg('請填小主人的座號（抽籤單上的號碼）。', 'err');
-    if (master === seat) return msg('小主人不能是你自己喔！再看一次抽籤單。', 'err');
-  }
-  if (!pptx) return msg('還沒選 PowerPoint 檔。', 'err');
+  if (!(master >= 1 && master <= 50)) return msg('請填小主人的座號（抽籤單上的號碼）。', 'err');
+  if (master === seat) return msg('小主人不能是你自己喔！再看一次抽籤單。', 'err');
+  if (!pptx) return msg('還沒選練習本（.pptx）。', 'err');
   if (!/\.pptx$/i.test(pptx.name)) return msg('PowerPoint 檔要是 .pptx。請看第 2 步重新存一次。', 'err');
-  if (!png) return msg('還沒選 PNG 圖片。', 'err');
+  if (!png) return msg('還沒選明信片的 PNG 圖片。', 'err');
   if (!/\.png$/i.test(png.name)) return msg('圖片要是 .png。請看第 2 步重新匯出。', 'err');
   if (pptx.size > LIMIT.pptx) return msg('PowerPoint 檔太大了（超過 20 MB），請問老師。', 'err');
   if (png.size > LIMIT.png) return msg('PNG 圖片太大了（超過 10 MB），請問老師。', 'err');
@@ -200,12 +184,12 @@ $('send').addEventListener('click', async () => {
     const [a, b] = await Promise.all([b64(pptx), b64(png)]);
     progress(45);
     const r = await fetch(GAS, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ type, seat, name, master: type === 'card' ? master : '', files: { pptx: { data: a }, png: { data: b } } }) });
+      body: JSON.stringify({ seat, name, master, files: { pptx: { data: a }, png: { data: b } } }) });
     progress(90);
     const j = await r.json();
     if (!j.ok) throw new Error(j.msg || '上傳失敗');
     progress(100);
-    msg('🎉 ' + NAMES[type] + ' 上傳成功！' + (type === 'card' ? '你的明信片會在 12/21（一）掛到教室，等小主人來認領。' : ''), 'ok');
+    msg('🎉 上傳成功！你的明信片會在 12/21（一）掛到教室，等小主人來認領。', 'ok');
     $('fPptx').value = ''; $('fPng').value = ''; setDrop('Pptx', null); setDrop('Png', null);
   } catch (e) {
     msg('上傳失敗：' + e.message + '。請再試一次，還是不行就請問老師。', 'err');
