@@ -70,6 +70,18 @@ body.board .big{font-size:clamp(60px,8vw,140px)}
 .link{background:none;border:0;font:inherit;font-weight:700;text-decoration:underline;color:var(--dk);cursor:pointer;font-size:15px;padding:0;margin-top:10px}
 .demo{position:sticky;top:0;z-index:15;background:var(--acc);color:#fff;text-align:center;font-weight:900;padding:8px 10px;font-size:15px}
 body.wall .wrap{max-width:none;padding:3vh 3vw}
+.fbw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:3vmin;margin-top:2vh;align-items:start}
+@media (orientation:portrait){.fbw{grid-template-columns:1fr}}
+.fbw .card{font-size:clamp(15px,2.4vmin,32px)}
+.fbw h2{font-size:clamp(18px,3vmin,40px);margin-bottom:1vmin}
+.fbar{display:grid;grid-template-columns:2.2em 1fr 2.4em;align-items:center;gap:1vmin;margin:1vmin 0;font-weight:900}
+.fbar i{display:block;height:2.6vmin;min-height:14px;border:3px solid var(--dk);border-radius:99px;background:var(--y);transition:width .6s}
+.fbar b{font-size:1.6em;line-height:1}
+.fbfav li{display:flex;justify-content:space-between;font-weight:800;padding:.6vmin 0;border-top:2px dashed #cfc8b0}
+.fbfav{list-style:none;padding:0;margin:0}
+.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:2.2vmin}
+.note2{background:#FFF7D6;border:3px solid var(--dk);border-radius:14px;box-shadow:5px 5px 0 var(--dk);padding:1.6vmin 2vmin;font-weight:800;font-size:clamp(15px,2.6vmin,34px);line-height:1.45;animation:pop .5s both;word-break:break-word}
+.note2:nth-child(3n+1){transform:rotate(-1.2deg)}.note2:nth-child(3n+2){transform:rotate(1deg);background:#E3F4EC}.note2:nth-child(3n){transform:rotate(-.5deg);background:#FDE7DC}
 body.wall h1{font-size:clamp(36px,6vmin,96px)}
 body.wall .eb{font-size:clamp(14px,2.2vmin,30px)}
 .wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5vmin;margin-top:2vh}
@@ -263,6 +275,20 @@ details.more[open] summary:after{content:' ▲'}
   <div class="wgrid" id="wall"><div class="card"><p>還沒有老師找到小人，等等就會出現在這裡！</p></div></div>
 </div>
 
+<!-- 回饋牆（匿名） -->
+<div id="vFb" hidden>
+  <span class="eb">12/17 職場找小人</span>
+  <h1>💬 老師們的回饋</h1>
+  <p style="font-weight:700;font-size:clamp(16px,3vmin,40px)">匿名即時更新・已有 <b id="fbN" style="color:var(--acc)">0</b> 位老師填寫</p>
+  <div class="fbw">
+    <div>
+      <div class="card"><h2>好玩程度</h2><div id="fbBars"></div></div>
+      <div class="card" style="margin-top:2.4vmin"><h2>最喜歡的部分</h2><ul class="fbfav" id="fbFavs"><li>還沒有人填～</li></ul></div>
+    </div>
+    <div><div class="card"><h2>💌 想對商二乙同學說</h2><div class="notes" id="fbNotes"><p>等第一位老師留言～</p></div></div></div>
+  </div>
+</div>
+
 <!-- 管理：兌換雞蛋糕 -->
 <div id="vAdmin" hidden>
   <span class="eb">管理</span>
@@ -318,6 +344,9 @@ if(DEMO){
   get=async q=>{const a=new URLSearchParams(q).get('action');
     if(a==='hboard')return board();
     if(a==='hphotos')return{ok:true,list:D.photos.slice().reverse()};
+    if(a==='hfbwall'){const fb=(D.fb||[]).concat([{fun:5,fav:'開箱看學生留言',s:'小人畫得好可愛！謝謝你們用心藏～'},{fun:4,fav:'找小人的過程',s:'藏在樹根那隻我找超久哈哈'},{fun:5,fav:'拿到雞蛋糕',s:''}]);
+      const fun=[0,0,0,0,0],fc={};fb.forEach(x=>{fun[x.fun-1]++;if(x.fav)fc[x.fav]=(fc[x.fav]||0)+1});
+      return{ok:true,n:fb.length,fun,fav:Object.keys(fc).map(k=>({k,c:fc[k]})).sort((a,b)=>b.c-a.c),msgs:fb.filter(x=>x.s).map(x=>x.s).reverse()}}
     if(a==='hme'){const p=D.players.find(x=>x.t===token);return{ok:true,name:p?p.name:'',nums:p?p.nums:[],mealRank:D.order.indexOf(token)+1,items:p?p.nums.map(n=>({num:n,msg:D.msgs[n]||'',by:D.by[n]||'',stars:D.stars[n]||0})):[]}}
     return{ok:false}};
   call=async o=>{await new Promise(r=>setTimeout(r,500));
@@ -328,7 +357,7 @@ if(DEMO){
       D.used=D.used||{3:1,8:1,30:1};const numUsed=!!D.used[n];let mealRank=0;if(!numUsed&&!D.order.includes(token)&&D.order.length<20){D.order.push(token);D.used[n]=1;mealRank=D.order.length}
       return{ok:true,dup:false,count:p.nums.length,mealRank,hasMeal:D.order.includes(token),mealsLeft:20-D.order.length,numUsed,first:!f,msg:D.msgs[n]||'',by:D.by[n]||''}}
     if(o.action==='hrate'){return{ok:true}}
-    if(o.action==='hfb'){if(!(o.fun>=1))throw new Error('請選好玩程度');return{ok:true}}
+    if(o.action==='hfb'){if(!(o.fun>=1))throw new Error('請選好玩程度');D.fb=(D.fb||[]).filter(x=>x.t!==token);D.fb.push({t:token,fun:+o.fun,fav:o.fav||'',s:String(o.toStu||'').trim()});return{ok:true}}
     throw new Error('示範模式不能用這個功能')};
 }
 
@@ -428,6 +457,11 @@ function tick(){if(!B)return;const left=Math.max(0,B.end-(B.now+(Date.now()-B._t
 
 /* 管理 */
 let adminPin='',seenSec=null,seenRev=null;
+async function loadFb(){try{const j=await get('action=hfbwall');if(!j.ok)return;$('fbN').textContent=j.n;
+  const F=['😑','🙂','😊','😆','🤩'],mx=Math.max(1,...j.fun);
+  $('fbBars').innerHTML=j.fun.map((c,i)=>`<div class="fbar"><b>${F[i]}</b><i style="width:${Math.max(4,c/mx*100)}%"></i><span>${c}</span></div>`).reverse().join('');
+  $('fbFavs').innerHTML=j.fav.length?j.fav.map(x=>`<li><span>${esc(x.k)}</span><span>${x.c} 票</span></li>`).join(''):'<li>還沒有人填～</li>';
+  $('fbNotes').innerHTML=j.msgs.length?j.msgs.slice(0,8).map(m=>`<div class="note2">${esc(m)}</div>`).join(''):'<p>等第一位老師留言～</p>'}catch(e){}}
 async function loadWall(){try{const j=await get('action=hphotos');if(j.ok&&j.list.length)$('wall').innerHTML=j.list.slice(0,6).map(x=>`<div class="wc"><img src="${x.th.startsWith('data:')?x.th:'data:image/jpeg;base64,'+x.th}" alt=""><div class="cap"><span>${x.num} 號</span>・${esc(x.name)}</div>${x.msg?`<div class="m">💌 ${x.by?esc(x.by)+'：':''}${esc(x.msg)}</div>`:''}</div>`).join('')}catch(e){}}
 async function loadPhotos(){try{const j=await get('action=hphotos');if(j.ok&&j.list.length)$('photos').innerHTML=j.list.slice(0,8).map(x=>`<figure><img src="data:image/jpeg;base64,${x.th.replace(/^data:image\/jpeg;base64,/,'')}" alt=""><figcaption>${x.num} 號・${esc(x.name)}</figcaption></figure>`).join('')}catch(e){}}
 function renderAdmin(){const q=$('q').value.trim();const list=B.list.filter(x=>!q||x.name.includes(q));
@@ -447,10 +481,11 @@ const _get=get;get=async q=>{const j=await _get(q);if(j&&j.now)j._t=Date.now();r
 if(MODE==='board'){document.body.classList.add('board');$('vPlay').hidden=true;$('vBoard').hidden=false;setInterval(tick,1000);
   loadPhotos();setInterval(loadPhotos,30000);
   const u=location.origin+location.pathname;try{const q=qrcode(0,'M');q.addData(u);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){}}
+else if(MODE==='fb'){document.body.classList.add('wall');$('vPlay').hidden=true;$('vFb').hidden=false;loadFb();setInterval(loadFb,15000)}
 else if(MODE==='wall'){document.body.classList.add('wall');$('vPlay').hidden=true;$('vWall').hidden=false;loadWall();setInterval(loadWall,20000)}
 else if(MODE==='admin'){$('vPlay').hidden=true;$('vAdmin').hidden=false}
 else{showMe();loadMe();setInterval(()=>{if(!DEMO&&myName&&myMeal&&!myTaken&&!document.hidden)loadMe()},25000)}
-if(DEMO){$('demoBar').hidden=false;if(MODE!=='board'&&MODE!=='wall')$('shotTxt').textContent='📷 點這裡拍小人（示範模式可略過）'}
+if(DEMO){$('demoBar').hidden=false;if(MODE!=='board'&&MODE!=='wall'&&MODE!=='fb')$('shotTxt').textContent='📷 點這裡拍小人（示範模式可略過）'}
 refresh();setInterval(()=>{if(MODE!==''||!document.hidden)refresh()},MODE==='board'?10000:20000+Math.random()*5000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&MODE==='')refresh()});
 </script>
