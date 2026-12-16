@@ -189,7 +189,7 @@ $('send').addEventListener('click', async () => {
     const j = await r.json();
     if (!j.ok) throw new Error(j.msg || '上傳失敗');
     progress(100);
-    msg('🎉 上傳成功！你的明信片會在 12/21（一）掛到教室，等小主人來認領。', 'ok');
+    msg('🎉 上傳成功！你的明信片會在 12/21（一）掛到教室，讓全班猜猜是給誰的。', 'ok');
     $('fPptx').value = ''; $('fPng').value = ''; setDrop('Pptx', null); setDrop('Png', null);
   } catch (e) {
     msg('上傳失敗：' + e.message + '。請再試一次，還是不行就請問老師。', 'err');
