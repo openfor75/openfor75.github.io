@@ -186,7 +186,7 @@ async function fb(){const j=await get('hfbwall');if(!j.ok||!j.n)return;
   const ms=j.msgs.filter(s=>s.length>=4).slice(0,3);if(ms.length<3)ms.push(...j.msgs.filter(s=>s.length<4).slice(0,3-ms.length));
   if(ms.length)$('vQuotes').innerHTML=ms.map(s=>`<p class="quote">「${esc(s.length>70?s.slice(0,70)+'…':s)}」</p>`).join('')}
 async function stars(){const j=await get('hstars');if(!j.ok||!j.top.length)return;$('vRated').textContent=j.rated;
-  const img=(x,w,h)=>x.th?`<img class="ph" src="${x.th}" alt="${x.num} 號小人，老師找到時拍的照片" style="width:${w}px;height:${h}px;flex:none">`:'';
+  const FIX={22:'261217result/fig22.jpg',1:'261217result/fig1.jpg',42:'261217result/fig42.jpg'};const img=(x,w,h)=>(FIX[x.num]||x.th)?`<img class="ph" src="${FIX[x.num]||x.th}" alt="${x.num} 號小人，老師找到時拍的照片" style="width:${w}px;height:${h}px;flex:none">`:'';
   const tag=(x,fs)=>`<p class="tag"${fs?' style="font-size:26px"':''}>${x.n} 位老師評・平均 ${x.avg} 顆星</p><h3 style="margin-top:8px">${x.num} 號小人</h3>`;
   const [a,...rest]=j.top;
   $('vStars').innerHTML=`<div class="card" style="flex:1.55;display:flex;gap:36px;padding:30px">${img(a,300,400)}<div style="flex:1;min-width:0">${tag(a)}${(a.comments||[]).map(c=>`<p class="quote" style="margin-top:12px;padding:18px 26px;font-size:30px">「${esc(c)}」</p>`).join('')}</div></div>`+
