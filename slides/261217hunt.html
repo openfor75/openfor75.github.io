@@ -292,7 +292,7 @@ details.more[open] summary:after{content:' ▲'}
       <div class="card"><h2>好玩程度</h2><div id="fbBars"></div></div>
       <div class="card" style="margin-top:2.4vmin"><h2>最喜歡的部分</h2><ul class="fbfav" id="fbFavs"><li>還沒有人填～</li></ul></div>
     </div>
-    <div><div class="card"><h2>💌 想對商二乙同學說</h2><div class="notes" id="fbNotes"><p>等第一位老師留言～</p></div></div></div>
+    <div><div class="card" style="display:flex;align-items:center;gap:2.4vmin;margin-bottom:2.4vmin"><div id="fbqr" style="width:min(220px,18vmin);flex:none"></div><div><h2 style="margin:0">📝 還沒填回饋單？</h2><p style="font-weight:900;font-size:clamp(16px,3vmin,40px);margin-top:1vmin">手機掃 QR，馬上補填～</p><p style="font-weight:700;margin-top:.6vmin">用原本找小人的瀏覽器開，會直接跳到回饋單</p></div></div><div class="card"><h2>💌 想對商二乙同學說</h2><div class="notes" id="fbNotes"><p>等第一位老師留言～</p></div></div></div>
   </div>
 </div>
 
@@ -494,7 +494,7 @@ const _get=get;get=async q=>{const j=await _get(q);if(j&&j.now)j._t=Date.now();r
 if(MODE==='board'){document.body.classList.add('board');$('vPlay').hidden=true;$('vBoard').hidden=false;setInterval(tick,1000);
   loadPhotos();setInterval(loadPhotos,30000);
   const u=location.origin+location.pathname;try{const q=qrcode(0,'M');q.addData(u);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){}}
-else if(MODE==='fb'){document.body.classList.add('wall');$('vPlay').hidden=true;$('vFb').hidden=false;loadFb();setInterval(loadFb,15000)}
+else if(MODE==='fb'){try{const q=qrcode(0,'M');q.addData(location.origin+location.pathname+'?fb');q.make();$('fbqr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){}document.body.classList.add('wall');$('vPlay').hidden=true;$('vFb').hidden=false;loadFb();setInterval(loadFb,15000)}
 else if(MODE==='wall'){document.body.classList.add('wall');$('vPlay').hidden=true;$('vWall').hidden=false;loadWall();setInterval(loadWall,20000)}
 else if(MODE==='admin'){$('vPlay').hidden=true;$('vAdmin').hidden=false}
 else{showMe();loadMe();setInterval(()=>{if(!DEMO&&myName&&myMeal&&!myTaken&&!document.hidden)loadMe()},25000)}
