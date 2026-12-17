@@ -127,17 +127,20 @@ p{font-size:38px;line-height:1.5;margin:0;color:var(--body)}
 <aside>名字用同學自己取的稱號。第一名游條的 #3 小人，評分人次和留言數都是全場最多。</aside>
 </section>
 <section id="feedback" class="yel">
-<h2>老師們想對商二乙說</h2>
-<div class="row" style="align-items:flex-start">
-<div class="card r1" style="width:500px;flex:none"><p class="num" id="vFun">4.1</p><p class="unit">好玩程度（滿分 5 分）</p><p style="margin-top:24px"><span id="vFunNote">7 位填寫的老師中，6 位給了 4 分以上</span></p></div>
-<div style="flex:1;display:flex;flex-direction:column;gap:28px" id="vQuotes">
-<p class="quote r2">「相信你們絞盡腦汁不讓小人被找到，但我們也會想方設法破解 :D 人生就像打電動，你們會越來越強，加油吧！」</p>
-<p class="quote r3">「每個小人都藏在意想不到的地方，有想法、有活力 👍」</p>
-<p class="quote r4">「小人很可愛 😍 姿勢也很多變化。」</p>
+<style>
+#feedback .fq{position:absolute;inset:0;display:flex;flex-direction:column;gap:22px;opacity:0;transition:opacity .6s}
+#feedback .fq.on{opacity:1}
+#feedback .fq p{background:#FFFCF3;border:3px solid var(--dk);border-radius:22px;padding:20px 30px;font-size:32px;font-weight:700;color:var(--dk);line-height:1.5;margin:0;white-space:pre-line}
+#feedback .fav{display:flex;justify-content:space-between;font-size:30px;font-weight:700;color:var(--dk);padding:8px 0;border-bottom:2px dashed rgba(31,61,46,.25)}
+#fqPg{position:absolute;right:0;bottom:-46px;font-size:26px;font-weight:800;color:var(--dk)}
+</style>
+<h2 style="margin-bottom:36px">老師們想對商二乙說</h2>
+<div class="row" style="align-items:flex-start;gap:48px">
+<div class="card r1" style="width:440px;flex:none;padding:40px 44px"><p class="num" id="vFun" style="font-size:140px">4.3</p><p class="unit">好玩程度（滿分 5 分）</p><p style="margin-top:16px;font-size:30px"><span id="vFunNote">11 位填寫的老師中，10 位給了 4 分以上</span></p>
+<p style="margin-top:28px;font-size:30px;font-weight:800;color:var(--acc)">最喜歡的部分</p><div id="vFav"></div></div>
+<div style="flex:1;height:700px;position:relative" id="vQuotes"></div>
 </div>
-</div>
-<p class="foot">回饋單匿名填寫・<span class="sync">統計至 12/17 13:15</span></p>
-<aside>學生們都很期待看到老師的回覆，還沒填的老師可以用最後一頁的 QR code 補填。</aside>
+<p class="foot">回饋單匿名填寫・每 8 秒換下一批留言・<span class="sync">統計至 12/17 18:05</span></p>
 </section>
 <section id="noon">
 <h2 style="margin-bottom:36px">12:00 後：雞蛋糕＋3D 列印體驗</h2>
@@ -193,11 +196,21 @@ async function board(){const j=await get('hboard');if(!j.ok)return;
   if(real.length)$('vAvg').textContent=Math.floor(j.finds/real.length)+' 隻以上';
   const md=['🥇','🥈','🥉'];
   $('vRank').innerHTML=real.slice(0,5).map((x,i)=>`<div class="rk"><span class="pos">${md[i]||i+1}</span><span class="nm">${esc(x.name)}</span><span class="ct">${x.n} 隻</span></div>`).join('')}
+let FQ=[],FI=0,FKEY='';
+function layoutQ(msgs){const box=$('vQuotes');box.innerHTML='';const pages=[];let pg=null;
+  const mk=()=>{const d=document.createElement('div');d.className='fq';box.appendChild(d);return d};
+  pg=mk();pages.push(pg);
+  for(const s of msgs){const q=document.createElement('p');q.textContent='「'+s.trim()+'」';pg.appendChild(q);
+    if(pg.scrollHeight>box.clientHeight&&pg.children.length>1){pg.removeChild(q);pg=mk();pages.push(pg);pg.appendChild(q)}}
+  FQ=pages;FI=0;showQ()}
+function showQ(){FQ.forEach((d,i)=>d.classList.toggle('on',i===FI));let t=$('fqPg');if(!t){t=document.createElement('div');t.id='fqPg';$('vQuotes').appendChild(t)}t.textContent=FQ.length>1?`共 ${FQ.reduce((a,d)=>a+d.children.length,0)} 則・第 ${FI+1} / ${FQ.length} 頁`:'';}
+setInterval(()=>{if(FQ.length>1){FI=(FI+1)%FQ.length;showQ()}},8000);
 async function fb(){const j=await get('hfbwall');if(!j.ok||!j.n)return;
   const tot=j.fun.reduce((a,b)=>a+b,0),sum=j.fun.reduce((a,b,i)=>a+b*(i+1),0),hi=j.fun[3]+j.fun[4];
   $('vFun').textContent=(sum/tot).toFixed(1);$('vFunNote').textContent=`${tot} 位填寫的老師中，${hi} 位給了 4 分以上`;
-  const ms=j.msgs.filter(s=>s.length>=4).slice(0,3);if(ms.length<3)ms.push(...j.msgs.filter(s=>s.length<4).slice(0,3-ms.length));
-  if(ms.length)$('vQuotes').innerHTML=ms.map(s=>`<p class="quote">「${esc(s.length>70?s.slice(0,70)+'…':s)}」</p>`).join('')}
+  $('vFav').innerHTML=(j.fav||[]).map(f=>`<div class="fav"><span>${esc(f.k)}</span><span>${f.c} 票</span></div>`).join('');
+  const key=JSON.stringify(j.msgs);if(key!==FKEY){FKEY=key;
+    const sec=$('feedback'),was=sec.classList.contains('on');if(!was)sec.style.display='block';layoutQ(j.msgs);if(!was)sec.style.display=''}}
 async function stars(){const j=await get('hstars');if(!j.ok||!j.top.length)return;$('vRated').textContent=j.rated;
   const FIX={22:'261217result/fig22.jpg',1:'261217result/fig1.jpg',42:'261217result/fig42.jpg'};const img=(x,w,h)=>(FIX[x.num]||x.th)?`<img class="ph" src="${FIX[x.num]||x.th}" alt="${x.num} 號小人，老師找到時拍的照片" style="width:${w}px;height:${h}px;flex:none">`:'';
   const tag=(x,fs)=>`<p class="tag"${fs?' style="font-size:26px"':''}>${x.n} 位老師評・平均 ${x.avg} 顆星</p><h3 style="margin-top:8px">${x.num} 號小人</h3>`;
