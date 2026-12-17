@@ -131,13 +131,13 @@ p{font-size:38px;line-height:1.5;margin:0;color:var(--body)}
 #feedback .fq{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:flex-start;gap:18px;opacity:0;transition:opacity .6s}
 #feedback .fq.on{opacity:1}
 #feedback .fq p{max-width:100%;box-sizing:border-box;background:#FFFCF3;border:3px solid var(--dk);border-radius:22px;padding:16px 26px;font-size:30px;font-weight:700;color:var(--dk);line-height:1.5;margin:0;white-space:pre-line}
-#feedback .fav{display:flex;justify-content:space-between;font-size:30px;font-weight:700;color:var(--dk);padding:8px 0;border-bottom:2px dashed rgba(31,61,46,.25)}
+#feedback .fav{display:flex;justify-content:space-between;font-size:28px;font-weight:700;color:var(--dk);padding:6px 0;border-bottom:2px dashed rgba(31,61,46,.25)}
 #fqPg{position:absolute;right:0;bottom:-46px;font-size:26px;font-weight:800;color:var(--dk)}
 </style>
 <h2 style="margin-bottom:36px">老師們想對商二乙說</h2>
 <div class="row" style="align-items:flex-start;gap:48px">
-<div class="card r1" style="width:440px;flex:none;padding:40px 44px"><p class="num" id="vFun" style="font-size:140px">4.3</p><p class="unit">好玩程度（滿分 5 分）</p><p style="margin-top:16px;font-size:30px"><span id="vFunNote">11 位填寫的老師中，10 位給了 4 分以上</span></p>
-<p style="margin-top:28px;font-size:30px;font-weight:800;color:var(--acc)">最喜歡的部分</p><div id="vFav"></div></div>
+<div class="card r1" style="width:440px;flex:none;padding:32px 40px"><p class="num" id="vFun" style="font-size:120px">4.3</p><p class="unit">好玩程度（滿分 5 分）</p><p style="margin-top:12px;font-size:28px;line-height:1.45"><span id="vFunNote">11 位填寫的老師中，10 位給了 4 分以上</span></p>
+<p style="margin-top:18px;font-size:28px;font-weight:800;color:var(--acc)">最喜歡的部分</p><div id="vFav"></div></div>
 <div style="flex:1;height:700px;position:relative" id="vQuotes"></div>
 </div>
 <p class="foot">回饋單匿名填寫・每 10 秒換下一批留言・<span class="sync">統計至 12/17 18:05</span></p>
@@ -210,7 +210,7 @@ async function fb(){const [j,nt]=await Promise.all([get('hfbwall'),get('hnotes')
   $('vFun').textContent=(sum/tot).toFixed(1);$('vFunNote').textContent=`${tot} 位填寫的老師中，${hi} 位給了 4 分以上`;
   $('vFav').innerHTML=(j.fav||[]).map(f=>`<div class="fav"><span>${esc(f.k)}</span><span>${f.c} 票</span></div>`).join('');
   const notes=nt&&nt.ok?nt.list:[];const all=[...j.msgs];notes.forEach((x,i)=>{all.splice(Math.min(all.length,(i+1)*2),0,x)});
-  if(notes.length)$('vFunNote').textContent+=`；另外老師們評分時還留了 ${notes.length} 則話給小人作者`;
+  if(notes.length)$('vFunNote').innerHTML+=`<br>＋評分時留給作者的話 <b>${notes.length}</b> 則`;
   const key=JSON.stringify(all);if(key!==FKEY){FKEY=key;
     const sec=$('feedback'),was=sec.classList.contains('on');if(!was)sec.style.display='block';layoutQ(all);if(!was)sec.style.display=''}}
 async function stars(){const j=await get('hstars');if(!j.ok||!j.top.length)return;$('vRated').textContent=j.rated;
