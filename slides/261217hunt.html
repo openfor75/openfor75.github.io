@@ -417,7 +417,7 @@ $('fbGo').onclick=async()=>{if(!fbFun){toast('先選一個表情：好玩嗎？'
 $('nmTog').onclick=()=>{cusMode=!cusMode;$('nmStd').hidden=cusMode;$('nmCus').hidden=!cusMode;$('nmTog').textContent=cusMode?'改回「教○○的○老師」':'想用自己取的名字？點這裡';(cusMode?$('custom'):$('subj')).focus()};
 $('joinGo').onclick=async()=>{const subj=$('subj').value.trim(),sur=$('sur').value.trim(),custom=cusMode?$('custom').value.trim():'';
   if(cusMode&&!custom){toast('名稱要填喔');return}if(!cusMode&&(!subj||!sur)){toast('科目和姓氏都要填喔');return}
-  $('joinGo').disabled=true;try{let j=await call({action:'hjoin',token,subj,surname:sur,custom});if(j.dupName){if(!confirm('「'+j.name+'」已經登記過了。\n\n是你在另一支手機或另一個瀏覽器登記的嗎？\n按「確定」接續原本的紀錄；\n不是你的話按「取消」，改用自訂名稱。')){toast('請改用「自訂名稱」換一個名字');$('joinGo').disabled=false;return}j=await call({action:'hjoin',token,subj,surname:sur,custom,claim:true});if(j.token){token=j.token;ls.set('token',token)}loadMe()}myName=j.name;ls.set('name',myName);showMe();toast('歡迎 '+myName+'！');refresh()}catch(e){toast(e.message)}$('joinGo').disabled=false};
+  $('joinGo').disabled=true;try{let j=await call({action:'hjoin',token,subj,surname:sur,custom});if(j.dupName){if(!confirm('「'+j.name+'」已經登記過了。\n\n是你在另一支手機或另一個瀏覽器登記的嗎？\n按「確定」接續原本的紀錄；\n不是你的話按「取消」，改用自訂名稱。')){toast('請改用「自訂名稱」換一個名字');$('joinGo').disabled=false;return}j=await call({action:'hjoin',token,subj,surname:sur,custom,claim:true});if(j.token){token=j.token;ls.set('token',token)}loadMe()}myName=j.name;ls.set('name',myName);showMe();toast('歡迎 '+myName+'！');refresh();if(WANT_FB)setTimeout(openFb,600)}catch(e){toast(e.message)}$('joinGo').disabled=false};
 $('rename').onclick=()=>{$('joinBox').hidden=false;$('subj').focus()};
 function shrink(file,max,q){return new Promise((ok,no)=>{const img=new Image();const u=URL.createObjectURL(file);img.onload=()=>{let w=img.naturalWidth,h=img.naturalHeight;const k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',q))};img.onerror=()=>no(new Error('讀不到這張照片，再拍一次'));img.src=u})}
 let pic=null,thumb='';
@@ -501,7 +501,7 @@ else{showMe();loadMe();setInterval(()=>{if(!DEMO&&myName&&myMeal&&!myTaken&&!doc
 if(DEMO){$('demoBar').hidden=false;if(MODE!=='board'&&MODE!=='wall'&&MODE!=='fb')$('shotTxt').textContent='📷 點這裡拍小人（示範模式可略過）'}
 refresh();setInterval(()=>{if(MODE!==''||!document.hidden)refresh()},MODE==='board'?10000:20000+Math.random()*5000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&MODE==='')refresh()});
-if(WANT_FB&&MODE==='')setTimeout(()=>{if(myName)openFb();else toast('先登記名字，再填回饋單喔')},1200);
+if(WANT_FB&&MODE==='')setTimeout(()=>{if(myName)openFb();else toast('先登記名字（沒找到小人也可以），就會跳到回饋單喔')},1200);
 </script>
 </body>
 </html>
