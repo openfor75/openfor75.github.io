@@ -128,9 +128,9 @@ p{font-size:38px;line-height:1.5;margin:0;color:var(--body)}
 </section>
 <section id="feedback" class="yel">
 <style>
-#feedback .fq{position:absolute;inset:0;display:flex;flex-direction:column;gap:22px;opacity:0;transition:opacity .6s}
+#feedback .fq{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:flex-start;gap:18px;opacity:0;transition:opacity .6s}
 #feedback .fq.on{opacity:1}
-#feedback .fq p{background:#FFFCF3;border:3px solid var(--dk);border-radius:22px;padding:20px 30px;font-size:32px;font-weight:700;color:var(--dk);line-height:1.5;margin:0;white-space:pre-line}
+#feedback .fq p{max-width:100%;box-sizing:border-box;background:#FFFCF3;border:3px solid var(--dk);border-radius:22px;padding:16px 26px;font-size:30px;font-weight:700;color:var(--dk);line-height:1.5;margin:0;white-space:pre-line}
 #feedback .fav{display:flex;justify-content:space-between;font-size:30px;font-weight:700;color:var(--dk);padding:8px 0;border-bottom:2px dashed rgba(31,61,46,.25)}
 #fqPg{position:absolute;right:0;bottom:-46px;font-size:26px;font-weight:800;color:var(--dk)}
 </style>
@@ -140,7 +140,7 @@ p{font-size:38px;line-height:1.5;margin:0;color:var(--body)}
 <p style="margin-top:28px;font-size:30px;font-weight:800;color:var(--acc)">最喜歡的部分</p><div id="vFav"></div></div>
 <div style="flex:1;height:700px;position:relative" id="vQuotes"></div>
 </div>
-<p class="foot">回饋單匿名填寫・每 8 秒換下一批留言・<span class="sync">統計至 12/17 18:05</span></p>
+<p class="foot">回饋單匿名填寫・每 10 秒換下一批留言・<span class="sync">統計至 12/17 18:05</span></p>
 </section>
 <section id="noon">
 <h2 style="margin-bottom:36px">12:00 後：雞蛋糕＋3D 列印體驗</h2>
@@ -204,7 +204,7 @@ function layoutQ(msgs){const box=$('vQuotes');box.innerHTML='';const pages=[];le
     if(pg.scrollHeight>box.clientHeight&&pg.children.length>1){pg.removeChild(q);pg=mk();pages.push(pg);pg.appendChild(q)}}
   FQ=pages;FI=0;showQ()}
 function showQ(){FQ.forEach((d,i)=>d.classList.toggle('on',i===FI));let t=$('fqPg');if(!t){t=document.createElement('div');t.id='fqPg';$('vQuotes').appendChild(t)}t.textContent=FQ.length>1?`共 ${FQ.reduce((a,d)=>a+d.children.length,0)} 則老師的話・第 ${FI+1} / ${FQ.length} 頁`:'';}
-setInterval(()=>{if(FQ.length>1){FI=(FI+1)%FQ.length;showQ()}},8000);
+setInterval(()=>{if(FQ.length>1){FI=(FI+1)%FQ.length;showQ()}},10000);
 async function fb(){const [j,nt]=await Promise.all([get('hfbwall'),get('hnotes').catch(()=>({ok:false}))]);if(!j.ok||!j.n)return;
   const tot=j.fun.reduce((a,b)=>a+b,0),sum=j.fun.reduce((a,b,i)=>a+b*(i+1),0),hi=j.fun[3]+j.fun[4];
   $('vFun').textContent=(sum/tot).toFixed(1);$('vFunNote').textContent=`${tot} 位填寫的老師中，${hi} 位給了 4 分以上`;
