@@ -151,7 +151,7 @@ details.more[open] summary:after{content:' ▲'}
 
 <!-- 老師手機畫面 -->
 <div id="vPlay">
-  <span class="eb">12/17（四）8:00–13:00</span>
+  <span class="eb">12/17（四）8:00–15:00</span>
   <h1>職場找小人</h1>
   <p>校園裡藏了一群會變色的小人，你找得到幾隻？</p>
   <span class="status st-wait" id="st">讀取中…</span>
@@ -212,7 +212,7 @@ details.more[open] summary:after{content:' ▲'}
     <div id="fbDone" hidden style="text-align:center">
       <div class="bign" style="font-size:64px">🙏</div>
       <h2>收到了，謝謝老師！</h2>
-      <p>13:00 前想再找，隨時都可以回來</p>
+      <p>15:00 前想再找，隨時都可以回來</p>
       <button class="btn" id="fbMore" style="margin-top:14px;width:100%">🔍 我還想繼續找</button>
     </div>
   </div>
@@ -226,7 +226,7 @@ details.more[open] summary:after{content:' ▲'}
       <li>🎟️ <b>前 20 位找到的老師</b>，可以換<b>雞蛋糕一盒</b>！系統會自動判讀是否獲得兌換券。<b>每隻小人只能幫一位老師換到兌換券</b>，如果你找到的那隻已經被別人換過，再找找其他隻就好。<b>12:00 後</b>到 <b id="office">實習處科主任辦公室</b>出示兌換券領取。</li>
       <li>小人<b>拍完照都放回原位</b>，不用帶走，留給其他老師找。同一隻只算一次。</li>
       <li>✨ 50 隻裡偷偷藏了 <b>5 隻隱藏款</b>，看不出來、手機也不會告訴你！系統會自動記下每隻隱藏款<b>第一位登記</b>的老師，<b>12:00 在大螢幕揭曉</b>。</li>
-      <li><b>13:00 結算</b>，找到最多隻的老師，教務處有加碼獎品！</li>
+      <li><b>15:00 結算</b>，找到最多隻的老師，教務處有加碼獎品！</li>
     </ol></details>
   </div>
 
@@ -365,7 +365,7 @@ let token=ls.get('token');
 if(!token){token=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');ls.set('token',token)}
 let B=null,myName=ls.get('name')||'',myNums=[],myItems=[],myMeal=0,myTaken=false;
 
-function stateOf(b){if(!b)return['讀取中…','st-wait'];if(b.now<b.start)return['尚未開始・12/17 早上 8:00 開放','st-wait'];if(b.now>=b.end)return['已結算・謝謝大家！','st-end'];return['進行中・13:00 結算','st-on']}
+function stateOf(b){if(!b)return['讀取中…','st-wait'];if(b.now<b.start)return['尚未開始・12/17 早上 8:00 開放','st-wait'];if(b.now>=b.end)return['已結算・謝謝大家！','st-end'];return['進行中・15:00 結算','st-on']}
 function rankHTML(list,max,meTok){if(!list.length)return'<li>還沒有人登記，搶頭香！</li>';
   let pos=0,prev=-1;return list.filter(x=>x.n>0).slice(0,max).map((x,i)=>{if(x.n!==prev){pos=i+1;prev=x.n}const medal=['🥇','🥈','🥉'][pos-1]||pos;
   return `<li class="${meTok&&x.t===meTok?'me':''}"><span><span class="pos">${medal}</span>${esc(x.name)}</span><span class="n">${x.n} 隻</span></li>`}).join('')||'<li>還沒有人找到小人</li>'}
@@ -408,7 +408,7 @@ $('fbGo').onclick=async()=>{if(!fbFun){toast('先選一個表情：好玩嗎？'
 $('nmTog').onclick=()=>{cusMode=!cusMode;$('nmStd').hidden=cusMode;$('nmCus').hidden=!cusMode;$('nmTog').textContent=cusMode?'改回「教○○的○老師」':'想用自己取的名字？點這裡';(cusMode?$('custom'):$('subj')).focus()};
 $('joinGo').onclick=async()=>{const subj=$('subj').value.trim(),sur=$('sur').value.trim(),custom=cusMode?$('custom').value.trim():'';
   if(cusMode&&!custom){toast('名稱要填喔');return}if(!cusMode&&(!subj||!sur)){toast('科目和姓氏都要填喔');return}
-  $('joinGo').disabled=true;try{const j=await call({action:'hjoin',token,subj,surname:sur,custom});myName=j.name;ls.set('name',myName);showMe();toast('歡迎 '+myName+'！');refresh()}catch(e){toast(e.message)}$('joinGo').disabled=false};
+  $('joinGo').disabled=true;try{let j=await call({action:'hjoin',token,subj,surname:sur,custom});if(j.dupName){if(!confirm('「'+j.name+'」已經登記過了。\n\n是你在另一支手機或另一個瀏覽器登記的嗎？\n按「確定」接續原本的紀錄；\n不是你的話按「取消」，改用自訂名稱。')){toast('請改用「自訂名稱」換一個名字');$('joinGo').disabled=false;return}j=await call({action:'hjoin',token,subj,surname:sur,custom,claim:true});if(j.token){token=j.token;ls.set('token',token)}loadMe()}myName=j.name;ls.set('name',myName);showMe();toast('歡迎 '+myName+'！');refresh()}catch(e){toast(e.message)}$('joinGo').disabled=false};
 $('rename').onclick=()=>{$('joinBox').hidden=false;$('subj').focus()};
 function shrink(file,max,q){return new Promise((ok,no)=>{const img=new Image();const u=URL.createObjectURL(file);img.onload=()=>{let w=img.naturalWidth,h=img.naturalHeight;const k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',q))};img.onerror=()=>no(new Error('讀不到這張照片，再拍一次'));img.src=u})}
 let pic=null,thumb='';
