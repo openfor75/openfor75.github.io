@@ -60,13 +60,13 @@ p{font-size:38px;line-height:1.5;margin:0;color:var(--body)}
 <section id="numbers">
 <h2>今天的數字</h2>
 <div class="row">
-<div class="card r1" style="flex:1"><p class="num">25</p><p class="unit">位老師參加</p></div>
-<div class="card r2" style="flex:1"><p class="num">185</p><p class="unit">次拍照登記</p></div>
-<div class="card r3" style="flex:1"><p class="num">34</p><p class="unit">隻小人被找到<br><span class="note">（共 49 隻）</span></p></div>
+<div class="card r1" style="flex:1"><p class="num" id="vPlayers">25</p><p class="unit">位老師參加</p></div>
+<div class="card r2" style="flex:1"><p class="num" id="vFinds">185</p><p class="unit">次拍照登記</p></div>
+<div class="card r3" style="flex:1"><p class="num" id="vFound">34</p><p class="unit">隻小人被找到<br><span class="note">（共 49 隻）</span></p></div>
 <div class="card r4" style="flex:1"><p class="num">20</p><p class="unit">盒雞蛋糕<br><span class="note">全數送完！</span></p></div>
 </div>
-<p class="lead" style="margin-top:72px">平均每位老師找到 <span style="color:#A3471B">7 隻以上</span>小人！</p>
-<p class="foot">統計至 12/17 13:15，15:00 結算後更新</p>
+<p class="lead" style="margin-top:72px">平均每位老師找到 <span style="color:#A3471B" id="vAvg">7 隻以上</span>小人！</p>
+<p class="foot"><span class="sync">統計至 12/17 13:15</span></p>
 <aside>數字會在 15:00 結算後更新。185 次登記代表老師們在校園裡走了很多圈。</aside>
 </section>
 <section id="howto">
@@ -81,14 +81,14 @@ p{font-size:38px;line-height:1.5;margin:0;color:var(--body)}
 </section>
 <section id="ranking">
 <h2>誰是找小人之王？</h2>
-<div class="card" style="padding:12px 56px">
+<div class="card" style="padding:12px 56px" id="vRank">
 <div class="rk r1"><span class="pos">🥇</span><span class="nm">教幼保的林老師</span><span class="ct">24 隻</span></div>
 <div class="rk r2"><span class="pos">🥈</span><span class="nm">教幼保的魏老師</span><span class="ct">22 隻</span></div>
 <div class="rk r3"><span class="pos">🥉</span><span class="nm">教生物的張老師</span><span class="ct">20 隻</span></div>
 <div class="rk r4"><span class="pos">4</span><span class="nm">教葡萄的洪老師</span><span class="ct">19 隻</span></div>
 <div class="rk r4"><span class="pos">5</span><span class="nm">教經濟的邱老師</span><span class="ct">17 隻</span></div>
 </div>
-<p class="foot">排名統計至 12/17 13:15，最終名次以 15:00 結算為準</p>
+<p class="foot"><span class="sync">排名統計至 12/17 13:15</span></p>
 <aside>15:00 結算後換成最終名次，教務處加碼獎品。</aside>
 </section>
 <section id="cheer" style="padding:0;background:#1F3D2E">
@@ -100,7 +100,7 @@ p{font-size:38px;line-height:1.5;margin:0;color:var(--body)}
 </section>
 <section id="stars">
 <h2 style="margin-bottom:40px">老師們最愛的小人 ⭐</h2>
-<div class="row" style="align-items:stretch;gap:40px">
+<div class="row" style="align-items:stretch;gap:40px" id="vStars">
 <div class="card r1" style="flex:1.55;display:flex;gap:36px;padding:30px">
 <img class="ph" src="261217result/fig22.jpg" alt="22 號紅色小人躺在紅色掃把上，幾乎看不出來" style="width:300px;height:400px;flex:none">
 <div style="flex:1;min-width:0"><p class="tag">7 位老師都給 5 顆星</p><h3 style="margin-top:8px">22 號小人</h3><p class="quote" style="margin-top:12px;padding:18px 26px;font-size:30px">「太難找了吧！」</p><p class="quote" style="margin-top:12px;padding:18px 26px;font-size:30px">「這誰找的到啦哈哈哈哈」</p><p class="quote" style="margin-top:12px;padding:18px 26px;font-size:30px">「這顏色跟塑膠一樣鮮豔 算你厲害」</p></div>
@@ -110,20 +110,20 @@ p{font-size:38px;line-height:1.5;margin:0;color:var(--body)}
 <div class="card r3" style="flex:1;display:flex;gap:28px;align-items:center;padding:24px 28px"><img class="ph" src="261217result/fig42.jpg" alt="42 號米色小人攀在木棧道邊" style="width:162px;height:216px;flex:none"><div><p class="tag" style="font-size:26px">5 位老師都給 5 顆星</p><h3 style="margin-top:8px">42 號小人</h3></div></div>
 </div>
 </div>
-<p class="foot">照片為老師們找到時拍的・共 27 隻小人收到老師評分・統計至 12/17 13:15</p>
+<p class="foot">照片為老師們找到時拍的・共 <span id="vRated">27</span> 隻小人收到老師評分・<span class="sync">統計至 12/17 13:15</span></p>
 <aside>評分最高的作者會有獎品。22 號紅色小人躺在紅色掃把上，所以超難找。</aside>
 </section>
 <section id="feedback" class="yel">
 <h2>老師們想對商二乙說</h2>
 <div class="row" style="align-items:flex-start">
-<div class="card r1" style="width:500px;flex:none"><p class="num">4.1</p><p class="unit">好玩程度（滿分 5 分）</p><p style="margin-top:24px">7 位填寫的老師中，6 位給了 4 分以上</p></div>
-<div style="flex:1;display:flex;flex-direction:column;gap:28px">
+<div class="card r1" style="width:500px;flex:none"><p class="num" id="vFun">4.1</p><p class="unit">好玩程度（滿分 5 分）</p><p style="margin-top:24px"><span id="vFunNote">7 位填寫的老師中，6 位給了 4 分以上</span></p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:28px" id="vQuotes">
 <p class="quote r2">「相信你們絞盡腦汁不讓小人被找到，但我們也會想方設法破解 :D 人生就像打電動，你們會越來越強，加油吧！」</p>
 <p class="quote r3">「每個小人都藏在意想不到的地方，有想法、有活力 👍」</p>
 <p class="quote r4">「小人很可愛 😍 姿勢也很多變化。」</p>
 </div>
 </div>
-<p class="foot">回饋單匿名填寫・統計至 12/17 13:15</p>
+<p class="foot">回饋單匿名填寫・<span class="sync">統計至 12/17 13:15</span></p>
 <aside>學生們都很期待看到老師的回覆，還沒填的老師可以用最後一頁的 QR code 補填。</aside>
 </section>
 <section id="noon">
@@ -166,4 +166,33 @@ addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' ','PageDown','Ente
 let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
 addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
 addEventListener('click',e=>{if(e.target.closest('a,button'))return;go(i+(e.clientX>innerWidth/2?1:-1))});
-</script></body></html>
+</script>
+<script>
+(()=>{
+const API='https://script.google.com/macros/s/AKfycbxSgsObfp9mdF5WMQkRH1oYzsZtfVA5qhmnhaOmXzt--LHSauj80So41e5hT1mABG7q_w/exec?action=';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const get=a=>fetch(API+a).then(r=>r.json());
+function stamp(){const d=new Date();const t=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');document.querySelectorAll('.sync').forEach(e=>e.textContent='🔄 即時同步老師們的評分與回饋・更新於 '+t)}
+async function board(){const j=await get('hboard');if(!j.ok)return;
+  const real=j.list.filter(x=>x.n>0);
+  $('vPlayers').textContent=real.length;$('vFinds').textContent=j.finds;$('vFound').textContent=j.found;
+  if(real.length)$('vAvg').textContent=Math.floor(j.finds/real.length)+' 隻以上';
+  const md=['🥇','🥈','🥉'];
+  $('vRank').innerHTML=real.slice(0,5).map((x,i)=>`<div class="rk"><span class="pos">${md[i]||i+1}</span><span class="nm">${esc(x.name)}</span><span class="ct">${x.n} 隻</span></div>`).join('')}
+async function fb(){const j=await get('hfbwall');if(!j.ok||!j.n)return;
+  const tot=j.fun.reduce((a,b)=>a+b,0),sum=j.fun.reduce((a,b,i)=>a+b*(i+1),0),hi=j.fun[3]+j.fun[4];
+  $('vFun').textContent=(sum/tot).toFixed(1);$('vFunNote').textContent=`${tot} 位填寫的老師中，${hi} 位給了 4 分以上`;
+  const ms=j.msgs.filter(s=>s.length>=4).slice(0,3);if(ms.length<3)ms.push(...j.msgs.filter(s=>s.length<4).slice(0,3-ms.length));
+  if(ms.length)$('vQuotes').innerHTML=ms.map(s=>`<p class="quote">「${esc(s.length>70?s.slice(0,70)+'…':s)}」</p>`).join('')}
+async function stars(){const j=await get('hstars');if(!j.ok||!j.top.length)return;$('vRated').textContent=j.rated;
+  const img=(x,w,h)=>x.th?`<img class="ph" src="${x.th}" alt="${x.num} 號小人，老師找到時拍的照片" style="width:${w}px;height:${h}px;flex:none">`:'';
+  const tag=(x,fs)=>`<p class="tag"${fs?' style="font-size:26px"':''}>${x.n} 位老師評・平均 ${x.avg} 顆星</p><h3 style="margin-top:8px">${x.num} 號小人</h3>`;
+  const [a,...rest]=j.top;
+  $('vStars').innerHTML=`<div class="card" style="flex:1.55;display:flex;gap:36px;padding:30px">${img(a,300,400)}<div style="flex:1;min-width:0">${tag(a)}${(a.comments||[]).map(c=>`<p class="quote" style="margin-top:12px;padding:18px 26px;font-size:30px">「${esc(c)}」</p>`).join('')}</div></div>`+
+   (rest.length?`<div style="flex:1;display:flex;flex-direction:column;gap:40px">${rest.map(x=>`<div class="card" style="flex:1;display:flex;gap:28px;align-items:center;padding:24px 28px">${img(x,162,216)}<div>${tag(x,1)}</div></div>`).join('')}</div>`:'')}
+async function sync(){await Promise.allSettled([board(),fb(),stars()]);stamp()}
+sync();setInterval(()=>{if(!document.hidden)sync()},60000);
+})();
+</script>
+</body></html>
