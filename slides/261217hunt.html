@@ -146,7 +146,7 @@ details.more[open] summary:after{content:' ▲'}
 </style>
 </head>
 <body>
-<div class="demo" id="demoBar" hidden>🧪 示範模式・可以隨便玩，不會記錄（編號 1～50 都能登記，重新整理就清空）</div>
+<div class="demo" id="demoBar" hidden>🧪 示範模式・可以隨便玩，不會記錄（編號 1～49 都能登記，重新整理就清空）</div>
 <div class="wrap">
 
 <!-- 老師手機畫面 -->
@@ -225,7 +225,7 @@ details.more[open] summary:after{content:' ▲'}
       <li>開箱後幫這隻小人打 <b>1～5 顆星</b> ⭐，最高分的小人作者會有獎品！</li>
       <li>🎟️ <b>前 20 位找到的老師</b>，可以換<b>雞蛋糕一盒</b>！系統會自動判讀是否獲得兌換券。<b>每隻小人只能幫一位老師換到兌換券</b>，如果你找到的那隻已經被別人換過，再找找其他隻就好。<b>12:00 後</b>到 <b id="office">實習處科主任辦公室</b>出示兌換券領取。</li>
       <li>小人<b>拍完照都放回原位</b>，不用帶走，留給其他老師找。同一隻只算一次。</li>
-      <li>✨ 50 隻裡偷偷藏了 <b>5 隻隱藏款</b>，看不出來、手機也不會告訴你！系統會自動記下每隻隱藏款<b>第一位登記</b>的老師，<b>12:00 在大螢幕揭曉</b>。</li>
+      <li>✨ 49 隻裡偷偷藏了 <b>5 隻隱藏款</b>，看不出來、手機也不會告訴你！系統會自動記下每隻隱藏款<b>第一位登記</b>的老師，<b>12:00 在大螢幕揭曉</b>。</li>
       <li><b>15:00 結算</b>，找到最多隻的老師，教務處有加碼獎品！</li>
     </ol></details>
   </div>
@@ -340,7 +340,7 @@ if(DEMO){
   const firstOf=n=>{for(const p of D.players)if(p.nums.includes(n))return p;return null};
   const board=()=>{const list=D.players.map(p=>({t:p.t.slice(0,6),name:p.name,n:p.nums.length,meal:false,win:D.order.indexOf(p.t)+1})).sort((a,b)=>b.n-a.n);
     const seen={},secrets=[];D.players.forEach(p=>p.nums.forEach(n=>{if(D.secret.includes(n)&&!seen[n])secrets.push({name:p.name,num:n});seen[n]=1}));
-    const now=Date.now();return{ok:true,max:50,meals:20,mealsLeft:20-D.order.length,start:D.now-3600e3,end:D.now+2*3600e3+(now-D.now),now,players:D.players.length,finds:0,found:Object.keys(seen).length,secretTotal:5,reveal:now-60e3,revealed:true,secrets,list}};
+    const now=Date.now();return{ok:true,max:49,meals:20,mealsLeft:20-D.order.length,start:D.now-3600e3,end:D.now+2*3600e3+(now-D.now),now,players:D.players.length,finds:0,found:Object.keys(seen).length,secretTotal:5,reveal:now-60e3,revealed:true,secrets,list}};
   get=async q=>{const a=new URLSearchParams(q).get('action');
     if(a==='hboard')return board();
     if(a==='hphotos')return{ok:true,list:D.photos.slice().reverse()};
@@ -351,7 +351,7 @@ if(DEMO){
     return{ok:false}};
   call=async o=>{await new Promise(r=>setTimeout(r,500));
     if(o.action==='hjoin'){const name=o.custom||('教'+o.subj+'的'+o.surname+'老師');let p=D.players.find(x=>x.t===token);if(p)p.name=name;else D.players.push({t:token,name,nums:[]});return{ok:true,name}}
-    if(o.action==='hfind'){const n=parseInt(o.num,10);if(!(n>=1&&n<=50))throw new Error('編號是 1～50，再看一次小人底部');const p=D.players.find(x=>x.t===token);if(!p)throw new Error('請先登記名字');
+    if(o.action==='hfind'){const n=parseInt(o.num,10);if(!(n>=1&&n<=49))throw new Error("編號是 1～49，再看一次小人底部");const p=D.players.find(x=>x.t===token);if(!p)throw new Error('請先登記名字');
       if(p.nums.includes(n))return{ok:true,dup:true};const f=firstOf(n);p.nums.push(n);
       D.photos.push({name:p.name,num:n,th:o.thumb||fakeThumb('#A3471B'),msg:D.msgs[n]||'',by:D.by[n]||''});
       D.used=D.used||{3:1,8:1,30:1};const numUsed=!!D.used[n];let mealRank=0;if(!numUsed&&!D.order.includes(token)&&D.order.length<20){D.order.push(token);D.used[n]=1;mealRank=D.order.length}
@@ -379,7 +379,7 @@ async function refresh(){
   $('aM').textContent=B.mealsLeft;
   const sc=B.secrets||[],now=B.now;
   if(!B.revealed){const t=Math.max(0,Math.floor((B.reveal-now)/1000));
-    $('secBox').innerHTML=`<p style="font-weight:900">50 隻裡偷偷藏了 5 隻，誰已經找到了？</p><p style="font-weight:900;margin-top:6px">⏰ <b style="color:var(--acc);font-size:1.3em">12:00</b> 大螢幕揭曉！</p>`}
+    $('secBox').innerHTML=`<p style="font-weight:900">49 隻裡偷偷藏了 5 隻，誰已經找到了？</p><p style="font-weight:900;margin-top:6px">⏰ <b style="color:var(--acc);font-size:1.3em">12:00</b> 大螢幕揭曉！</p>`}
   else $('secBox').innerHTML=`<p style="font-weight:900">共 5 隻，已被找到 <b style="font-size:1.4em;color:var(--acc)">${sc.length}</b> 隻</p><ul class="sl">${sc.map(x=>`<li>✨ ${x.num} 號・${esc(x.name)}</li>`).join('')||'<li style="font-weight:700">還沒有人找到…</li>'}</ul>${sc.length?'<p style="font-weight:700;margin-top:6px">🎁 請到實習處科主任辦公室領驚喜！</p>':''}`;
   if(MODE==='board'&&seenSec!==null){
     if(B.revealed&&seenRev===false){$('annc').innerHTML=`<span class="eb">12:00 隱藏款揭曉</span><h1 class="sparkle">✨ 隱藏款揭曉 ✨</h1>${sc.length?sc.map(x=>`<h2>${x.num} 號・${esc(x.name)}</h2>`).join(''):'<h2>5 隻都還沒被找到！最後一小時加油！</h2>'}${sc.length?'<p style="font-weight:900;margin-top:1vh">以上老師請到實習處科主任辦公室領驚喜 🎁</p>':''}`;$('ann').hidden=false;confetti();setTimeout(()=>$('ann').hidden=true,25000)}
